@@ -3,31 +3,2081 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Henkaten Board Logistic</title>
-  
+  <title>4M Henkaten Board — Logistic Section - PPIC Departement</title>
+  <meta name="theme-color" content="#0f294a">
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#0f172a">
   <link rel="apple-touch-icon" href="icon-192.png">
-
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    /* Hilangkan margin agar iframe full screen seperti aplikasi native */
-    body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; background-color: #0f172a; }
-    iframe { width: 100%; height: 100%; border: none; display: block; }
+    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: #e2e8f0;
+      color: #0f172a;
+      margin: 0;
+    }
+    .hidden { display: none !important; }
+    .tv-card {
+      background: #ffffff;
+      border: 1.5px solid #94a3b8;
+      border-radius: 6px;
+      box-shadow: 0 2px 4px rgba(15, 23, 42, 0.06);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      min-height: 0;
+    }
+    .tv-card:hover {
+      border-color: #1e3a8a;
+      box-shadow: 0 6px 14px rgba(30, 58, 138, 0.14);
+      transform: translateY(-1px);
+    }
+    .tv-card-header {
+      background: #0f294a;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: clamp(10px, 0.72vw, 13.5px);
+      letter-spacing: 0.04em;
+      padding: 5px 10px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      gap: 6px;
+    }
+    .tv-body-text {
+      font-size: clamp(10px, 0.66vw, 12.5px);
+      line-height: 1.35;
+    }
+    .tv-table-text {
+      font-size: clamp(9.5px, 0.62vw, 12px);
+      line-height: 1.25;
+    }
+    @keyframes blink-alert {
+      0%, 100% { background-color: #ef4444; }
+      50% { background-color: #b91c1c; }
+    }
+    .badge-henkaten { animation: blink-alert 1.8s infinite; }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
   </style>
 </head>
-<body>
+<body class="min-h-screen lg:h-screen lg:overflow-hidden flex flex-col justify-between select-none">
 
-  <iframe src="https://script.google.com/macros/s/AKfycbwDz9-9pcuI1MQ6JHVn2-QvclJ6ijcaJx6qq03tr-S7-s1_IhV05DjNS-MVhPqj8bXR2g/exec" allow="camera; microphone; fullscreen"></iframe>
+  <!-- TOP HEADER (RINGKAS 1 BARIS) -->
+  <header class="bg-white border-b-2 border-slate-400 px-2.5 lg:px-4 py-1.5 shadow-sm shrink-0 z-30">
+    <div class="w-full flex flex-wrap lg:flex-nowrap items-center justify-between gap-2">
+      <!-- Kiri: Logo KBI -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="w-10 h-8 lg:w-11 lg:h-9 bg-white rounded border border-slate-300 flex items-center justify-center p-0.5 shrink-0">
+          <svg viewBox="0 0 120 96" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Logo KBI">
+            <polygon points="8,24 34,13 34,83 8,72 18,48" fill="#f93800"/>
+            <polygon points="39,11 58,3 58,93 39,85" fill="#f93800"/>
+            <polygon points="62,3 81,11 81,85 62,93" fill="#f93800"/>
+            <polygon points="86,13 112,24 102,48 112,72 86,83" fill="#f93800"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <p class="text-[11px] lg:text-xs font-black text-[#0f294a] tracking-tight">Logistic Section - PPIC</p>
+          <p class="text-[9px] lg:text-[10px] font-bold text-slate-500 uppercase tracking-wider">PT. Kyoraku Blowmolding</p>
+        </div>
+      </div>
+
+      <!-- Tengah: Judul Utama -->
+      <div class="text-center flex-1 min-w-0 px-2">
+        <h1 class="text-base sm:text-lg lg:text-2xl font-black tracking-wide text-[#0f294a] uppercase leading-none truncate">
+          4M Henkaten Board
+        </h1>
+      </div>
+
+      <!-- Kanan: PIC Leader, Shift, Jam, Slideshow, Login Gembok -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <div data-section="struktur_org" title="Klik untuk detail struktur & kontak Leader" class="cursor-pointer flex items-center gap-1.5 bg-blue-50 hover:bg-blue-100 border border-blue-400 rounded px-2 py-0.5 transition">
+          <img id="hdrLeaderPhoto" src="" alt="Leader" class="w-7 h-7 rounded object-cover border border-blue-500 shrink-0">
+          <div class="leading-tight hidden sm:block">
+            <span class="block text-[8px] font-black uppercase text-blue-800" id="hdrLeaderShiftLabel">PIC LEADER S1</span>
+            <span class="block text-[10px] font-black text-slate-900 whitespace-nowrap" id="hdrLeaderName">-</span>
+            <span class="block text-[9px] font-mono font-extrabold text-emerald-700" id="hdrLeaderPhone">&#128222; -</span>
+          </div>
+        </div>
+
+        <div class="flex items-center bg-slate-100 border border-slate-300 rounded p-0.5">
+          <button type="button" data-action="manualShift" data-shift="Shift 1" class="shift-pill px-2 py-1 rounded text-[10px] font-black cursor-pointer">S1</button>
+          <button type="button" data-action="manualShift" data-shift="Shift 2" class="shift-pill px-2 py-1 rounded text-[10px] font-black cursor-pointer">S2</button>
+          <button type="button" data-action="manualShift" data-shift="Shift 3" class="shift-pill px-2 py-1 rounded text-[10px] font-black cursor-pointer">S3</button>
+        </div>
+
+        <div id="headerShiftBadge" data-action="toggleAutoShift" title="Klik untuk ON/OFF Auto-Shift" class="cursor-pointer bg-[#0f294a] text-white px-2 py-1 rounded text-center border border-slate-700 leading-none">
+          <span class="block text-[8px] text-sky-300 font-bold" id="autoShiftIndicator">AUTO</span>
+          <span class="block text-xs font-black mt-0.5" id="bigShiftCode">S1</span>
+        </div>
+
+        <div class="hidden xl:block border border-slate-400 rounded overflow-hidden text-[10px] bg-white leading-tight">
+          <div class="grid grid-cols-2 border-b border-slate-300">
+            <span class="px-1.5 py-0.5 bg-slate-100 font-bold text-slate-600">Hari</span>
+            <span class="px-1.5 py-0.5 font-extrabold text-slate-900" id="hdrDayName">-</span>
+          </div>
+          <div class="grid grid-cols-2">
+            <span class="px-1.5 py-0.5 bg-slate-100 font-bold text-slate-600">Jam</span>
+            <span class="px-1.5 py-0.5 font-mono font-extrabold text-blue-700 whitespace-nowrap" id="hdrDateClock">--:--</span>
+          </div>
+        </div>
+
+        <button type="button" data-action="toggleFullscreen" title="Layar Penuh TV" class="hidden md:inline-flex items-center justify-center w-8 h-8 bg-slate-200 hover:bg-slate-300 text-slate-900 font-black text-xs rounded border border-slate-400 cursor-pointer">
+          &#9974;
+        </button>
+
+        <!-- Indikator Online/Offline & Tombol Sync -->
+        <span id="netStatusBadge" class="inline-flex items-center gap-1 px-2 h-8 rounded border text-[9px] font-black uppercase bg-emerald-100 text-emerald-800 border-emerald-300">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>ON
+        </span>
+        <button type="button" id="btnSyncData" data-action="syncData" title="Sinkronisasi Data dari Google Sheets" class="inline-flex items-center justify-center w-8 h-8 bg-sky-100 hover:bg-sky-200 text-sky-900 font-black text-sm rounded border border-sky-300 cursor-pointer">
+          &#8635;
+        </button>
+
+        <button type="button" id="btnSlideshowToggle" data-action="toggleSlideshow" title="Mulai / Hentikan Slideshow TV" class="inline-flex items-center justify-center w-8 h-8 bg-slate-200 hover:bg-slate-300 text-slate-900 font-black text-sm rounded border border-slate-400 cursor-pointer">
+          &#9654;
+        </button>
+        <button type="button" data-action="openSlideshowModal" title="Pengaturan Urutan Slide, Video & PPTX" class="inline-flex items-center justify-center w-8 h-8 bg-indigo-100 hover:bg-indigo-200 text-indigo-900 font-black text-sm rounded border border-indigo-300 cursor-pointer">
+          &#9881;
+        </button>
+
+        <button type="button" id="btnHeaderAuth" data-action="openLogin" title="Login Admin / Leader" class="inline-flex items-center justify-center w-8 h-8 bg-[#0f294a] hover:bg-blue-900 text-white font-black text-sm rounded shadow cursor-pointer">
+          &#128274;
+        </button>
+        <button type="button" id="btnHeaderLogout" data-action="logoutUser" title="Logout" class="hidden inline-flex items-center justify-center w-8 h-8 bg-rose-600 hover:bg-rose-700 text-white font-black text-xs rounded shadow cursor-pointer">
+          &#10005;
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- VIEW 1: MAIN TV BOARD (4 KOLOM LANDSCAPE) -->
+  <main id="tvMainBoardView" class="flex-1 min-h-0 w-full p-2 flex flex-col overflow-y-auto lg:overflow-hidden">
+    <div class="flex-1 min-h-0 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2">
+
+      <!-- KOLOM 1 -->
+      <div class="min-h-0 flex flex-col gap-2">
+        <div data-section="sop" class="tv-card cursor-pointer flex-1">
+          <div class="min-h-0 overflow-hidden">
+            <div class="tv-card-header">
+              <span id="tvSopCode">SOP-LOG-4M-001</span>
+              <span id="tvSopRev" class="text-[9px] bg-sky-500/20 text-sky-200 px-1.5 py-0.5 rounded shrink-0">Rev. 04</span>
+            </div>
+            <div class="p-2 tv-body-text space-y-1">
+              <p id="tvSopTitle" class="font-extrabold text-[#0f294a]">PROSEDUR PENGENDALIAN 4M LOGISTIC</p>
+              <ul id="tvSopList" class="list-disc pl-4 space-y-0.5 text-slate-700"></ul>
+            </div>
+          </div>
+          <div class="px-2.5 py-1 bg-slate-50 border-t border-slate-200 text-[10px] font-bold text-blue-700 flex justify-between shrink-0">
+            <span>Klik Detail SOP</span><span>&rarr;</span>
+          </div>
+        </div>
+
+        <div data-section="ik_henkaten" class="tv-card cursor-pointer flex-1">
+          <div class="min-h-0 overflow-hidden">
+            <div class="tv-card-header">
+              <span id="tvIkHenkCode">IK HENKATEN (IK-LOG-4M-002)</span>
+              <span id="tvIkHenkRev" class="text-[9px] bg-sky-500/20 text-sky-200 px-1.5 py-0.5 rounded shrink-0">Rev. 03</span>
+            </div>
+            <div class="p-2 tv-body-text space-y-1">
+              <p id="tvIkHenkTitle" class="font-extrabold text-[#0f294a]">INSTRUKSI KERJA PENGGANTIAN 4M</p>
+              <ul id="tvIkHenkList" class="list-disc pl-4 space-y-0.5 text-slate-700"></ul>
+            </div>
+          </div>
+          <div class="px-2.5 py-1 bg-slate-50 border-t border-slate-200 text-[10px] font-bold text-blue-700 flex justify-between shrink-0">
+            <span>Klik Detail IK Henkaten</span><span>&rarr;</span>
+          </div>
+        </div>
+
+        <div data-section="ik_abnormality" class="tv-card cursor-pointer flex-1">
+          <div class="min-h-0 overflow-hidden">
+            <div class="tv-card-header">
+              <span id="tvIkAbnCode">IK ABNORMALITY (IK-LOG-ABN-003)</span>
+              <span id="tvIkAbnRev" class="text-[9px] bg-rose-500/30 text-rose-200 px-1.5 py-0.5 rounded shrink-0">STOP-CALL-WAIT</span>
+            </div>
+            <div class="p-2 tv-body-text space-y-1">
+              <p id="tvIkAbnTitle" class="font-extrabold text-rose-700">PENANGANAN KETIDAKSESUAIAN PENGIRIMAN</p>
+              <ul id="tvIkAbnList" class="list-disc pl-4 space-y-0.5 text-slate-700"></ul>
+            </div>
+          </div>
+          <div class="px-2.5 py-1 bg-slate-50 border-t border-slate-200 text-[10px] font-bold text-blue-700 flex justify-between shrink-0">
+            <span>Klik Detail IK Abnormality</span><span>&rarr;</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- KOLOM 2 -->
+      <div class="min-h-0 flex flex-col gap-2">
+        <div data-section="henkaten_4m" class="tv-card cursor-pointer shrink-0">
+          <div>
+            <div class="tv-card-header">
+              <span>PENANGANAN HENKATEN (<span id="card4mShiftTag">SHIFT 1</span>)</span>
+              <span id="card4mStatusPill" class="text-[9px] px-1.5 py-0.5 rounded font-black bg-emerald-500 text-slate-950 shrink-0">ALL NORMAL</span>
+            </div>
+            <div class="p-1.5 overflow-x-auto">
+              <table class="w-full tv-table-text border-collapse border border-slate-300">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-700 font-extrabold">
+                    <th class="border border-slate-300 px-1 py-0.5 w-14 text-center">4M</th>
+                    <th class="border border-slate-300 px-1.5 py-0.5 text-left">HENKATEN AKTUAL</th>
+                    <th class="border border-slate-300 px-1.5 py-0.5 text-left">PENANGANAN</th>
+                  </tr>
+                </thead>
+                <tbody id="tv4mSummaryBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="px-2.5 py-1 bg-slate-50 border-t border-slate-200 text-[10px] font-bold text-blue-700 flex justify-between shrink-0">
+            <span>Klik Detail Status 4M</span><span>&rarr;</span>
+          </div>
+        </div>
+
+        <div data-section="manpower_shift" class="tv-card cursor-pointer flex-1">
+          <div class="min-h-0 overflow-hidden flex flex-col">
+            <div class="tv-card-header">
+              <span>MANPOWER &amp; SHIFT</span>
+              <span class="text-[9px] bg-emerald-500 text-slate-950 px-1.5 py-0.5 rounded font-black shrink-0">CLICK DETAIL</span>
+            </div>
+            <div class="p-1.5 overflow-auto flex-1">
+              <table class="w-full tv-table-text border-collapse border border-slate-300">
+                <thead>
+                  <tr class="bg-[#0f294a] text-white font-bold">
+                    <th class="border border-slate-400 px-1.5 py-0.5 text-left">POS LOGISTIC</th>
+                    <th class="border border-slate-400 px-1 py-0.5 text-center w-8">STD</th>
+                    <th class="border border-slate-400 px-1 py-0.5 text-center w-8">S1</th>
+                    <th class="border border-slate-400 px-1 py-0.5 text-center w-8">S2</th>
+                    <th class="border border-slate-400 px-1 py-0.5 text-center w-8">S3</th>
+                  </tr>
+                </thead>
+                <tbody id="tvManpowerMatrixBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="px-2.5 py-1 bg-slate-50 border-t border-slate-200 text-[10px] font-bold text-blue-700 flex justify-between shrink-0">
+            <span>Klik Detail Foto, Rotasi Shift &amp; Personel</span><span>&rarr;</span>
+          </div>
+        </div>
+
+        <div data-section="safety_5s" class="tv-card cursor-pointer shrink-0">
+          <div>
+            <div class="tv-card-header">
+              <span>FINDING SAFETY &amp; 5S</span>
+              <span id="tvSafetyAreaBadge" class="text-[9px] bg-emerald-500/20 text-emerald-200 px-1.5 py-0.5 rounded shrink-0">AREA LOADING</span>
+            </div>
+            <div class="p-1.5 grid grid-cols-2 gap-1.5 tv-table-text" id="tvSafetyCardBody"></div>
+          </div>
+          <div class="px-2.5 py-1 bg-slate-50 border-t border-slate-200 text-[10px] font-bold text-blue-700 flex justify-between shrink-0">
+            <span>Klik Detail Before/After 5S</span><span>&rarr;</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- KOLOM 3 -->
+      <div class="min-h-0 flex flex-col gap-2">
+        <div data-section="struktur_org" class="tv-card cursor-pointer shrink-0">
+          <div>
+            <div class="tv-card-header">
+              <span>STRUKTUR ORGANISASI</span>
+              <span id="tvTotalMpBadge" class="text-[9px] bg-sky-500/20 text-sky-200 px-1.5 py-0.5 rounded shrink-0">0 MP</span>
+            </div>
+            <div class="p-1.5 flex flex-col items-center text-center space-y-1 tv-table-text">
+              <div class="w-4/5 bg-[#0f294a] text-white font-extrabold py-0.5 px-2 rounded">
+                Supervisor: <span id="orgSpvLabel">-</span>
+              </div>
+              <div class="w-4/5 bg-rose-700 text-white font-extrabold py-0.5 px-2 rounded">
+                Leader Group: <span id="orgLgLabel">-</span>
+              </div>
+              <div id="orgLeadersLabel" class="w-11/12 bg-blue-700 text-white font-bold py-0.5 px-2 rounded">
+                3 Team Leader: S1 | S2 | S3
+              </div>
+              <div class="w-11/12 bg-slate-100 border border-slate-300 text-slate-800 font-semibold py-0.5 px-2 rounded">
+                Admin (2) • Prepare TMMIN/MMKI/ADM • Empty Box (2) • Workshop (1)
+              </div>
+            </div>
+          </div>
+          <div class="px-2.5 py-1 bg-slate-50 border-t border-slate-200 text-[10px] font-bold text-blue-700 flex justify-between shrink-0">
+            <span>Klik Bagan Lengkap, Foto &amp; No HP</span><span>&rarr;</span>
+          </div>
+        </div>
+
+        <div data-section="skill_matrix" class="tv-card cursor-pointer shrink-0">
+          <div class="min-h-0 overflow-hidden flex flex-col justify-center">
+            <div class="tv-card-header">
+              <span>MATRIX SKILL</span>
+              <span class="text-[9px] bg-emerald-500 text-slate-950 px-1.5 py-0.5 rounded font-black shrink-0">Q4 - 2026</span>
+            </div>
+            <div class="p-2 space-y-1 tv-table-text" id="tvSkillBarsContainer"></div>
+          </div>
+          <div class="px-2.5 py-1 bg-slate-50 border-t border-slate-200 text-[10px] font-bold text-blue-700 flex justify-between shrink-0">
+            <span>Klik Matriks Skill Lengkap</span><span>&rarr;</span>
+          </div>
+        </div>
+
+        <div data-section="training" class="tv-card cursor-pointer flex-1">
+          <div class="min-h-0 overflow-hidden flex flex-col">
+            <div class="tv-card-header">
+              <span>SCHEDULE TRAINING</span>
+              <span class="text-[9px] bg-sky-500/20 text-sky-200 px-1.5 py-0.5 rounded shrink-0">CROSS-SKILL</span>
+            </div>
+            <div class="p-1.5 space-y-1 tv-table-text flex-1 overflow-auto" id="tvTrainingCardBody"></div>
+          </div>
+          <div class="px-2.5 py-1 bg-slate-50 border-t border-slate-200 text-[10px] font-bold text-blue-700 flex justify-between shrink-0">
+            <span>Klik Detail Jadwal Training</span><span>&rarr;</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- KOLOM 4 -->
+      <div class="min-h-0 flex flex-col gap-2">
+        <div data-section="absensi" class="tv-card cursor-pointer shrink-0">
+          <div>
+            <div class="tv-card-header">
+              <span>ABSENSI (<span id="absShiftLabel">SHIFT 1</span>)</span>
+              <span class="text-[9px] bg-emerald-500 text-slate-950 px-1.5 py-0.5 rounded font-black shrink-0">REAL-TIME</span>
+            </div>
+            <div class="p-1.5 flex items-center justify-between gap-2">
+              <div class="text-center px-2">
+                <span class="block text-[9px] font-bold text-slate-500 uppercase">Kehadiran</span>
+                <span id="tvAttendancePct" class="text-xl lg:text-2xl font-black text-emerald-600">100%</span>
+              </div>
+              <div class="flex-1 tv-table-text space-y-0.5 border-l border-slate-200 pl-2.5" id="tvAttendanceSummary"></div>
+            </div>
+          </div>
+          <div class="px-2.5 py-1 bg-slate-50 border-t border-slate-200 text-[10px] font-bold text-blue-700 flex justify-between shrink-0">
+            <span>Klik Detail Kehadiran</span><span>&rarr;</span>
+          </div>
+        </div>
+
+        <div data-section="henkaten_4m" class="tv-card cursor-pointer shrink-0">
+          <div class="min-h-0 overflow-hidden flex flex-col">
+            <div class="tv-card-header">
+              <span>4M CHANGE RECORD</span>
+              <span class="text-[9px] bg-amber-400 text-slate-950 px-1.5 py-0.5 rounded font-black shrink-0">RECORD SHEET</span>
+            </div>
+            <div class="p-1.5 overflow-auto max-h-36">
+              <table class="w-full tv-table-text border-collapse border border-slate-300">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-700 font-extrabold">
+                    <th class="border border-slate-300 px-1 py-0.5">TGL</th>
+                    <th class="border border-slate-300 px-1 py-0.5">POS</th>
+                    <th class="border border-slate-300 px-1 py-0.5">4M</th>
+                    <th class="border border-slate-300 px-1 py-0.5">PENGGANTI</th>
+                    <th class="border border-slate-300 px-1 py-0.5 text-center">STS</th>
+                  </tr>
+                </thead>
+                <tbody id="tvRecordSheetBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="px-2.5 py-1 bg-slate-50 border-t border-slate-200 text-[10px] font-bold text-blue-700 flex justify-between shrink-0">
+            <span>Klik Log Lengkap</span><span>&rarr;</span>
+          </div>
+        </div>
+
+        <div data-section="fleet_tools" class="tv-card cursor-pointer shrink-0">
+          <div class="min-h-0 overflow-hidden flex flex-col justify-center">
+            <div class="tv-card-header">
+              <span>ALAT KERJA &amp; DELIVERY LOG PARTNER</span>
+              <span class="text-[9px] bg-emerald-500 text-slate-950 px-1.5 py-0.5 rounded font-black shrink-0">OTD 100%</span>
+            </div>
+            <div class="p-1.5 space-y-1 tv-table-text">
+              <div class="grid grid-cols-3 gap-1.5 text-center">
+                <div class="p-1 rounded bg-slate-100 border border-slate-300">
+                  <span class="block font-black text-xs text-[#0f294a]" id="kpiScannerCount">0/0</span>
+                  <span class="text-[9px] text-slate-600 font-bold">Mobile Scanner</span>
+                </div>
+                <div class="p-1 rounded bg-emerald-50 border border-emerald-200">
+                  <span class="block font-black text-xs text-emerald-700" id="kpiTrolleyCount">0/0</span>
+                  <span class="text-[9px] text-emerald-700 font-bold">Trolley MMKI</span>
+                </div>
+                <div class="p-1 rounded bg-blue-50 border border-blue-200">
+                  <span class="block font-black text-xs text-blue-700" id="kpiForkliftCount">0/0</span>
+                  <span class="text-[9px] text-blue-700 font-bold">Forklift Shared</span>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-[9px] font-bold text-slate-500 mb-0.5">
+                  <span>DELIVERY VIA LOG PARTNER</span>
+                  <span class="text-emerald-700">100% ON-TIME</span>
+                </div>
+                <div class="grid grid-cols-4 gap-1.5 items-end h-6 bg-slate-50 p-1 rounded border border-slate-200">
+                  <div class="bg-emerald-500 h-full rounded-sm flex items-center justify-center text-[8px] font-black text-white">TMMIN</div>
+                  <div class="bg-emerald-500 h-full rounded-sm flex items-center justify-center text-[8px] font-black text-white">MMKI</div>
+                  <div class="bg-emerald-500 h-full rounded-sm flex items-center justify-center text-[8px] font-black text-white">ADM</div>
+                  <div class="bg-emerald-500 h-full rounded-sm flex items-center justify-center text-[8px] font-black text-white">REG</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="px-2.5 py-1 bg-slate-50 border-t border-slate-200 text-[10px] font-bold text-blue-700 flex justify-between shrink-0">
+            <span>Klik Detail Alat Kerja</span><span>&rarr;</span>
+          </div>
+        </div>
+
+        <div data-section="informasi" class="tv-card cursor-pointer flex-1">
+          <div class="min-h-0 overflow-hidden flex flex-col">
+            <div class="tv-card-header">
+              <span>INFORMASI</span>
+              <span id="tvInfoCountBadge" class="text-[9px] bg-amber-400 text-slate-950 px-1.5 py-0.5 rounded font-black shrink-0">INFO</span>
+            </div>
+            <div class="p-1.5 space-y-1.5 tv-table-text flex-1 overflow-auto" id="tvInformasiCardBody"></div>
+          </div>
+          <div class="px-2.5 py-1 bg-slate-50 border-t border-slate-200 text-[10px] font-bold text-blue-700 flex justify-between shrink-0">
+            <span>Klik Detail &amp; Input Pengumuman</span><span>&rarr;</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- VIEW 2: FULL-PAGE DETAIL SECTION -->
+  <section id="sectionDetailPage" class="hidden flex-1 overflow-y-auto w-full p-2.5 md:p-4 space-y-3">
+    <div class="bg-white border-2 border-slate-300 rounded-lg p-2.5 shadow-sm flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <button type="button" data-action="backToBoard" class="bg-[#0f294a] hover:bg-blue-900 text-white font-black text-xs px-3.5 py-2 rounded shadow cursor-pointer flex items-center gap-1">
+          &larr; Kembali
+        </button>
+        <div>
+          <span id="secNumberBadge" class="inline-block bg-rose-600 text-white font-black text-[9px] px-2 py-0.5 rounded uppercase">SECTION #01</span>
+          <h2 id="secMainTitle" class="text-sm md:text-lg font-black text-[#0f294a] uppercase leading-tight">DETAIL SECTION</h2>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <span id="secRoleStatusPill" class="px-2.5 py-1 rounded border border-slate-300 bg-slate-100 text-slate-700 text-[10px] font-extrabold">Publik (Read-Only)</span>
+        <button type="button" id="btnSetupShiftNav" data-section="setup_shift" class="hidden px-2.5 py-1.5 rounded border border-slate-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-[11px] font-extrabold cursor-pointer">
+          &#9200; Setup Shift
+        </button>
+        <button type="button" data-action="navPrev" class="px-2.5 py-1.5 rounded border border-slate-300 bg-slate-100 hover:bg-slate-200 text-xs font-extrabold cursor-pointer">&larr; Prev</button>
+        <button type="button" data-action="navNext" class="px-2.5 py-1.5 rounded border border-slate-300 bg-slate-100 hover:bg-slate-200 text-xs font-extrabold cursor-pointer">Next &rarr;</button>
+      </div>
+    </div>
+
+    <div id="sectionDynamicContent" class="space-y-3"></div>
+  </section>
+
+  <!-- FOOTER BAR -->
+  <footer class="bg-[#0f294a] text-slate-300 text-[10px] py-1 px-4 text-center font-semibold border-t border-slate-700 shrink-0">
+    &copy; 2026 — Logistic Section - PPIC Departement | PT. Kyoraku Blowmolding Indonesia (<span id="footerShiftInfo">S1: 07:00-16:00</span>)
+  </footer>
+
+  <!-- MODAL LOGIN -->
+  <div id="loginModal" class="fixed inset-0 bg-slate-950/75 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-xl border-2 border-slate-400 shadow-2xl overflow-hidden">
+      <div class="bg-[#0f294a] text-white px-5 py-3 flex items-center justify-between">
+        <h3 class="font-black text-sm uppercase tracking-wider">&#128274; LOGIN OTORISASI BOARD</h3>
+        <button type="button" data-action="closeModal" data-target="loginModal" class="text-slate-300 hover:text-white font-bold cursor-pointer">&#10005;</button>
+      </div>
+      <form id="formLoginModal" class="p-5 space-y-3 text-xs">
+        <div>
+          <label class="block font-extrabold text-slate-700 mb-1 uppercase">Username / NIK</label>
+          <input type="text" id="loginUser" required placeholder="spv / admin / leader1" class="w-full rounded border border-slate-300 px-3 py-2 text-sm">
+        </div>
+        <div>
+          <label class="block font-extrabold text-slate-700 mb-1 uppercase">Password / PIN</label>
+          <input type="password" id="loginPass" required placeholder="••••••" class="w-full rounded border border-slate-300 px-3 py-2 text-sm">
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+          <div id="previewDemoLoginBtns" class="flex gap-1.5">
+            <button type="button" data-action="demoLogin" data-role="Leader" class="px-2.5 py-1.5 rounded bg-blue-100 text-blue-900 hover:bg-blue-200 font-bold text-[11px] cursor-pointer">Demo Leader</button>
+            <button type="button" data-action="demoLogin" data-role="Admin" class="px-2.5 py-1.5 rounded bg-emerald-100 text-emerald-900 hover:bg-emerald-200 font-bold text-[11px] cursor-pointer">Demo Admin</button>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" data-action="closeModal" data-target="loginModal" class="px-3.5 py-2 rounded border border-slate-300 font-bold cursor-pointer">Batal</button>
+            <button type="submit" class="px-4 py-2 rounded bg-[#0f294a] hover:bg-blue-900 text-white font-extrabold cursor-pointer">Masuk</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL UPLOAD FOTO -->
+  <div id="editPhotoModal" class="fixed inset-0 bg-slate-950/75 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-xl border-2 border-slate-400 shadow-2xl overflow-hidden">
+      <div class="bg-[#0f294a] text-white px-4 py-3 flex items-center justify-between">
+        <h3 class="font-black text-xs uppercase">&#128247; Upload Foto Personel</h3>
+        <button type="button" data-action="closeModal" data-target="editPhotoModal" class="font-bold cursor-pointer">&#10005;</button>
+      </div>
+      <form id="formEditPhoto" class="p-4 space-y-3 text-xs">
+        <p id="editPhotoPersonLabel" class="font-extrabold text-[#0f294a]"></p>
+        <input type="hidden" id="editPhotoTargetNik">
+        <input type="hidden" id="editPhotoCompressed">
+        <div class="flex flex-col items-center gap-3 p-3 rounded bg-slate-50 border border-slate-300">
+          <img id="editPhotoPreview" src="" class="w-24 h-24 rounded-lg object-cover border-2 border-[#0f294a]">
+          <input type="file" id="inpPhotoFile" accept="image/*" required class="block w-full text-[11px] file:mr-2 file:py-1.5 file:px-3 file:rounded file:border-0 file:font-bold file:bg-[#0f294a] file:text-white cursor-pointer">
+        </div>
+        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 rounded cursor-pointer">Simpan Foto</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL EDIT PROFIL -->
+  <div id="editOpModal" class="fixed inset-0 bg-slate-950/75 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-xl border-2 border-slate-400 shadow-2xl overflow-hidden">
+      <div class="bg-[#0f294a] text-white px-4 py-3 flex items-center justify-between">
+        <h3 class="font-black text-xs uppercase">&#9998; Edit Data Karyawan</h3>
+        <button type="button" data-action="closeModal" data-target="editOpModal" class="font-bold cursor-pointer">&#10005;</button>
+      </div>
+      <form id="formEditOperator" class="p-4 space-y-3 text-xs">
+        <input type="hidden" id="editOpOrigNik">
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="block font-bold mb-1">NIK</label><input type="text" id="editOpNik" required class="w-full rounded border border-slate-300 px-2.5 py-2 font-bold"></div>
+          <div><label class="block font-bold mb-1">Nama Lengkap</label><input type="text" id="editOpName" required class="w-full rounded border border-slate-300 px-2.5 py-2 font-bold"></div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="block font-bold mb-1">Pos / Area</label><select id="editOpZone" class="w-full rounded border border-slate-300 px-2.5 py-2 font-bold"></select></div>
+          <div><label class="block font-bold mb-1">Shift Kerja</label><select id="editOpShift" class="w-full rounded border border-slate-300 px-2.5 py-2 font-bold"><option value="Shift 1">Shift 1</option><option value="Shift 2">Shift 2</option><option value="Shift 3">Shift 3</option><option value="All Shift">All Shift</option></select></div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="block font-bold mb-1">Jabatan / Role</label><input type="text" id="editOpRole" required class="w-full rounded border border-slate-300 px-2.5 py-2"></div>
+          <div><label class="block font-bold mb-1">Nomor HP / WA</label><input type="text" id="editOpPhone" placeholder="0812-xxxx-xxxx" class="w-full rounded border border-slate-300 px-2.5 py-2"></div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-action="closeModal" data-target="editOpModal" class="px-3.5 py-2 rounded border border-slate-300 font-bold cursor-pointer">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold cursor-pointer">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL HAPUS KARYAWAN -->
+  <div id="deleteOpModal" class="fixed inset-0 bg-slate-950/75 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-xl border-2 border-rose-400 shadow-2xl overflow-hidden">
+      <div class="bg-rose-700 text-white px-4 py-3 flex items-center justify-between">
+        <h3 class="font-black text-xs uppercase">&#128465; Hapus Karyawan</h3>
+        <button type="button" data-action="closeModal" data-target="deleteOpModal" class="font-bold cursor-pointer">&#10005;</button>
+      </div>
+      <div class="p-4 space-y-3 text-xs">
+        <input type="hidden" id="deleteOpTargetNik">
+        <p class="text-slate-700">Yakin ingin menghapus data karyawan berikut dari sistem?</p>
+        <div class="p-3 rounded bg-rose-50 border border-rose-200">
+          <p id="deleteOpTargetLabel" class="font-black text-rose-900 text-sm"></p>
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" data-action="closeModal" data-target="deleteOpModal" class="px-3.5 py-2 rounded border border-slate-300 font-bold cursor-pointer">Batal</button>
+          <button type="button" data-action="confirmDeleteOp" class="px-4 py-2 rounded bg-rose-600 hover:bg-rose-700 text-white font-extrabold cursor-pointer">Ya, Hapus</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PENGATURAN SLIDESHOW, MULTI-VIDEO & PPTX (URL GITHUB) -->
+  <div id="slideshowModal" class="fixed inset-0 bg-slate-950/75 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white w-full max-w-2xl rounded-xl border-2 border-slate-400 shadow-2xl overflow-hidden">
+      <div class="bg-[#0f294a] text-white px-4 py-3 flex items-center justify-between">
+        <h3 class="font-black text-xs uppercase">&#9881; Pengaturan Slideshow, Multi-Video &amp; PPTX (GitHub URL)</h3>
+        <button type="button" data-action="closeModal" data-target="slideshowModal" class="font-bold cursor-pointer">&#10005;</button>
+      </div>
+      <div class="p-4 space-y-3 text-xs max-h-[82vh] overflow-y-auto">
+        <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-lg bg-indigo-50 border border-indigo-200">
+          <span class="font-bold text-indigo-900">Mode Hybrid: Tempel URL GitHub atau path lokal (misal: <code>media/video.mp4</code>)</span>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-action="addVideoSlide" class="px-2.5 py-1.5 rounded bg-indigo-700 hover:bg-indigo-800 text-white font-black text-[11px] cursor-pointer">+ Video URL</button>
+            <button type="button" data-action="addPptSlide" class="px-2.5 py-1.5 rounded bg-amber-600 hover:bg-amber-700 text-white font-black text-[11px] cursor-pointer">+ PPTX / Slide URL</button>
+          </div>
+        </div>
+
+        <div id="slideshowPlaylistContainer" class="space-y-2"></div>
+
+        <div class="flex justify-end gap-2 pt-2 border-t border-slate-200">
+          <button type="button" data-action="closeModal" data-target="slideshowModal" class="px-3.5 py-2 rounded border border-slate-300 font-bold cursor-pointer">Tutup</button>
+          <button type="button" data-action="saveSlideshowConfig" class="px-4 py-2 rounded bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold cursor-pointer">Simpan Pengaturan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERLAY VIDEO -->
+  <div id="videoSlideOverlay" class="fixed inset-0 bg-black z-50 hidden flex-col items-center justify-center">
+    <video id="localSlideVideoEl" class="w-full h-full object-contain" playsinline controls></video>
+    <button type="button" data-action="skipMediaSlide" class="fixed top-4 right-4 bg-white/90 hover:bg-white text-slate-900 font-black text-xs px-4 py-2 rounded-lg shadow-lg cursor-pointer">
+      Lewati Video &rarr;
+    </button>
+  </div>
+
+  <!-- OVERLAY PPTX / GAMBAR SLIDE -->
+  <div id="pptSlideOverlay" class="fixed inset-0 bg-slate-950 z-50 hidden flex-col items-center justify-center">
+    <img id="pptSlideImgEl" class="w-full h-full object-contain hidden" alt="Slide Presentasi">
+    <iframe id="pptSlideFrameEl" class="w-full h-full border-0 hidden" allowfullscreen></iframe>
+    <button type="button" data-action="skipMediaSlide" class="fixed top-4 right-4 bg-white/90 hover:bg-white text-slate-900 font-black text-xs px-4 py-2 rounded-lg shadow-lg cursor-pointer">
+      Lewati Slide &rarr;
+    </button>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toastBox" class="fixed bottom-8 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <script>
-    // Daftarkan Service Worker
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js')
-          .then(reg => console.log('PWA Service Worker Aktif!'))
-          .catch(err => console.log('PWA Gagal:', err));
-      });
+    // =========================================================================
+    // SAKLAR PRODUKSI (Ubah ke false saat deploy ke Google Sheets produksi)
+    // =========================================================================
+    const IS_PREVIEW = false;
+    const APP_CACHE_KEY = 'henkaten_app_cache_v1';
+    const SLIDE_CACHE_KEY = 'henkaten_slideshow_cfg_v4';
+
+    var currentUser = null;
+    var autoShiftEnabled = true;
+    var shiftSchedule = {
+      s1Start: '07:00', s1End: '16:00',
+      s2Start: '16:00', s2End: '00:00',
+      s3Start: '00:00', s3End: '07:00'
+    };
+    var selectedShift = 'Shift 1';
+    var currentSectionKey = null;
+
+    var SECTION_ORDER = [
+      'henkaten_4m', 'manpower_shift', 'skill_matrix', 'struktur_org',
+      'fleet_tools', 'informasi', 'absensi', 'sop', 'ik_henkaten',
+      'ik_abnormality', 'safety_5s', 'training', 'setup_shift'
+    ];
+
+    var SLIDE_LABELS = {
+      dashboard: 'Dashboard Full (4 Kolom)',
+      henkaten_4m: 'Penanganan Henkaten 4M',
+      absensi: 'Absensi & Kehadiran',
+      manpower_shift: 'Manpower & Shift',
+      skill_matrix: 'Matrik Skill Operator',
+      struktur_org: 'Struktur Organisasi',
+      fleet_tools: 'Alat Kerja & Log Partner',
+      informasi: 'Informasi & Pengumuman',
+      safety_5s: 'Finding Safety & 5S',
+      training: 'Schedule Training',
+      sop: 'SOP-LOG-4M-001',
+      ik_henkaten: 'IK Henkaten',
+      ik_abnormality: 'IK Abnormality'
+    };
+
+    // =========================================================================
+    // HELPER FUNCTIONS
+    // =========================================================================
+    function isAdminRole() { return currentUser && currentUser.role === 'Admin'; }
+    function isLeaderOrAdmin() { return currentUser && (currentUser.role === 'Admin' || currentUser.role === 'Leader'); }
+
+    function updateRoleUi() {
+      var btnAuth = document.getElementById('btnHeaderAuth');
+      var btnOut = document.getElementById('btnHeaderLogout');
+      var pill = document.getElementById('secRoleStatusPill');
+      var btnShift = document.getElementById('btnSetupShiftNav');
+
+      if (currentUser) {
+        if (btnAuth) {
+          btnAuth.innerHTML = '&#128275;';
+          btnAuth.title = currentUser.name + ' (' + currentUser.role + ')';
+          btnAuth.className = 'inline-flex items-center justify-center w-8 h-8 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm rounded shadow cursor-pointer';
+        }
+        if (btnOut) btnOut.classList.remove('hidden');
+        if (pill) pill.textContent = currentUser.name + ' (' + currentUser.role + ')';
+        if (btnShift) btnShift.classList.toggle('hidden', !isAdminRole());
+      } else {
+        if (btnAuth) {
+          btnAuth.innerHTML = '&#128274;';
+          btnAuth.title = 'Login Admin / Leader';
+          btnAuth.className = 'inline-flex items-center justify-center w-8 h-8 bg-[#0f294a] hover:bg-blue-900 text-white font-black text-sm rounded shadow cursor-pointer';
+        }
+        if (btnOut) btnOut.classList.add('hidden');
+        if (pill) pill.textContent = 'Publik (Read-Only)';
+        if (btnShift) btnShift.classList.add('hidden');
+      }
     }
+
+    function makeLocalAvatar(name, bg) {
+      var initials = String(name || 'MP').trim().split(/\s+/).slice(0, 2).map(function(p) { return p.charAt(0).toUpperCase(); }).join('');
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96"><rect width="96" height="96" rx="14" fill="' + (bg || '#0f294a') + '"/><text x="48" y="57" font-family="Arial,sans-serif" font-size="34" font-weight="bold" fill="#fff" text-anchor="middle">' + initials + '</text></svg>';
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function makeLocalMachineIcon(label, bg) {
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96"><rect width="96" height="96" rx="14" fill="' + (bg || '#0f294a') + '"/><text x="48" y="55" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#fff" text-anchor="middle">' + label + '</text></svg>';
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    window.handleOperatorFileUpload = function(inputEl, previewImgId, hiddenInputId) {
+      var file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function(evt) {
+        var img = new Image();
+        img.onload = function() {
+          var canvas = document.createElement('canvas');
+          canvas.width = 120; canvas.height = 120;
+          var ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, 120, 120);
+          var compressed = canvas.toDataURL('image/jpeg', 0.72);
+          var prev = document.getElementById(previewImgId);
+          var hid = document.getElementById(hiddenInputId);
+          if (prev) prev.src = compressed;
+          if (hid) hid.value = compressed;
+        };
+        img.src = evt.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
+
+    function normalizeGitHubUrl(rawUrl) {
+      var u = String(rawUrl || '').trim();
+      if (!u) return '';
+      if (u.indexOf('github.com/') !== -1 && u.indexOf('/blob/') !== -1) {
+        return u.replace('https://github.com/', 'https://raw.githubusercontent.com/').replace('/blob/', '/');
+      }
+      return u;
+    }
+
+    // =========================================================================
+    // STATE SLIDESHOW (MULTI-VIDEO & PPTX URL)
+    // =========================================================================
+    var slideshowActive = false;
+    var slideshowTimer = null;
+    var slideshowIdx = 0;
+    var slideshowConfig = (function() {
+      try {
+        var saved = localStorage.getItem('henkaten_slideshow_cfg_v4');
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return {
+        items: [
+          { key: 'dashboard', type: 'page', enabled: true, delaySec: 20 },
+          { key: 'henkaten_4m', type: 'page', enabled: true, delaySec: 12 },
+          { key: 'absensi', type: 'page', enabled: true, delaySec: 10 },
+          { key: 'manpower_shift', type: 'page', enabled: false, delaySec: 12 },
+          { key: 'skill_matrix', type: 'page', enabled: false, delaySec: 12 },
+          { key: 'struktur_org', type: 'page', enabled: false, delaySec: 12 },
+          { key: 'fleet_tools', type: 'page', enabled: false, delaySec: 10 },
+          { key: 'informasi', type: 'page', enabled: true, delaySec: 10 },
+          { key: 'safety_5s', type: 'page', enabled: false, delaySec: 10 },
+          { key: 'training', type: 'page', enabled: false, delaySec: 10 }
+        ]
+      };
+    })();
+
+    var DEFAULT_ZONES_PROD = [
+      { zone_id: 'COMMAND', zone_name: 'Supervisor & Leader Group', standard_mp_per_shift: 2, s1: 2, s2: 0, s3: 0, active_shifts: 'Shift 1,Shift 2,Shift 3', min_skill: 4, required_spec: 'MOBILE-SCANNER' },
+      { zone_id: 'LEADER-SHIFT', zone_name: 'Team Leader Shift', standard_mp_per_shift: 1, s1: 1, s2: 1, s3: 1, active_shifts: 'Shift 1,Shift 2,Shift 3', min_skill: 4, required_spec: 'MOBILE-SCANNER' },
+      { zone_id: 'ADMIN-LOG', zone_name: 'Administrasi Logistic', standard_mp_per_shift: 2, s1: 2, s2: 0, s3: 0, active_shifts: 'Shift 1', min_skill: 3, required_spec: 'PC-EKANBAN' },
+      { zone_id: 'PREP-TMMIN', zone_name: 'Prepare TMMIN & Reguler', standard_mp_per_shift: 1, s1: 1, s2: 0, s3: 1, active_shifts: 'Shift 1,Shift 3', min_skill: 3, required_spec: 'MOBILE-SCANNER' },
+      { zone_id: 'PREP-MMKI', zone_name: 'Prepare MMKI', standard_mp_per_shift: 1, s1: 1, s2: 1, s3: 1, active_shifts: 'Shift 1,Shift 2,Shift 3', min_skill: 3, required_spec: 'MOBILE-SCANNER,TROLLEY-SHOPPING' },
+      { zone_id: 'PREP-ADM', zone_name: 'Prepare ADM', standard_mp_per_shift: 1, s1: 1, s2: 1, s3: 0, active_shifts: 'Shift 1,Shift 2', min_skill: 3, required_spec: 'MOBILE-SCANNER' },
+      { zone_id: 'EMPTY-BOX', zone_name: 'Empty Box & Returnable', standard_mp_per_shift: 2, s1: 2, s2: 0, s3: 2, active_shifts: 'Shift 1,Shift 3', min_skill: 2, required_spec: 'FORKLIFT-SHARED' },
+      { zone_id: 'WORKSHOP', zone_name: 'Workshop & Maintenance', standard_mp_per_shift: 1, s1: 1, s2: 0, s3: 0, active_shifts: 'Shift 1', min_skill: 3, required_spec: 'TOOLS-WELD' }
+    ];
+
+    var appState = {
+      zones: JSON.parse(JSON.stringify(DEFAULT_ZONES_PROD)),
+      skillColumns: [
+        { zone_id: 'PREP-TMMIN', label: 'Prep TMMIN' },
+        { zone_id: 'PREP-MMKI', label: 'Prep MMKI' },
+        { zone_id: 'PREP-ADM', label: 'Prep ADM' },
+        { zone_id: 'ADMIN-LOG', label: 'Admin SJ' },
+        { zone_id: 'EMPTY-BOX', label: 'Empty Box' },
+        { zone_id: 'WORKSHOP', label: 'Workshop' }
+      ],
+      operators: IS_PREVIEW ? [
+        { nik: 'LOG-000', name: 'Wayono', phone: '0812-8409-0852', role_title: 'Manager PPIC', default_zone: 'COMMAND', shift_group: 'All Shift', slot_name: 'Manager', status: 'Hadir', photo: makeLocalAvatar('Wayono', '#0f172a') },
+        { nik: 'LOG-001', name: 'H. Bambang Sutrisno', phone: '0811-1020-3001', role_title: 'Supervisor Logistic', default_zone: 'COMMAND', shift_group: 'All Shift', slot_name: 'Supervisor', status: 'Hadir', photo: makeLocalAvatar('Bambang S', '#0f294a') },
+        { nik: 'LOG-002', name: 'Dedi Hermawan', phone: '0812-2030-4002', role_title: 'Leader Group Logistic', default_zone: 'COMMAND', shift_group: 'All Shift', slot_name: 'Leader Group', status: 'Hadir', photo: makeLocalAvatar('Dedi H', '#9f1239') },
+        { nik: 'LOG-003', name: 'Agus Salim', phone: '0812-8840-1101', role_title: 'Leader Shift 1', default_zone: 'LEADER-SHIFT', shift_group: 'Shift 1', slot_name: 'Leader S1', status: 'Hadir', photo: makeLocalAvatar('Agus S', '#1d4ed8') },
+        { nik: 'LOG-004', name: 'Rian Hidayat', phone: '0813-9921-2202', role_title: 'Leader Shift 2', default_zone: 'LEADER-SHIFT', shift_group: 'Shift 2', slot_name: 'Leader S2', status: 'Hadir', photo: makeLocalAvatar('Rian H', '#4338ca') },
+        { nik: 'LOG-005', name: 'Wahyu Nugroho', phone: '0857-7710-3303', role_title: 'Leader Shift 3', default_zone: 'LEADER-SHIFT', shift_group: 'Shift 3', slot_name: 'Leader S3', status: 'Hadir', photo: makeLocalAvatar('Wahyu N', '#0369a1') },
+        { nik: 'LOG-006', name: 'Siti Rahmawati', phone: '0812-3344-5506', role_title: 'Admin Logistic 1', default_zone: 'ADMIN-LOG', shift_group: 'Shift 1', slot_name: 'Admin TMMIN/ADM', status: 'Hadir', photo: makeLocalAvatar('Siti R', '#be185d') },
+        { nik: 'LOG-007', name: 'Nadia Putri', phone: '0812-3344-5507', role_title: 'Admin Logistic 2', default_zone: 'ADMIN-LOG', shift_group: 'Shift 1', slot_name: 'Admin MMKI/Reg', status: 'Hadir', photo: makeLocalAvatar('Nadia P', '#9d174d') },
+        { nik: 'LOG-008', name: 'Fajar Pratama', phone: '0813-4455-6608', role_title: 'Prepare TMMIN S1', default_zone: 'PREP-TMMIN', shift_group: 'Shift 1', slot_name: 'Prepare TMMIN (1 MP)', status: 'Hadir', photo: makeLocalAvatar('Fajar P', '#047857') },
+        { nik: 'LOG-009', name: 'Gilang Ramadhan', phone: '0813-4455-6609', role_title: 'Prepare TMMIN S3', default_zone: 'PREP-TMMIN', shift_group: 'Shift 3', slot_name: 'Prepare TMMIN (1 MP)', status: 'Hadir', photo: makeLocalAvatar('Gilang R', '#065f46') },
+        { nik: 'LOG-010', name: 'Rizky Maulana', phone: '0856-7788-9910', role_title: 'Prepare MMKI S1', default_zone: 'PREP-MMKI', shift_group: 'Shift 1', slot_name: 'Prepare MMKI (1 MP)', status: 'Sakit', photo: makeLocalAvatar('Rizky M', '#b45309') },
+        { nik: 'LOG-011', name: 'Dimas Saputra', phone: '0856-7788-9911', role_title: 'Prepare MMKI S2', default_zone: 'PREP-MMKI', shift_group: 'Shift 2', slot_name: 'Prepare MMKI (1 MP)', status: 'Hadir', photo: makeLocalAvatar('Dimas S', '#0f766e') },
+        { nik: 'LOG-012', name: 'Arif Budiman', phone: '0856-7788-9912', role_title: 'Prepare MMKI S3', default_zone: 'PREP-MMKI', shift_group: 'Shift 3', slot_name: 'Prepare MMKI (1 MP)', status: 'Hadir', photo: makeLocalAvatar('Arif B', '#115e59') },
+        { nik: 'LOG-013', name: 'Eko Prasetyo', phone: '0812-1122-3313', role_title: 'Prepare ADM S1', default_zone: 'PREP-ADM', shift_group: 'Shift 1', slot_name: 'Prepare ADM (1 MP)', status: 'Hadir', photo: makeLocalAvatar('Eko P', '#1e40af') },
+        { nik: 'LOG-014', name: 'Taufik Ismail', phone: '0812-1122-3314', role_title: 'Prepare ADM S2', default_zone: 'PREP-ADM', shift_group: 'Shift 2', slot_name: 'Prepare ADM (1 MP)', status: 'Hadir', photo: makeLocalAvatar('Taufik I', '#1d4ed8') },
+        { nik: 'LOG-015', name: 'Hendra Wijaya', phone: '0813-6677-8815', role_title: 'Empty Box 1 (S1)', default_zone: 'EMPTY-BOX', shift_group: 'Shift 1', slot_name: 'Empty Box #1', status: 'Hadir', photo: makeLocalAvatar('Hendra W', '#b45309') },
+        { nik: 'LOG-016', name: 'Joko Susilo', phone: '0813-6677-8816', role_title: 'Empty Box 2 (S1)', default_zone: 'EMPTY-BOX', shift_group: 'Shift 1', slot_name: 'Empty Box #2', status: 'Hadir', photo: makeLocalAvatar('Joko S', '#475569') },
+        { nik: 'LOG-017', name: 'Slamet Riyadi', phone: '0813-6677-8817', role_title: 'Empty Box 1 (S3)', default_zone: 'EMPTY-BOX', shift_group: 'Shift 3', slot_name: 'Empty Box #1', status: 'Hadir', photo: makeLocalAvatar('Slamet R', '#334155') },
+        { nik: 'LOG-018', name: 'Bayu Setiawan', phone: '0813-6677-8818', role_title: 'Empty Box 2 (S3)', default_zone: 'EMPTY-BOX', shift_group: 'Shift 3', slot_name: 'Empty Box #2', status: 'Hadir', photo: makeLocalAvatar('Bayu S', '#1e293b') },
+        { nik: 'LOG-019', name: 'Kurniawan (Teknisi)', phone: '0812-9900-1119', role_title: 'Workshop & Trolley', default_zone: 'WORKSHOP', shift_group: 'Shift 1', slot_name: 'Workshop PIC', status: 'Hadir', photo: makeLocalAvatar('Kurniawan', '#6d28d9') }
+      ] : [],
+      docs: {
+        sop: {
+          code: 'SOP-LOG-4M-001', rev: 'Rev. 04', title: 'PROSEDUR PENGENDALIAN 4M LOGISTIC',
+          items: [
+            'Deteksi dini perubahan Man, Mobile Scanner/Trolley/Forklift, Box/Kanban, & Metode.',
+            'Pasang penanda warna pada Papan Henkaten sebelum proses jalan.',
+            'Lakukan 100% Double-Check pada 3 pallet/box pertama sebelum diserahkan ke Log Partner.',
+            'Verifikasi & approval oleh Admin (Supervisor / Leader Group).'
+          ]
+        },
+        ik_henkaten: {
+          code: 'IK HENKATEN (IK-LOG-4M-002)', rev: 'Rev. 03', title: 'INSTRUKSI KERJA PENGGANTIAN 4M',
+          items: [
+            'Pengganti Tim Prepare (1 MP/Shift) wajib lolos Skill Matrix >= Lv.3.',
+            'Alat kerja Prepare & Leader wajib cek Mobile Scanner & Trolley Shopping MMKI.',
+            'Pemakaian 2 unit Forklift Shared wajib pre-use check P2H.',
+            'Monitor hasil kerja selama 1 shift penuh sebelum status di-Close oleh Admin.'
+          ]
+        },
+        ik_abnormality: {
+          code: 'IK ABNORMALITY (IK-LOG-ABN-003)', rev: 'STOP-CALL-WAIT', title: 'PENANGANAN KETIDAKSESUAIAN LOGISTIC',
+          items: [
+            'STOP: Hentikan prepare/loading bila ada salah part, salah label, atau box rusak.',
+            'CALL: Lapor ke Leader Shift / Leader Group maksimal 5 menit.',
+            'ISOLASI: Pisahkan barang suspect ke area Red Box / Karantina.',
+            'WAIT: Tunggu instruksi & verifikasi ulang sebelum diserahkan ke Log Partner.'
+          ]
+        }
+      },
+      safety5s: {
+        area: 'AREA LOADING & PREPARE',
+        beforeText: 'Trolley MMKI & jalur forklift belum diberi garis parkir.',
+        afterText: 'Marking kuning terpasang & 2 Forklift Shared parkir aman.',
+        beforePhoto: makeLocalMachineIcon('BEFORE', '#991b1b'),
+        afterPhoto: makeLocalMachineIcon('AFTER', '#065f46'),
+        pic: 'Leader Shift & Workshop',
+        updatedDate: new Date().toISOString().split('T')[0]
+      },
+      trainings: IS_PREVIEW ? [
+        { id: 'TR-01', title: 'Refreshment e-Kanban & Trolley Shopping MMKI', target: 'Operator Empty Box & Relief (Target Lv.3)', schedule: '05 Des 2026', trainer: 'Dedi Hermawan (LG)', status: 'On-Schedule' },
+        { id: 'TR-02', title: 'Sertifikasi Cross-Skill Prepare TMMIN & ADM', target: 'Tim Prepare & Admin Logistic', schedule: '01 Des 2026', trainer: 'H. Bambang S (SPV)', status: 'Certified 100%' }
+      ] : [],
+      informasi: IS_PREVIEW ? [
+        { id: 'INF-01', date: new Date().toISOString().split('T')[0], priority: 'Penting', title: 'Briefing Pagi & Pre-Use Check', content: 'Seluruh operator wajib melakukan P2H Forklift & cek Mobile Scanner sebelum shift dimulai.', created_by: 'H. Bambang Sutrisno (SPV)' }
+      ] : [],
+      skillMatrix: IS_PREVIEW ? [
+        { nik: 'LOG-002', zone_id: 'PREP-TMMIN', skill_level: 4 }, { nik: 'LOG-002', zone_id: 'PREP-MMKI', skill_level: 4 }, { nik: 'LOG-002', zone_id: 'PREP-ADM', skill_level: 4 },
+        { nik: 'LOG-003', zone_id: 'PREP-TMMIN', skill_level: 4 }, { nik: 'LOG-003', zone_id: 'PREP-MMKI', skill_level: 4 }, { nik: 'LOG-003', zone_id: 'PREP-ADM', skill_level: 4 },
+        { nik: 'LOG-004', zone_id: 'PREP-MMKI', skill_level: 4 }, { nik: 'LOG-004', zone_id: 'PREP-ADM', skill_level: 4 },
+        { nik: 'LOG-005', zone_id: 'PREP-TMMIN', skill_level: 4 }, { nik: 'LOG-005', zone_id: 'PREP-MMKI', skill_level: 4 },
+        { nik: 'LOG-008', zone_id: 'PREP-TMMIN', skill_level: 4 }, { nik: 'LOG-009', zone_id: 'PREP-TMMIN', skill_level: 3 },
+        { nik: 'LOG-010', zone_id: 'PREP-MMKI', skill_level: 3 }, { nik: 'LOG-011', zone_id: 'PREP-MMKI', skill_level: 4 }, { nik: 'LOG-012', zone_id: 'PREP-MMKI', skill_level: 3 },
+        { nik: 'LOG-013', zone_id: 'PREP-ADM', skill_level: 4 }, { nik: 'LOG-014', zone_id: 'PREP-ADM', skill_level: 3 },
+        { nik: 'LOG-015', zone_id: 'EMPTY-BOX', skill_level: 4 }, { nik: 'LOG-015', zone_id: 'PREP-MMKI', skill_level: 3 },
+        { nik: 'LOG-016', zone_id: 'EMPTY-BOX', skill_level: 3 }, { nik: 'LOG-016', zone_id: 'PREP-MMKI', skill_level: 1 },
+        { nik: 'LOG-017', zone_id: 'EMPTY-BOX', skill_level: 3 }, { nik: 'LOG-018', zone_id: 'EMPTY-BOX', skill_level: 3 },
+        { nik: 'LOG-006', zone_id: 'ADMIN-LOG', skill_level: 4 }, { nik: 'LOG-007', zone_id: 'ADMIN-LOG', skill_level: 3 },
+        { nik: 'LOG-019', zone_id: 'WORKSHOP', skill_level: 4 }
+      ] : [],
+      machines: IS_PREVIEW ? [
+        { machine_code: 'SCN-TMM-01', machine_name: 'Mobile Scanner Prepare TMMIN', spec_type: 'MOBILE-SCANNER', zone_id: 'PREP-TMMIN', status: 'Running', photo: makeLocalMachineIcon('SCAN', '#0f294a') },
+        { machine_code: 'SCN-MMK-01', machine_name: 'Mobile Scanner Prepare MMKI', spec_type: 'MOBILE-SCANNER', zone_id: 'PREP-MMKI', status: 'Running', photo: makeLocalMachineIcon('SCAN', '#0f294a') },
+        { machine_code: 'SCN-ADM-01', machine_name: 'Mobile Scanner Prepare ADM', spec_type: 'MOBILE-SCANNER', zone_id: 'PREP-ADM', status: 'Running', photo: makeLocalMachineIcon('SCAN', '#0f294a') },
+        { machine_code: 'SCN-LDR-01', machine_name: 'Mobile Scanner Team Leader', spec_type: 'MOBILE-SCANNER', zone_id: 'LEADER-SHIFT', status: 'Running', photo: makeLocalMachineIcon('SCAN', '#0f294a') },
+        { machine_code: 'SCN-BKP-01', machine_name: 'Mobile Scanner Cadangan (Backup)', spec_type: 'MOBILE-SCANNER', zone_id: 'STANDBY', status: 'Standby', photo: makeLocalMachineIcon('SCAN', '#1e3a8a') },
+        { machine_code: 'TRL-MMK-01', machine_name: 'Trolley Shopping Picking MMKI', spec_type: 'TROLLEY-SHOPPING', zone_id: 'PREP-MMKI', status: 'Running', photo: makeLocalMachineIcon('TRLY', '#065f46') },
+        { machine_code: 'TRL-MMK-BKP', machine_name: 'Trolley Shopping Cadangan MMKI', spec_type: 'TROLLEY-SHOPPING', zone_id: 'STANDBY', status: 'Standby', photo: makeLocalMachineIcon('TRLY', '#1e3a8a') },
+        { machine_code: 'FLT-SHR-01', machine_name: 'Forklift Counterbalance #01 (Shared)', spec_type: 'FORKLIFT-SHARED', zone_id: 'SHARED-POOL', status: 'Running', photo: makeLocalMachineIcon('FLT-1', '#1d4ed8') },
+        { machine_code: 'FLT-SHR-02', machine_name: 'Forklift Counterbalance #02 (Shared)', spec_type: 'FORKLIFT-SHARED', zone_id: 'SHARED-POOL', status: 'Running', photo: makeLocalMachineIcon('FLT-2', '#1d4ed8') }
+      ] : [],
+      henkatenLogs: IS_PREVIEW ? [
+        {
+          log_id: 'HK-LOG-001', date: new Date().toISOString().split('T')[0], shift: 'Shift 1', zone_id: 'PREP-MMKI',
+          category_4m: 'Man', slot_affected: 'Prepare MMKI (1 MP)', original_nik: 'LOG-010',
+          original_name: 'Rizky Maulana (Prepare MMKI S1)', replacement_nik: 'LOG-015',
+          replacement_name: 'Hendra Wijaya (Empty Box S1 — Certified MMKI Lv.3)',
+          description: '1 MP Prepare MMKI Shift 1 izin sakit, digantikan MP Backup Hendra Wijaya (Skill Matrix MMKI Lv.3).',
+          status: 'Active', created_by: 'Agus Salim (Leader S1)', approved_by: ''
+        }
+      ] : []
+    };
+
+    // =========================================================================
+    // EVENT DELEGATION & INIT
+    // =========================================================================
+    var isDelegationBound = false;
+    function bindGlobalDelegation() {
+      if (isDelegationBound) return;
+      isDelegationBound = true;
+
+      document.addEventListener('click', function(e) {
+        var el = e.target;
+        if (el && el.nodeType === 3) el = el.parentElement;
+        while (el && el !== document) {
+          if (el.getAttribute) {
+            var act = el.getAttribute('data-action');
+            if (act) {
+              e.preventDefault();
+              e.stopPropagation();
+              if (act === 'manualShift') { window.manualSelectShift(el.getAttribute('data-shift')); return; }
+              if (act === 'toggleAutoShift') { window.toggleAutoShift(); return; }
+              if (act === 'toggleFullscreen') { window.toggleTvFullscreen(); return; }
+              if (act === 'syncData') { window.manualSyncData(); return; }
+              if (act === 'toggleSlideshow') { window.toggleSlideshow(); return; }
+              if (act === 'openSlideshowModal') { window.openSlideshowModal(); return; }
+              if (act === 'saveSlideshowConfig') { window.saveSlideshowConfig(); return; }
+              if (act === 'addVideoSlide') { window.addMediaSlideItem('video'); return; }
+              if (act === 'addPptSlide') { window.addMediaSlideItem('ppt'); return; }
+              if (act === 'moveSlideUp') { window.moveSlideItem(Number(el.getAttribute('data-idx')), -1); return; }
+              if (act === 'moveSlideDown') { window.moveSlideItem(Number(el.getAttribute('data-idx')), 1); return; }
+              if (act === 'removeSlide') { window.removeSlideItem(Number(el.getAttribute('data-idx'))); return; }
+              if (act === 'skipMediaSlide') { window.advanceSlideshow(); return; }
+              if (act === 'openLogin') { window.openAdminOrManage(); return; }
+              if (act === 'logoutUser') { window.logoutUser(); return; }
+              if (act === 'backToBoard') { window.backToTvBoard(); return; }
+              if (act === 'navPrev') { window.navigateSection(-1); return; }
+              if (act === 'navNext') { window.navigateSection(1); return; }
+              if (act === 'closeModal') { window.closeModalById(el.getAttribute('data-target')); return; }
+              if (act === 'demoLogin') { window.quickDemoLogin(el.getAttribute('data-role')); return; }
+              if (act === 'verifyLog') { window.verifyAndCloseLog(el.getAttribute('data-id')); return; }
+              if (act === 'cycleSkill') { window.cycleOperatorSkill(el.getAttribute('data-nik'), el.getAttribute('data-zone')); return; }
+              if (act === 'openPhoto') { window.openEditPhotoModal(el.getAttribute('data-nik')); return; }
+              if (act === 'openEditOp') { window.openEditOperatorModal(el.getAttribute('data-nik')); return; }
+              if (act === 'openDeleteOp') { window.openDeleteOperatorModal(el.getAttribute('data-nik')); return; }
+              if (act === 'confirmDeleteOp') { window.confirmDeleteOperator(); return; }
+              if (act === 'bulkRotateShift') { window.bulkRotateOperatorShift(); return; }
+              if (act === 'toggleTraining') { window.toggleTrainingStatus(el.getAttribute('data-id')); return; }
+              if (act === 'deleteTraining') { window.deleteTrainingItem(el.getAttribute('data-id')); return; }
+              if (act === 'deleteInfo') { window.deleteInformasiItem(el.getAttribute('data-id')); return; }
+            }
+            var sec = el.getAttribute('data-section');
+            if (sec) {
+              e.preventDefault();
+              e.stopPropagation();
+              window.openSectionPage(sec);
+              return;
+            }
+          }
+          el = el.parentElement;
+        }
+      }, true);
+
+      var loginForm = document.getElementById('formLoginModal');
+      if (loginForm) loginForm.addEventListener('submit', window.handleLoginSubmit);
+      var photoForm = document.getElementById('formEditPhoto');
+      if (photoForm) photoForm.addEventListener('submit', window.submitOperatorPhotoUpdate);
+      var editOpForm = document.getElementById('formEditOperator');
+      if (editOpForm) editOpForm.addEventListener('submit', window.submitEditOperator);
+      var photoInput = document.getElementById('inpPhotoFile');
+      if (photoInput) {
+        photoInput.addEventListener('change', function() {
+          window.handleOperatorFileUpload(this, 'editPhotoPreview', 'editPhotoCompressed');
+        });
+      }
+      var vidEl = document.getElementById('localSlideVideoEl');
+      if (vidEl) {
+        vidEl.addEventListener('ended', function() {
+          if (slideshowActive) window.advanceSlideshow();
+        });
+      }
+    }
+
+    function initTvBoard() {
+      bindGlobalDelegation();
+      var demoBtns = document.getElementById('previewDemoLoginBtns');
+      if (demoBtns && !IS_PREVIEW) demoBtns.classList.add('hidden');
+      loadAppStateFromCache();
+      updateNetworkStatusUi();
+      window.addEventListener('online', function() {
+        updateNetworkStatusUi();
+        if (!IS_PREVIEW && typeof google !== 'undefined' && google.script && google.script.run) loadProductionDataFromSheets(false);
+      });
+      window.addEventListener('offline', updateNetworkStatusUi);
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch(function() {});
+      }
+      selectedShift = detectActiveShiftByTime(new Date());
+      updateRoleUi();
+      startClockLoop();
+      window.setSelectedShift(selectedShift);
+      if (!IS_PREVIEW && typeof google !== 'undefined' && google.script && google.script.run) {
+        loadProductionDataFromSheets(false);
+      }
+    }
+
+    function saveAppStateToCache() {
+      try {
+        localStorage.setItem(APP_CACHE_KEY, JSON.stringify({
+          appState: appState,
+          shiftSchedule: shiftSchedule,
+          slideshowConfig: slideshowConfig,
+          savedAt: Date.now()
+        }));
+      } catch (e) {}
+    }
+
+    function loadAppStateFromCache() {
+      try {
+        var raw = localStorage.getItem(APP_CACHE_KEY);
+        if (!raw) return false;
+        var parsed = JSON.parse(raw);
+        if (parsed && parsed.appState) {
+          appState = Object.assign(appState, parsed.appState);
+          if (parsed.shiftSchedule) shiftSchedule = Object.assign(shiftSchedule, parsed.shiftSchedule);
+          if (parsed.slideshowConfig && parsed.slideshowConfig.items) {
+            slideshowConfig = parsed.slideshowConfig;
+          }
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    function updateNetworkStatusUi() {
+      var badge = document.getElementById('netStatusBadge');
+      if (!badge) return;
+      var online = navigator.onLine !== false;
+      if (online) {
+        badge.className = 'inline-flex items-center gap-1 px-2 h-8 rounded border text-[9px] font-black uppercase bg-emerald-100 text-emerald-800 border-emerald-300';
+        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>ON';
+      } else {
+        badge.className = 'inline-flex items-center gap-1 px-2 h-8 rounded border text-[9px] font-black uppercase bg-rose-100 text-rose-800 border-rose-300';
+        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>OFF';
+      }
+    }
+
+    window.manualSyncData = function() {
+      updateNetworkStatusUi();
+      if (navigator.onLine === false) {
+        window.showToast('Mode OFFLINE: Menampilkan data dari cache lokal.', 'info');
+        return;
+      }
+      if (IS_PREVIEW || typeof google === 'undefined' || !google.script || !google.script.run) {
+        saveAppStateToCache();
+        window.showToast('Cache lokal diperbarui (Mode Preview).', 'success');
+        return;
+      }
+      window.showToast('Menyinkronkan data dari Google Sheets...', 'info');
+      loadProductionDataFromSheets(true);
+    };
+
+    function loadProductionDataFromSheets(showNotify) {
+      google.script.run
+        .withSuccessHandler(function(res) {
+          if (res && res.status === 'success' && res.data) {
+            var d = res.data;
+            appState.zones = (d.zones && d.zones.length > 0) ? d.zones.filter(function(z) { return z.zone_id !== 'DELIVERY'; }) : JSON.parse(JSON.stringify(DEFAULT_ZONES_PROD));
+            appState.operators = (d.operators || []).map(function(op) {
+              if (!op.photo) op.photo = makeLocalAvatar(op.name, '#0f294a');
+              return op;
+            });
+            appState.skillMatrix = d.skillMatrix || [];
+            if (d.skillColumns && d.skillColumns.length > 0) appState.skillColumns = d.skillColumns;
+            appState.machines = (d.machines || []).map(function(mc) {
+              if (!mc.photo) mc.photo = makeLocalMachineIcon(mc.spec_type ? mc.spec_type.slice(0, 4) : 'ALAT', '#0f294a');
+              return mc;
+            });
+            appState.henkatenLogs = d.henkatenLogs || [];
+            if (d.safety5s) {
+              appState.safety5s.area = d.safety5s.area || appState.safety5s.area;
+              appState.safety5s.beforeText = d.safety5s.beforeText || appState.safety5s.beforeText;
+              appState.safety5s.afterText = d.safety5s.afterText || appState.safety5s.afterText;
+              if (d.safety5s.beforePhoto) appState.safety5s.beforePhoto = d.safety5s.beforePhoto;
+              if (d.safety5s.afterPhoto) appState.safety5s.afterPhoto = d.safety5s.afterPhoto;
+              appState.safety5s.pic = d.safety5s.pic || appState.safety5s.pic;
+              appState.safety5s.updatedDate = d.safety5s.updatedDate || appState.safety5s.updatedDate;
+            }
+            if (d.trainings) appState.trainings = d.trainings;
+            if (d.informasi) appState.informasi = d.informasi;
+            if (d.docs && Object.keys(d.docs).length > 0) {
+              Object.keys(d.docs).forEach(function(k) { appState.docs[k] = d.docs[k]; });
+            }
+            if (d.shiftSchedule) shiftSchedule = Object.assign(shiftSchedule, d.shiftSchedule);
+            if (d.slideshowConfig && d.slideshowConfig.items) {
+              slideshowConfig = d.slideshowConfig;
+              try { localStorage.setItem(SLIDE_CACHE_KEY, JSON.stringify(slideshowConfig)); } catch (e) {}
+            }
+            saveAppStateToCache();
+            updateHeaderShiftUi();
+            renderTvDashboard();
+            if (currentSectionKey) renderSectionPage(currentSectionKey);
+            if (showNotify) window.showToast('Sinkronisasi berhasil!', 'success');
+          }
+        })
+        .withFailureHandler(function(err) {
+          loadAppStateFromCache();
+          window.showToast('Offline/Gagal sync, memakai cache lokal: ' + err.message, 'error');
+        })
+        .getInitialData();
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initTvBoard);
+    else initTvBoard();
+
+    // =========================================================================
+    // JAM & AUTO-SHIFT
+    // =========================================================================
+    function timeToMinutes(hhmm) {
+      var p = String(hhmm).split(':').map(Number);
+      return (p[0] || 0) * 60 + (p[1] || 0);
+    }
+    function isTimeInRange(nowMin, startStr, endStr) {
+      var s = timeToMinutes(startStr), e = timeToMinutes(endStr);
+      if (s === e) return false;
+      return s < e ? (nowMin >= s && nowMin < e) : (nowMin >= s || nowMin < e);
+    }
+    function detectActiveShiftByTime(d) {
+      var m = d.getHours() * 60 + d.getMinutes();
+      if (isTimeInRange(m, shiftSchedule.s1Start, shiftSchedule.s1End)) return 'Shift 1';
+      if (isTimeInRange(m, shiftSchedule.s2Start, shiftSchedule.s2End)) return 'Shift 2';
+      return 'Shift 3';
+    }
+    function startClockLoop() {
+      var tick = function() {
+        var now = new Date();
+        var detected = detectActiveShiftByTime(now);
+        if (autoShiftEnabled && detected !== selectedShift) {
+          window.setSelectedShift(detected);
+          window.showToast('Auto-Shift: Pindah ke ' + detected, 'info');
+        }
+        var days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+        var months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+        var dEl = document.getElementById('hdrDayName');
+        var cEl = document.getElementById('hdrDateClock');
+        if (dEl) dEl.textContent = days[now.getDay()];
+        if (cEl) cEl.textContent = String(now.getDate()).padStart(2, '0') + ' ' + months[now.getMonth()] + ' ' + now.toTimeString().slice(0, 5);
+      };
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    window.manualSelectShift = function(shiftName) {
+      autoShiftEnabled = false;
+      window.setSelectedShift(shiftName);
+      window.showToast('Manual: ' + shiftName, 'info');
+    };
+    window.toggleAutoShift = function() {
+      autoShiftEnabled = !autoShiftEnabled;
+      if (autoShiftEnabled) window.setSelectedShift(detectActiveShiftByTime(new Date()));
+      else updateHeaderShiftUi();
+    };
+    window.setSelectedShift = function(shiftName) {
+      selectedShift = shiftName;
+      updateHeaderShiftUi();
+      renderTvDashboard();
+      if (currentSectionKey) renderSectionPage(currentSectionKey);
+    };
+
+    function updateHeaderShiftUi() {
+      var codeMap = { 'Shift 1': 'S1', 'Shift 2': 'S2', 'Shift 3': 'S3' };
+      document.getElementById('bigShiftCode').textContent = codeMap[selectedShift] || 'S1';
+      document.getElementById('autoShiftIndicator').textContent = autoShiftEnabled ? 'AUTO' : 'MAN';
+      document.getElementById('card4mShiftTag').textContent = selectedShift.toUpperCase();
+      document.getElementById('absShiftLabel').textContent = selectedShift.toUpperCase();
+      document.getElementById('footerShiftInfo').textContent =
+        'S1: ' + shiftSchedule.s1Start + '-' + shiftSchedule.s1End + ' | S2: ' + shiftSchedule.s2Start + '-' + shiftSchedule.s2End + ' | S3: ' + shiftSchedule.s3Start + '-' + shiftSchedule.s3End;
+
+      var picLeader = appState.operators.find(function(o) { return o.default_zone === 'LEADER-SHIFT' && o.shift_group === selectedShift; })
+        || appState.operators.find(function(o) { return o.slot_name === 'Leader Group'; });
+      document.getElementById('hdrLeaderShiftLabel').textContent = 'PIC ' + selectedShift.toUpperCase();
+      if (picLeader) {
+        document.getElementById('hdrLeaderName').textContent = picLeader.name;
+        document.getElementById('hdrLeaderPhone').innerHTML = '&#128222; ' + (picLeader.phone || '-');
+        document.getElementById('hdrLeaderPhoto').src = picLeader.photo;
+      } else {
+        document.getElementById('hdrLeaderName').textContent = '-';
+        document.getElementById('hdrLeaderPhone').innerHTML = '&#128222; -';
+        document.getElementById('hdrLeaderPhoto').src = makeLocalAvatar('Leader', '#1d4ed8');
+      }
+
+      var pills = document.querySelectorAll('.shift-pill');
+      for (var i = 0; i < pills.length; i++) {
+        var btn = pills[i];
+        var active = btn.getAttribute('data-shift') === selectedShift;
+        btn.className = active
+          ? 'shift-pill px-2 py-1 rounded text-[10px] font-black bg-[#0f294a] text-white cursor-pointer'
+          : 'shift-pill px-2 py-1 rounded text-[10px] font-bold text-slate-600 hover:bg-slate-200 cursor-pointer';
+      }
+    }
+
+    // =========================================================================
+    // RENDER DASHBOARD UTAMA
+    // =========================================================================
+    function renderTvDashboard() {
+      var activeLogs = appState.henkatenLogs.filter(function(l) { return l.status === 'Active' && l.shift === selectedShift; });
+
+      var spv = appState.operators.find(function(o) { return o.slot_name === 'Supervisor' || (o.role_title && o.role_title.toLowerCase().indexOf('supervisor') !== -1); });
+      var lg = appState.operators.find(function(o) { return o.slot_name === 'Leader Group' || (o.role_title && o.role_title.toLowerCase().indexOf('leader group') !== -1); });
+      var leaders = appState.operators.filter(function(o) { return o.default_zone === 'LEADER-SHIFT'; });
+      document.getElementById('tvTotalMpBadge').textContent = appState.operators.length + ' MP';
+      document.getElementById('orgSpvLabel').textContent = spv ? spv.name : '-';
+      document.getElementById('orgLgLabel').textContent = lg ? lg.name : '-';
+      document.getElementById('orgLeadersLabel').textContent = leaders.length > 0
+        ? 'Team Leader: ' + leaders.map(function(l) { return l.name + ' (' + l.shift_group.replace('Shift ', 'S') + ')'; }).join(' | ')
+        : '3 Team Leader: S1 | S2 | S3';
+
+      ['sop', 'ik_henkaten', 'ik_abnormality'].forEach(function(docKey) {
+        var d = appState.docs[docKey];
+        var prefix = docKey === 'sop' ? 'tvSop' : docKey === 'ik_henkaten' ? 'tvIkHenk' : 'tvIkAbn';
+        document.getElementById(prefix + 'Code').textContent = d.code;
+        document.getElementById(prefix + 'Rev').textContent = d.rev;
+        document.getElementById(prefix + 'Title').textContent = d.title;
+        document.getElementById(prefix + 'List').innerHTML = d.items.map(function(it) { return '<li>' + it + '</li>'; }).join('');
+      });
+
+      document.getElementById('tvSafetyAreaBadge').textContent = appState.safety5s.area;
+      document.getElementById('tvSafetyCardBody').innerHTML =
+        '<div class="border border-rose-300 bg-rose-50/70 rounded p-1.5">' +
+          '<span class="inline-block bg-rose-600 text-white font-extrabold px-1.5 py-0.5 rounded text-[8px] mb-0.5">BEFORE</span>' +
+          '<p class="text-slate-700 leading-tight">' + appState.safety5s.beforeText + '</p>' +
+        '</div>' +
+        '<div class="border border-emerald-300 bg-emerald-50/70 rounded p-1.5">' +
+          '<span class="inline-block bg-emerald-600 text-white font-extrabold px-1.5 py-0.5 rounded text-[8px] mb-0.5">AFTER</span>' +
+          '<p class="text-slate-700 leading-tight">' + appState.safety5s.afterText + '</p>' +
+        '</div>';
+
+      document.getElementById('tvTrainingCardBody').innerHTML = appState.trainings.length > 0
+        ? appState.trainings.slice(0, 3).map(function(tr, idx) {
+            return '<div class="p-1.5 rounded ' + (idx === 0 ? 'bg-blue-50 border border-blue-200' : 'bg-emerald-50 border border-emerald-200') + '">' +
+              '<div class="flex justify-between gap-1">' +
+                '<p class="font-extrabold ' + (idx === 0 ? 'text-blue-900' : 'text-emerald-900') + ' truncate">' + tr.title + '</p>' +
+                '<span class="text-[8px] font-black shrink-0 px-1.5 rounded bg-white border border-slate-300">' + tr.schedule + '</span>' +
+              '</div>' +
+              '<p class="text-slate-600 truncate">' + tr.target + ' • <b>' + tr.status + '</b></p>' +
+            '</div>';
+          }).join('')
+        : '<div class="p-2 text-center text-slate-400 font-semibold">Belum ada jadwal training.</div>';
+
+      var statusPill = document.getElementById('card4mStatusPill');
+      if (activeLogs.length > 0) {
+        statusPill.textContent = activeLogs.length + ' HENKATEN AKTIF';
+        statusPill.className = 'text-[9px] px-1.5 py-0.5 rounded font-black text-white badge-henkaten shrink-0';
+      } else {
+        statusPill.textContent = 'ALL NORMAL';
+        statusPill.className = 'text-[9px] px-1.5 py-0.5 rounded font-black bg-emerald-500 text-slate-950 shrink-0';
+      }
+
+      var cats = [
+        { key: 'Man', label: 'MAN', normalText: 'Normal (Sesuai Formasi Standar Shift)', normalAction: 'Kontrol standar berjalan sesuai WI' },
+        { key: 'Material', label: 'MATERIAL', normalText: 'Normal (Tidak ada perubahan lot / box)', normalAction: 'Monitor FIFO & label Kanban' },
+        { key: 'Machine', label: 'MESIN', normalText: 'Normal (Scanner, Trolley MMKI & Forklift OK)', normalAction: 'Pre-use check sebelum shift' },
+        { key: 'Method', label: 'METODE', normalText: 'Normal (Sesuai urutan prepare & serah terima)', normalAction: 'Prepare & Loading sesuai SOP' }
+      ];
+      document.getElementById('tv4mSummaryBody').innerHTML = cats.map(function(c) {
+        var log = activeLogs.find(function(l) { return l.category_4m === c.key; });
+        return '<tr>' +
+          '<td class="border border-slate-300 px-1 py-1 text-center font-black text-white ' + (log ? 'bg-rose-600' : 'bg-emerald-600') + '">' + c.label + '</td>' +
+          '<td class="border border-slate-300 px-1.5 py-1 ' + (log ? 'bg-amber-50 font-bold text-slate-900' : 'text-slate-700') + '">' +
+            (log ? log.original_name + ' &rarr; <span class="text-blue-700">' + log.replacement_name + '</span>' : c.normalText) +
+          '</td>' +
+          '<td class="border border-slate-300 px-1.5 py-1 text-slate-600">' + (log ? log.description : c.normalAction) + '</td>' +
+        '</tr>';
+      }).join('');
+
+      var totStd = 0, totS1 = 0, totS2 = 0, totS3 = 0;
+      document.getElementById('tvManpowerMatrixBody').innerHTML = appState.zones.map(function(z) {
+        var s1Count = appState.operators.filter(function(o) { return o.default_zone === z.zone_id && (o.shift_group === 'Shift 1' || o.shift_group === 'All Shift'); }).length || Number(z.s1 || 0);
+        var s2Count = appState.operators.filter(function(o) { return o.default_zone === z.zone_id && o.shift_group === 'Shift 2'; }).length || Number(z.s2 || 0);
+        var s3Count = appState.operators.filter(function(o) { return o.default_zone === z.zone_id && o.shift_group === 'Shift 3'; }).length || Number(z.s3 || 0);
+        totStd += Number(z.standard_mp_per_shift); totS1 += s1Count; totS2 += s2Count; totS3 += s3Count;
+        return '<tr class="hover:bg-slate-50">' +
+          '<td class="border border-slate-300 px-1.5 py-1 font-bold text-slate-800">' + z.zone_name + '</td>' +
+          '<td class="border border-slate-300 px-1 py-1 text-center font-extrabold bg-slate-100">' + z.standard_mp_per_shift + '</td>' +
+          '<td class="border border-slate-300 px-1 py-1 text-center font-bold ' + (selectedShift === 'Shift 1' ? 'bg-blue-100 text-blue-900 font-black' : '') + '">' + s1Count + '</td>' +
+          '<td class="border border-slate-300 px-1 py-1 text-center font-bold ' + (selectedShift === 'Shift 2' ? 'bg-blue-100 text-blue-900 font-black' : '') + '">' + s2Count + '</td>' +
+          '<td class="border border-slate-300 px-1 py-1 text-center font-bold ' + (selectedShift === 'Shift 3' ? 'bg-blue-100 text-blue-900 font-black' : '') + '">' + s3Count + '</td>' +
+        '</tr>';
+      }).join('') +
+        '<tr class="bg-[#0f294a] text-white font-black">' +
+          '<td class="border border-slate-400 px-1.5 py-1">TOTAL MP INTERNAL</td>' +
+          '<td class="border border-slate-400 px-1 py-1 text-center">' + totStd + '</td>' +
+          '<td class="border border-slate-400 px-1 py-1 text-center">' + totS1 + '</td>' +
+          '<td class="border border-slate-400 px-1 py-1 text-center">' + totS2 + '</td>' +
+          '<td class="border border-slate-400 px-1 py-1 text-center">' + totS3 + '</td>' +
+        '</tr>';
+
+      var skillGroups = appState.skillColumns.slice(0, 5).map(function(col) {
+        var relevant = appState.skillMatrix.filter(function(s) { return s.zone_id === col.zone_id && Number(s.skill_level) > 0; });
+        var pct = relevant.length > 0
+          ? Math.round((relevant.reduce(function(acc, cur) { return acc + Number(cur.skill_level); }, 0) / (relevant.length * 4)) * 100)
+          : 0;
+        return { label: col.label, pct: pct };
+      });
+      document.getElementById('tvSkillBarsContainer').innerHTML = skillGroups.map(function(g) {
+        return '<div>' +
+          '<div class="flex justify-between font-bold text-slate-700 mb-0.5"><span>' + g.label + '</span><span class="text-blue-700">' + g.pct + '%</span></div>' +
+          '<div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden"><div class="bg-blue-600 h-full rounded-full" style="width:' + g.pct + '%"></div></div>' +
+        '</div>';
+      }).join('');
+
+      var shiftOps = appState.operators.filter(function(o) { return o.shift_group === selectedShift || o.shift_group === 'All Shift'; });
+      var isHadir = function(st) { return String(st || '').trim().toLowerCase() === 'hadir'; };
+      var hadirCount = shiftOps.filter(function(o) { return isHadir(o.status); }).length;
+      var absenList = shiftOps.filter(function(o) { return !isHadir(o.status); });
+      var pct = shiftOps.length > 0 ? ((hadirCount / shiftOps.length) * 100).toFixed(1) : '100.0';
+      document.getElementById('tvAttendancePct').textContent = pct + '%';
+      document.getElementById('tvAttendancePct').className = (absenList.length === 0)
+        ? 'text-xl lg:text-2xl font-black text-emerald-600'
+        : 'text-xl lg:text-2xl font-black text-amber-600';
+      document.getElementById('tvAttendanceSummary').innerHTML =
+        '<p class="font-bold text-slate-700">Total ' + selectedShift + ': <b>' + shiftOps.length + ' MP</b> (Hadir: <b class="text-emerald-700">' + hadirCount + '</b>)</p>' +
+        (absenList.length > 0
+          ? absenList.map(function(a) { return '<p class="text-rose-700 font-bold">&#9888; ' + a.name + ' — ' + a.status + '</p>'; }).join('')
+          : '<p class="text-emerald-700 font-bold">&#10003; Semua personel hadir</p>');
+
+      document.getElementById('tvRecordSheetBody').innerHTML = appState.henkatenLogs.length > 0
+        ? appState.henkatenLogs.slice(0, 4).map(function(l) {
+            return '<tr>' +
+              '<td class="border border-slate-300 px-1 py-0.5 whitespace-nowrap font-bold">' + String(l.date).slice(5) + '</td>' +
+              '<td class="border border-slate-300 px-1 py-0.5 font-extrabold">' + String(l.zone_id).replace('PREP-', '') + '</td>' +
+              '<td class="border border-slate-300 px-1 py-0.5 font-bold">' + l.category_4m + '</td>' +
+              '<td class="border border-slate-300 px-1 py-0.5 truncate max-w-[100px]" title="' + l.replacement_name + '">' + l.replacement_name + '</td>' +
+              '<td class="border border-slate-300 px-1 py-0.5 text-center font-black ' + (l.status === 'Active' ? 'text-amber-600' : 'text-emerald-600') + '">' + (l.status === 'Active' ? 'OPEN' : 'OK') + '</td>' +
+            '</tr>';
+          }).join('')
+        : '<tr><td colspan="5" class="border border-slate-300 px-2 py-2 text-center text-slate-400">Belum ada record perubahan 4M</td></tr>';
+
+      var scanners = appState.machines.filter(function(m) { return m.spec_type === 'MOBILE-SCANNER' && m.zone_id !== 'STANDBY'; });
+      var trolleys = appState.machines.filter(function(m) { return m.spec_type === 'TROLLEY-SHOPPING' && m.zone_id !== 'STANDBY'; });
+      var forklifts = appState.machines.filter(function(m) { return m.spec_type === 'FORKLIFT-SHARED'; });
+      document.getElementById('kpiScannerCount').textContent = scanners.filter(function(s) { return s.status === 'Running'; }).length + '/' + scanners.length;
+      document.getElementById('kpiTrolleyCount').textContent = trolleys.filter(function(t) { return t.status === 'Running'; }).length + '/' + trolleys.length;
+      document.getElementById('kpiForkliftCount').textContent = forklifts.filter(function(f) { return f.status === 'Running'; }).length + '/' + forklifts.length;
+
+      var infoBadge = document.getElementById('tvInfoCountBadge');
+      var infoBody = document.getElementById('tvInformasiCardBody');
+      if (infoBadge) infoBadge.textContent = appState.informasi.length + ' INFO';
+      if (infoBody) {
+        infoBody.innerHTML = appState.informasi.length > 0
+          ? appState.informasi.slice(0, 3).map(function(inf) {
+              var isUrg = String(inf.priority || '').toLowerCase() === 'penting';
+              return '<div class="p-1.5 rounded border ' + (isUrg ? 'bg-amber-50 border-amber-300' : 'bg-slate-50 border-slate-200') + '">' +
+                '<div class="flex items-center justify-between gap-1">' +
+                  '<p class="font-extrabold text-[#0f294a] truncate">' + inf.title + '</p>' +
+                  '<span class="text-[8px] font-black px-1.5 py-0.5 rounded shrink-0 ' + (isUrg ? 'bg-amber-400 text-slate-950' : 'bg-slate-200 text-slate-700') + '">' + (inf.priority || 'Normal') + '</span>' +
+                '</div>' +
+                '<p class="text-[10px] text-slate-700 leading-tight line-clamp-2 mt-0.5">' + inf.content + '</p>' +
+              '</div>';
+            }).join('')
+          : '<div class="p-2 text-center text-slate-400 font-semibold">Belum ada informasi terbaru.</div>';
+      }
+    }
+
+    // =========================================================================
+    // NAVIGASI HALAMAN
+    // =========================================================================
+    window.openSectionPage = function(sectionKey) {
+      if (sectionKey === 'setup_shift' && !isAdminRole()) {
+        window.showToast('Hanya Admin yang dapat mengatur jadwal shift.', 'error');
+        return;
+      }
+      currentSectionKey = sectionKey;
+      document.getElementById('tvMainBoardView').classList.add('hidden');
+      var detailPage = document.getElementById('sectionDetailPage');
+      detailPage.classList.remove('hidden');
+      renderSectionPage(sectionKey);
+      detailPage.scrollTop = 0;
+    };
+
+    window.backToTvBoard = function() {
+      currentSectionKey = null;
+      document.getElementById('sectionDetailPage').classList.add('hidden');
+      document.getElementById('tvMainBoardView').classList.remove('hidden');
+      renderTvDashboard();
+    };
+
+    window.navigateSection = function(delta) {
+      var visibleOrder = isAdminRole() ? SECTION_ORDER : SECTION_ORDER.filter(function(k) { return k !== 'setup_shift'; });
+      var idx = visibleOrder.indexOf(currentSectionKey);
+      var nextIdx = (idx + delta + visibleOrder.length) % visibleOrder.length;
+      window.openSectionPage(visibleOrder[nextIdx]);
+    };
+
+    window.toggleTvFullscreen = function() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(function() {
+          window.showToast('Tekan F11 untuk layar penuh', 'info');
+        });
+      } else {
+        document.exitFullscreen().catch(function() {});
+      }
+    };
+
+    // =========================================================================
+    // RENDER HALAMAN DETAIL SECTION
+    // =========================================================================
+    function renderSectionPage(key) {
+      var idx = SECTION_ORDER.indexOf(key) + 1;
+      document.getElementById('secNumberBadge').textContent = 'SECTION #' + String(idx).padStart(2, '0');
+      var container = document.getElementById('sectionDynamicContent');
+
+      if (key === 'struktur_org') {
+        document.getElementById('secMainTitle').textContent = 'STRUKTUR ORGANISASI LOGISTIC SECTION - PPIC DEPARTEMENT';
+        var canEditOrg = isAdminRole();
+        var mgr = appState.operators.find(function(o) {
+          var rt = (o.role_title || '').toLowerCase(), sn = (o.slot_name || '').toLowerCase();
+          return rt.indexOf('manager') !== -1 || rt.indexOf('mgr') !== -1 || sn === 'manager';
+        });
+        var spv = appState.operators.find(function(o) {
+          var rt = (o.role_title || '').toLowerCase(), sn = (o.slot_name || '').toLowerCase();
+          return o !== mgr && (sn === 'supervisor' || (rt.indexOf('supervisor') !== -1 && rt.indexOf('ass') === -1 && rt.indexOf('asst') === -1));
+        });
+        var lg = appState.operators.find(function(o) {
+          var rt = (o.role_title || '').toLowerCase(), sn = (o.slot_name || '').toLowerCase();
+          return o !== mgr && o !== spv && (sn === 'leader group' || rt.indexOf('leader group') !== -1 || rt.indexOf('ass-spv') !== -1 || rt.indexOf('asst') !== -1);
+        });
+        var topIds = [mgr, spv, lg].filter(Boolean).map(function(x) { return x.nik; });
+        var leaders = appState.operators.filter(function(o) { return o.default_zone === 'LEADER-SHIFT' && topIds.indexOf(o.nik) === -1; });
+        var staff = appState.operators.filter(function(o) { return o.default_zone !== 'LEADER-SHIFT' && topIds.indexOf(o.nik) === -1; });
+
+        var renderOrgBtns = function(person, isDark) {
+          if (!canEditOrg || !person) return '';
+          var btnCls = isDark ? 'px-1.5 py-0.5 rounded bg-white/20 hover:bg-white/30 text-white text-[9px] font-bold cursor-pointer' : 'px-1 py-0.5 rounded bg-slate-200 hover:bg-slate-300 text-slate-800 text-[9px] font-bold cursor-pointer';
+          var delCls = isDark ? 'px-1.5 py-0.5 rounded bg-rose-500/80 hover:bg-rose-600 text-white text-[9px] font-bold cursor-pointer' : 'px-1 py-0.5 rounded bg-rose-100 hover:bg-rose-200 text-rose-800 text-[9px] font-bold cursor-pointer';
+          return '<div class="flex items-center gap-1 mt-1">' +
+            '<button type="button" data-action="openPhoto" data-nik="' + person.nik + '" class="' + btnCls + '">&#128247;</button>' +
+            '<button type="button" data-action="openEditOp" data-nik="' + person.nik + '" class="' + btnCls + '">&#9998;</button>' +
+            '<button type="button" data-action="openDeleteOp" data-nik="' + person.nik + '" class="' + delCls + '">&#128465;</button>' +
+          '</div>';
+        };
+
+        var renderMgmtCard = function(p, bgCls, badgeColor) {
+          if (!p) return '';
+          return '<div class="w-full ' + bgCls + ' text-white rounded-lg p-2.5 flex items-center gap-2.5 shadow">' +
+            '<img src="' + p.photo + '" class="w-10 h-10 rounded-md object-cover border border-white/40 shrink-0">' +
+            '<div class="min-w-0 flex-1 leading-tight">' +
+              '<span class="block text-[9px] font-bold uppercase ' + badgeColor + '">' + p.role_title + '</span>' +
+              '<p class="text-xs font-black truncate">' + p.name + '</p>' +
+              '<p class="text-[10px] font-mono text-white/80">&#128222; ' + (p.phone || '-') + '</p>' +
+              renderOrgBtns(p, true) +
+            '</div>' +
+          '</div>';
+        };
+
+        var renderShiftRow = function(shiftName, badgeColor) {
+          var shLeader = leaders.find(function(l) { return l.shift_group === shiftName; });
+          var shMembers = staff.filter(function(st) { return st.shift_group === shiftName; });
+          return '<div class="border border-slate-300 rounded-lg p-2.5 bg-white shadow-sm flex flex-col lg:flex-row lg:items-center gap-2.5">' +
+            '<div class="lg:w-48 shrink-0 flex flex-col gap-1">' +
+              '<span class="self-start px-2 py-0.5 rounded-full text-[9px] font-black uppercase text-white ' + badgeColor + '">' + shiftName + ' (' + (shMembers.length + (shLeader ? 1 : 0)) + ' MP)</span>' +
+              (shLeader
+                ? '<div class="bg-blue-700 text-white rounded-md p-2 flex items-center gap-2 shadow-sm">' +
+                    '<img src="' + shLeader.photo + '" class="w-9 h-9 rounded object-cover border border-blue-300 shrink-0">' +
+                    '<div class="min-w-0 flex-1 leading-tight">' +
+                      '<span class="block text-[8px] font-bold uppercase text-blue-200">' + shLeader.role_title + '</span>' +
+                      '<p class="text-[11px] font-black truncate">' + shLeader.name + '</p>' +
+                      '<p class="text-[9px] font-mono text-sky-200">&#128222; ' + (shLeader.phone || '-') + '</p>' +
+                      renderOrgBtns(shLeader, true) +
+                    '</div>' +
+                  '</div>'
+                : '<div class="border border-dashed border-slate-300 rounded p-2 text-center text-[10px] text-slate-400">Leader belum diisi</div>') +
+            '</div>' +
+            '<span class="hidden lg:inline-block text-slate-400 font-black">&rarr;</span>' +
+            '<div class="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fill,minmax(175px,1fr))] gap-1.5">' +
+              (shMembers.length > 0
+                ? shMembers.map(function(st) {
+                    return '<div class="border border-slate-200 rounded-md p-1.5 flex items-center gap-2 bg-slate-50 hover:bg-blue-50/40 transition">' +
+                      '<img src="' + st.photo + '" class="w-8 h-8 rounded object-cover border border-slate-300 shrink-0">' +
+                      '<div class="min-w-0 flex-1 leading-tight">' +
+                        '<p class="text-[11px] font-extrabold text-slate-900 truncate">' + st.name + '</p>' +
+                        '<p class="text-[9px] font-bold text-blue-700 truncate">' + st.role_title + '</p>' +
+                        '<p class="text-[9px] font-mono text-slate-500">&#128222; ' + (st.phone || '-') + '</p>' +
+                        renderOrgBtns(st, false) +
+                      '</div>' +
+                    '</div>';
+                  }).join('')
+                : '<p class="text-[11px] text-slate-400">Tidak ada member.</p>') +
+            '</div>' +
+          '</div>';
+        };
+
+        var addOrgMemberHtml = canEditOrg
+          ? '<div class="w-full mt-3 pt-3 border-t border-slate-200">' +
+              '<form id="formAddOrgMember" class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-xs bg-slate-50 p-3 rounded-lg border border-slate-300">' +
+                '<input type="text" id="orgNewNik" required placeholder="NIK" class="rounded border border-slate-300 px-2 py-1.5 bg-white">' +
+                '<input type="text" id="orgNewName" required placeholder="Nama Lengkap" class="rounded border border-slate-300 px-2 py-1.5 bg-white">' +
+                '<select id="orgNewZone" class="rounded border border-slate-300 px-2 py-1.5 font-bold bg-white">' + appState.zones.map(function(z) { return '<option value="' + z.zone_id + '">' + z.zone_name + '</option>'; }).join('') + '</select>' +
+                '<select id="orgNewShift" class="rounded border border-slate-300 px-2 py-1.5 font-bold bg-white"><option value="Shift 1">Shift 1</option><option value="Shift 2">Shift 2</option><option value="Shift 3">Shift 3</option><option value="All Shift">All Shift</option></select>' +
+                '<input type="text" id="orgNewRole" required placeholder="Jabatan" class="rounded border border-slate-300 px-2 py-1.5 bg-white">' +
+                '<button type="submit" class="bg-[#0f294a] hover:bg-blue-900 text-white font-black px-3 py-1.5 rounded cursor-pointer">+ Tambah</button>' +
+              '</form>' +
+            '</div>'
+          : '';
+
+        container.innerHTML =
+          '<div class="bg-white border-2 border-slate-300 rounded-lg p-3.5 shadow-sm space-y-2.5">' +
+            '<h3 class="text-xs font-black uppercase tracking-wider text-slate-600 border-b-2 border-[#0f294a] pb-1 text-center">LOGISTIC SECTION - PPIC DEPARTEMENT (PT. KBI) — LAYOUT HORIZONTAL RESPONSIF</h3>' +
+            '<div class="flex flex-col lg:flex-row lg:items-stretch gap-3">' +
+              '<div class="lg:w-60 shrink-0 bg-slate-50 border border-slate-300 rounded-lg p-2.5 flex flex-col justify-center gap-2">' +
+                '<p class="text-[9px] font-black text-slate-500 uppercase text-center">MANAGEMENT / ATASAN</p>' +
+                renderMgmtCard(mgr, 'bg-slate-900', 'text-amber-300') +
+                renderMgmtCard(spv, 'bg-[#0f294a]', 'text-sky-300') +
+                renderMgmtCard(lg, 'bg-rose-700', 'text-rose-200') +
+              '</div>' +
+              '<div class="hidden lg:flex items-center text-slate-400 font-black text-lg">&rarr;</div>' +
+              '<div class="flex-1 flex flex-col justify-between gap-2">' +
+                renderShiftRow('Shift 1', 'bg-blue-700') +
+                renderShiftRow('Shift 2', 'bg-indigo-700') +
+                renderShiftRow('Shift 3', 'bg-slate-800') +
+              '</div>' +
+            '</div>' +
+            addOrgMemberHtml +
+          '</div>';
+
+        if (canEditOrg) {
+          document.getElementById('formAddOrgMember').addEventListener('submit', function(e) {
+            e.preventDefault();
+            var newOp = {
+              nik: document.getElementById('orgNewNik').value.trim(),
+              name: document.getElementById('orgNewName').value.trim(),
+              phone: '',
+              role_title: document.getElementById('orgNewRole').value.trim(),
+              default_zone: document.getElementById('orgNewZone').value,
+              shift_group: document.getElementById('orgNewShift').value,
+              slot_name: document.getElementById('orgNewRole').value.trim(),
+              status: 'Hadir',
+              photo: makeLocalAvatar(document.getElementById('orgNewName').value.trim(), '#0f294a')
+            };
+            appState.operators.push(newOp);
+            if (!IS_PREVIEW && typeof google !== 'undefined' && google.script) google.script.run.addOperatorMaster(newOp);
+            updateHeaderShiftUi(); renderTvDashboard(); renderSectionPage('struktur_org');
+            window.showToast('Member ditambahkan!', 'success');
+          });
+        }
+      }
+
+      else if (key === 'informasi') {
+        document.getElementById('secMainTitle').textContent = 'INFORMASI & PENGUMUMAN OPERASIONAL LOGISTIC';
+        var canEditInfo = isLeaderOrAdmin();
+        var infoFormHtml = canEditInfo
+          ? '<div class="bg-white border-2 border-slate-300 rounded-lg p-4 shadow-sm">' +
+              '<h3 class="text-xs font-black text-[#0f294a] uppercase mb-2 border-b border-slate-200 pb-1.5">+ TAMBAH INFORMASI / PENGUMUMAN BARU</h3>' +
+              '<form id="formAddInformasi" class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">' +
+                '<div><label class="block font-bold mb-1">Tanggal</label><input type="date" id="infDate" value="' + new Date().toISOString().split('T')[0] + '" required class="w-full rounded border border-slate-300 px-2.5 py-2"></div>' +
+                '<div><label class="block font-bold mb-1">Prioritas</label><select id="infPriority" class="w-full rounded border border-slate-300 px-2.5 py-2 font-bold"><option value="Normal">Normal</option><option value="Penting">Penting</option></select></div>' +
+                '<div><label class="block font-bold mb-1">Judul Informasi</label><input type="text" id="infTitle" required placeholder="Misal: Briefing Pagi" class="w-full rounded border border-slate-300 px-2.5 py-2"></div>' +
+                '<div class="md:col-span-3"><label class="block font-bold mb-1">Isi Informasi / Pengumuman</label><textarea id="infContent" rows="2" required placeholder="Tulis detail informasi di sini..." class="w-full rounded border border-slate-300 px-2.5 py-2"></textarea></div>' +
+                '<div class="md:col-span-3 flex justify-end"><button type="submit" class="bg-[#0f294a] hover:bg-blue-900 text-white font-black px-5 py-2 rounded cursor-pointer">Publikasikan Informasi</button></div>' +
+              '</form>' +
+            '</div>'
+          : '<div class="bg-slate-100 border border-slate-300 rounded-lg p-3 text-center text-xs font-bold text-slate-600">&#128274; Mode Publik: Login sebagai Leader/Admin untuk mengelola informasi.</div>';
+
+        container.innerHTML =
+          '<div class="bg-white border-2 border-slate-300 rounded-lg p-4 shadow-sm space-y-2.5">' +
+            (appState.informasi.length === 0
+              ? '<p class="text-center text-xs font-bold text-slate-400 py-6">Belum ada informasi atau pengumuman.</p>'
+              : appState.informasi.map(function(inf) {
+                  var isUrg = String(inf.priority || '').toLowerCase() === 'penting';
+                  return '<div class="p-3 rounded-lg border-2 ' + (isUrg ? 'bg-amber-50/70 border-amber-400' : 'bg-slate-50 border-slate-200') + ' flex items-start justify-between gap-3">' +
+                    '<div class="space-y-1 text-xs flex-1">' +
+                      '<div class="flex flex-wrap items-center gap-2">' +
+                        '<span class="px-2 py-0.5 rounded font-black text-[10px] ' + (isUrg ? 'bg-amber-400 text-slate-950' : 'bg-[#0f294a] text-white') + '">' + (inf.priority || 'Normal') + '</span>' +
+                        '<span class="font-bold text-slate-500">' + (inf.date || '') + '</span>' +
+                        '<span class="text-slate-400">• <b>' + (inf.created_by || '-') + '</b></span>' +
+                      '</div>' +
+                      '<h4 class="text-sm font-black text-[#0f294a]">' + inf.title + '</h4>' +
+                      '<p class="text-slate-700 leading-relaxed">' + inf.content + '</p>' +
+                    '</div>' +
+                    (canEditInfo ? '<button type="button" data-action="deleteInfo" data-id="' + inf.id + '" class="px-2.5 py-1.5 rounded bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold text-[10px] cursor-pointer shrink-0">Hapus</button>' : '') +
+                  '</div>';
+                }).join('')
+            ) +
+          '</div>' + infoFormHtml;
+
+        if (canEditInfo) document.getElementById('formAddInformasi').addEventListener('submit', window.addInformasiItem);
+      }
+
+      else if (key === 'skill_matrix') {
+        document.getElementById('secMainTitle').textContent = 'MATRIK SKILL OPERATOR INTERNAL (Q4 - 2026)';
+        var canEditSkill = isAdminRole();
+        var skillOps = appState.operators.filter(function(op) {
+          var rt = (op.role_title || '').toLowerCase(), sn = (op.slot_name || '').toLowerCase();
+          return rt.indexOf('manager') === -1 && rt.indexOf('mgr') === -1 && sn !== 'manager';
+        });
+        container.innerHTML =
+          '<div class="bg-white border-2 border-slate-300 rounded-lg overflow-hidden shadow-sm"><div class="overflow-x-auto">' +
+          '<table class="w-full text-xs border-collapse"><thead><tr class="bg-[#0f294a] text-white font-black">' +
+            '<th class="border border-slate-400 px-3 py-2 text-left">Nama Personel</th>' +
+            appState.skillColumns.map(function(c) { return '<th class="border border-slate-400 px-2 py-2 text-center">' + c.label + '</th>'; }).join('') +
+            '<th class="border border-slate-400 px-2 py-2 text-center">Rata-rata</th>' +
+          '</tr></thead><tbody>' +
+          skillOps.map(function(op) {
+            var sum = 0;
+            var cells = appState.skillColumns.map(function(col) {
+              var sk = appState.skillMatrix.find(function(s) { return s.nik === op.nik && s.zone_id === col.zone_id; });
+              var lvl = sk ? Number(sk.skill_level) : 0;
+              var pct = lvl * 25; sum += pct;
+              var bg = pct >= 100 ? 'bg-emerald-600 text-white' : pct >= 75 ? 'bg-blue-600 text-white' : pct >= 50 ? 'bg-amber-400 text-slate-950' : pct > 0 ? 'bg-rose-500 text-white' : 'bg-slate-100 text-slate-400';
+              var badge = canEditSkill
+                ? '<button type="button" data-action="cycleSkill" data-nik="' + op.nik + '" data-zone="' + col.zone_id + '" class="' + bg + ' font-black px-2 py-0.5 rounded-full text-[10px] cursor-pointer">' + (pct > 0 ? pct + '%' : '-') + '</button>'
+                : '<span class="inline-block ' + bg + ' font-black px-2 py-0.5 rounded-full text-[10px]">' + (pct > 0 ? pct + '%' : '-') + '</span>';
+              return '<td class="border border-slate-300 px-2 py-1.5 text-center">' + badge + '</td>';
+            }).join('');
+            var avg = appState.skillColumns.length > 0 ? Math.round(sum / appState.skillColumns.length) : 0;
+            return '<tr class="hover:bg-slate-50"><td class="border border-slate-300 px-3 py-1.5"><div class="flex items-center justify-between gap-2"><div class="flex items-center gap-2"><img src="' + op.photo + '" class="w-8 h-8 rounded object-cover border border-slate-300"><div><p class="font-extrabold text-slate-900">' + op.name + '</p><p class="text-[10px] text-slate-500">' + op.nik + ' • ' + op.role_title + '</p></div></div>' +
+              (canEditSkill ? '<div class="flex gap-1"><button type="button" data-action="openPhoto" data-nik="' + op.nik + '" class="px-1.5 py-0.5 rounded bg-slate-200 text-[10px] font-bold cursor-pointer">&#128247;</button><button type="button" data-action="openEditOp" data-nik="' + op.nik + '" class="px-1.5 py-0.5 rounded bg-blue-100 text-blue-900 text-[10px] font-bold cursor-pointer">&#9998;</button><button type="button" data-action="openDeleteOp" data-nik="' + op.nik + '" class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 text-[10px] font-bold cursor-pointer">&#128465;</button></div>' : '') +
+            '</div></td>' + cells + '<td class="border border-slate-300 px-2 py-1.5 text-center font-black text-[#0f294a]">' + avg + '%</td></tr>';
+          }).join('') +
+          '</tbody></table></div></div>';
+      }
+
+      else if (key === 'henkaten_4m') {
+        document.getElementById('secMainTitle').textContent = 'PENANGANAN HENKATEN (' + selectedShift.toUpperCase() + ')';
+        var activeLogs = appState.henkatenLogs.filter(function(l) { return l.status === 'Active' && l.shift === selectedShift; });
+        var cats = [
+          { key: 'Man', label: 'MAN', normal: 'Normal (Sesuai Formasi Standar)', action: 'Kontrol standar WI' },
+          { key: 'Material', label: 'MATERIAL', normal: 'Normal (Tidak ada perubahan lot)', action: 'Monitor FIFO & Kanban' },
+          { key: 'Machine', label: 'MESIN / ALAT', normal: 'Normal (Scanner, Trolley & Forklift OK)', action: 'Pre-use check P2H' },
+          { key: 'Method', label: 'METODE / RUTE', normal: 'Normal (Sesuai urutan prepare)', action: 'Sesuai SOP' }
+        ];
+        container.innerHTML = '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' + cats.map(function(c) {
+          var log = activeLogs.find(function(l) { return l.category_4m === c.key; });
+          return '<div class="bg-white border-2 ' + (log ? 'border-amber-500' : 'border-slate-300') + ' rounded-lg overflow-hidden shadow-sm">' +
+            '<div class="bg-[#0f294a] text-white px-4 py-2 flex items-center justify-between font-black text-xs"><span>' + c.label + '</span><span class="px-2 py-0.5 rounded text-[10px] ' + (log ? 'bg-amber-400 text-slate-950' : 'bg-emerald-500 text-slate-950') + '">' + (log ? 'AKTIF' : 'NORMAL') + '</span></div>' +
+            '<div class="p-3 text-xs space-y-2"><p class="font-bold text-slate-900">' + (log ? log.original_name + ' &rarr; ' + log.replacement_name : c.normal) + '</p><p class="text-slate-600">' + (log ? log.description : c.action) + '</p>' +
+              ((log && isAdminRole()) ? '<button type="button" data-action="verifyLog" data-id="' + log.log_id + '" class="bg-emerald-600 text-white font-black px-3 py-1.5 rounded text-[11px] cursor-pointer">Approve &amp; Close</button>' : '') +
+            '</div></div>';
+        }).join('') + '</div>';
+      }
+
+      else if (key === 'absensi') {
+        document.getElementById('secMainTitle').textContent = 'ABSENSI & KEHADIRAN (' + selectedShift.toUpperCase() + ')';
+        var shiftOps = appState.operators.filter(function(o) { return o.shift_group === selectedShift || o.shift_group === 'All Shift'; });
+        container.innerHTML = '<div class="bg-white border-2 border-slate-300 rounded-lg overflow-hidden shadow-sm"><div class="overflow-x-auto"><table class="w-full text-xs border-collapse"><thead><tr class="bg-[#0f294a] text-white font-black"><th class="border border-slate-400 px-3 py-2 text-left">Personel</th><th class="border border-slate-400 px-3 py-2 text-left">Jabatan</th><th class="border border-slate-400 px-3 py-2 text-center">Shift</th><th class="border border-slate-400 px-3 py-2 text-center">Status</th></tr></thead><tbody>' +
+          shiftOps.map(function(op) {
+            var isH = String(op.status || '').toLowerCase() === 'hadir';
+            return '<tr class="hover:bg-slate-50"><td class="border border-slate-300 px-3 py-1.5"><div class="flex items-center gap-2.5"><img src="' + (op.photo || makeLocalAvatar(op.name, '#0f294a')) + '" class="w-9 h-9 rounded-md object-cover border border-slate-300 shrink-0"><div><p class="font-extrabold text-slate-900">' + op.name + '</p><p class="text-[10px] text-slate-500 font-mono">' + op.nik + '</p></div></div></td><td class="border border-slate-300 px-3 py-1.5">' + op.role_title + '</td><td class="border border-slate-300 px-3 py-1.5 text-center">' + op.shift_group + '</td><td class="border border-slate-300 px-3 py-1.5 text-center">' +
+              (isLeaderOrAdmin()
+                ? '<select data-nik="' + op.nik + '" class="att-select rounded border px-2 py-1 font-bold ' + (isH ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-800') + '"><option value="Hadir"' + (isH ? ' selected' : '') + '>Hadir</option><option value="Sakit"' + (op.status === 'Sakit' ? ' selected' : '') + '>Sakit</option><option value="Izin"' + (op.status === 'Izin' ? ' selected' : '') + '>Izin</option><option value="Cuti"' + (op.status === 'Cuti' ? ' selected' : '') + '>Cuti</option></select>'
+                : '<span class="px-2 py-0.5 rounded font-bold ' + (isH ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800') + '">' + op.status + '</span>') +
+            '</td></tr>';
+          }).join('') + '</tbody></table></div></div>';
+        if (isLeaderOrAdmin()) {
+          container.querySelectorAll('.att-select').forEach(function(sel) {
+            sel.addEventListener('change', function() { window.changeOperatorAttendance(this.getAttribute('data-nik'), this.value); });
+          });
+        }
+      }
+
+      else if (key === 'manpower_shift') {
+        document.getElementById('secMainTitle').textContent = 'MANPOWER & PENEMPATAN SHIFT';
+        container.innerHTML = '<div class="bg-white border-2 border-slate-300 rounded-lg overflow-hidden shadow-sm"><div class="overflow-x-auto"><table class="w-full text-xs border-collapse"><thead><tr class="bg-[#0f294a] text-white font-black"><th class="border border-slate-400 px-3 py-2 text-left">Pos Logistic</th><th class="border border-slate-400 px-3 py-2 text-center">STD</th><th class="border border-slate-400 px-3 py-2 text-center">Shift 1</th><th class="border border-slate-400 px-3 py-2 text-center">Shift 2</th><th class="border border-slate-400 px-3 py-2 text-center">Shift 3</th></tr></thead><tbody>' +
+          appState.zones.map(function(z) {
+            return '<tr><td class="border border-slate-300 px-3 py-2 font-bold">' + z.zone_name + '</td><td class="border border-slate-300 px-3 py-2 text-center font-black">' + z.standard_mp_per_shift + '</td><td class="border border-slate-300 px-3 py-2 text-center">' + z.s1 + '</td><td class="border border-slate-300 px-3 py-2 text-center">' + z.s2 + '</td><td class="border border-slate-300 px-3 py-2 text-center">' + z.s3 + '</td></tr>';
+          }).join('') + '</tbody></table></div></div>';
+      }
+
+      else if (key === 'fleet_tools') {
+        document.getElementById('secMainTitle').textContent = 'DETAIL ALAT KERJA & DELIVERY LOG PARTNER';
+        container.innerHTML = '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">' + appState.machines.map(function(m) {
+          return '<div class="bg-white border border-slate-300 rounded-lg p-3 flex items-center gap-3 shadow-sm"><img src="' + (m.photo || makeLocalMachineIcon('ALAT', '#0f294a')) + '" class="w-12 h-12 rounded object-cover border shrink-0"><div class="min-w-0 flex-1"><p class="text-[10px] font-black text-slate-500">' + m.machine_code + ' • ' + m.status + '</p><p class="text-xs font-extrabold text-slate-900 truncate">' + m.machine_name + '</p><p class="text-[10px] text-slate-500">Area: ' + m.zone_id + '</p></div></div>';
+        }).join('') + '</div>';
+      }
+
+      else if (key === 'safety_5s') {
+        document.getElementById('secMainTitle').textContent = 'FINDING SAFETY & 5S';
+        var s5 = appState.safety5s;
+        container.innerHTML = '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' +
+          '<div class="bg-white border-2 border-rose-400 rounded-lg p-4 flex items-center gap-3"><img src="' + s5.beforePhoto + '" class="w-24 h-24 rounded object-cover border shrink-0"><div><span class="px-2 py-0.5 rounded bg-rose-600 text-white text-[10px] font-black">BEFORE</span><p class="text-sm font-bold mt-1">' + s5.beforeText + '</p></div></div>' +
+          '<div class="bg-white border-2 border-emerald-500 rounded-lg p-4 flex items-center gap-3"><img src="' + s5.afterPhoto + '" class="w-24 h-24 rounded object-cover border shrink-0"><div><span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-black">AFTER</span><p class="text-sm font-bold mt-1">' + s5.afterText + '</p></div></div>' +
+        '</div>';
+      }
+
+      else if (key === 'training') {
+        document.getElementById('secMainTitle').textContent = 'SCHEDULE TRAINING CROSS-SKILL';
+        container.innerHTML = '<div class="bg-white border-2 border-slate-300 rounded-lg p-4 space-y-2">' +
+          (appState.trainings.length > 0 ? appState.trainings.map(function(tr) {
+            return '<div class="p-3 rounded border border-slate-200 bg-slate-50 flex items-center justify-between gap-2 text-xs"><div><p class="font-black text-[#0f294a]">' + tr.title + '</p><p class="text-slate-600">' + tr.target + ' • ' + tr.schedule + ' • Trainer: ' + tr.trainer + '</p></div><span class="px-2.5 py-1 rounded bg-emerald-100 text-emerald-800 font-black">' + tr.status + '</span></div>';
+          }).join('') : '<p class="text-center text-slate-400 text-xs py-4">Belum ada jadwal training.</p>') + '</div>';
+      }
+
+      else if (key === 'setup_shift') {
+        document.getElementById('secMainTitle').textContent = 'SETUP JAM SHIFT (ADMIN)';
+        container.innerHTML = '<div class="bg-white border-2 border-slate-300 rounded-lg p-5 max-w-xl mx-auto"><form id="formShiftCfg" class="space-y-3 text-xs"><div class="grid grid-cols-3 gap-3">' +
+          '<div><label class="font-bold">S1 Mulai</label><input type="time" id="cfgS1Start" value="' + shiftSchedule.s1Start + '" class="w-full border rounded px-2 py-1"><label class="font-bold block mt-2">S1 Selesai</label><input type="time" id="cfgS1End" value="' + shiftSchedule.s1End + '" class="w-full border rounded px-2 py-1"></div>' +
+          '<div><label class="font-bold">S2 Mulai</label><input type="time" id="cfgS2Start" value="' + shiftSchedule.s2Start + '" class="w-full border rounded px-2 py-1"><label class="font-bold block mt-2">S2 Selesai</label><input type="time" id="cfgS2End" value="' + shiftSchedule.s2End + '" class="w-full border rounded px-2 py-1"></div>' +
+          '<div><label class="font-bold">S3 Mulai</label><input type="time" id="cfgS3Start" value="' + shiftSchedule.s3Start + '" class="w-full border rounded px-2 py-1"><label class="font-bold block mt-2">S3 Selesai</label><input type="time" id="cfgS3End" value="' + shiftSchedule.s3End + '" class="w-full border rounded px-2 py-1"></div>' +
+        '</div><button type="submit" class="w-full bg-[#0f294a] text-white font-black py-2 rounded cursor-pointer">Simpan Jadwal Shift</button></form></div>';
+        document.getElementById('formShiftCfg').addEventListener('submit', window.saveShiftSchedule);
+      }
+
+      else if (key === 'sop' || key === 'ik_henkaten' || key === 'ik_abnormality') {
+        var doc = appState.docs[key];
+        document.getElementById('secMainTitle').textContent = doc.code;
+        container.innerHTML = '<div class="bg-white border-2 border-slate-300 rounded-lg p-5 space-y-3"><div class="flex justify-between border-b-2 border-[#0f294a] pb-2"><h3 class="text-base font-black">' + doc.title + '</h3><span class="px-2.5 py-0.5 rounded bg-[#0f294a] text-white text-xs font-black">' + doc.rev + '</span></div>' +
+          '<div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">' + doc.items.map(function(it, i) {
+            return '<div class="p-3 rounded border bg-slate-50 flex gap-2.5 items-start text-xs"><span class="w-6 h-6 rounded-full bg-[#0f294a] text-white font-black flex items-center justify-center shrink-0">' + (i + 1) + '</span><p class="font-bold text-slate-800">' + it + '</p></div>';
+          }).join('') + '</div></div>';
+      }
+    }
+
+    // =========================================================================
+    // CRUD & ACTION HANDLERS
+    // =========================================================================
+    window.addInformasiItem = function(e) {
+      e.preventDefault();
+      if (!isLeaderOrAdmin()) return;
+      var newInf = {
+        id: 'INF-' + Date.now(),
+        date: document.getElementById('infDate').value,
+        priority: document.getElementById('infPriority').value,
+        title: document.getElementById('infTitle').value.trim(),
+        content: document.getElementById('infContent').value.trim(),
+        created_by: currentUser ? currentUser.name : 'Admin'
+      };
+      appState.informasi.unshift(newInf);
+      if (!IS_PREVIEW && typeof google !== 'undefined' && google.script) google.script.run.addInformasiGas(newInf);
+      renderTvDashboard();
+      renderSectionPage('informasi');
+      window.showToast('Informasi dipublikasikan!', 'success');
+    };
+
+    window.deleteInformasiItem = function(id) {
+      if (!isLeaderOrAdmin()) return;
+      appState.informasi = appState.informasi.filter(function(i) { return i.id !== id; });
+      if (!IS_PREVIEW && typeof google !== 'undefined' && google.script) google.script.run.deleteInformasiGas(id);
+      renderTvDashboard();
+      renderSectionPage('informasi');
+      window.showToast('Informasi dihapus', 'info');
+    };
+
+    window.verifyAndCloseLog = function(logId) {
+      if (!isAdminRole()) return;
+      var log = appState.henkatenLogs.find(function(l) { return l.log_id === logId; });
+      if (log) {
+        log.status = 'Closed';
+        log.approved_by = currentUser.name;
+        if (!IS_PREVIEW && typeof google !== 'undefined' && google.script) google.script.run.closeHenkatenLog(logId, currentUser.name);
+      }
+      renderTvDashboard();
+      if (currentSectionKey) renderSectionPage(currentSectionKey);
+      window.showToast('Henkaten Closed!', 'success');
+    };
+
+    window.cycleOperatorSkill = function(nik, zoneId) {
+      if (!isAdminRole()) return;
+      var sk = appState.skillMatrix.find(function(s) { return s.nik === nik && s.zone_id === zoneId; });
+      if (!sk) { sk = { nik: nik, zone_id: zoneId, skill_level: 1 }; appState.skillMatrix.push(sk); }
+      else { sk.skill_level = (Number(sk.skill_level) + 1) % 5; }
+      if (!IS_PREVIEW && typeof google !== 'undefined' && google.script) google.script.run.upsertOperatorSkill(nik, zoneId, sk.skill_level);
+      renderTvDashboard(); renderSectionPage('skill_matrix');
+    };
+
+    window.openEditPhotoModal = function(nik) {
+      if (!isAdminRole()) return;
+      var op = appState.operators.find(function(o) { return o.nik === nik; });
+      if (!op) return;
+      document.getElementById('editPhotoTargetNik').value = nik;
+      document.getElementById('editPhotoPersonLabel').textContent = op.name;
+      document.getElementById('editPhotoPreview').src = op.photo;
+      document.getElementById('editPhotoCompressed').value = '';
+      var m = document.getElementById('editPhotoModal'); m.classList.remove('hidden'); m.classList.add('flex');
+    };
+
+    window.submitOperatorPhotoUpdate = function(e) {
+      e.preventDefault();
+      var nik = document.getElementById('editPhotoTargetNik').value;
+      var dataUrl = document.getElementById('editPhotoCompressed').value;
+      if (!dataUrl) return;
+      var op = appState.operators.find(function(o) { return o.nik === nik; });
+      if (op) op.photo = dataUrl;
+      if (!IS_PREVIEW && typeof google !== 'undefined' && google.script) google.script.run.updateOperatorPhotoGas(nik, dataUrl);
+      window.closeModalById('editPhotoModal');
+      updateHeaderShiftUi(); renderTvDashboard(); if (currentSectionKey) renderSectionPage(currentSectionKey);
+      window.showToast('Foto diperbarui!', 'success');
+    };
+
+    window.openEditOperatorModal = function(nik) {
+      if (!isAdminRole()) return;
+      var op = appState.operators.find(function(o) { return o.nik === nik; });
+      if (!op) return;
+      document.getElementById('editOpOrigNik').value = op.nik;
+      document.getElementById('editOpNik').value = op.nik;
+      document.getElementById('editOpName').value = op.name;
+      document.getElementById('editOpZone').innerHTML = appState.zones.map(function(z) { return '<option value="' + z.zone_id + '"' + (z.zone_id === op.default_zone ? ' selected' : '') + '>' + z.zone_name + '</option>'; }).join('');
+      document.getElementById('editOpShift').value = op.shift_group;
+      document.getElementById('editOpRole').value = op.role_title;
+      document.getElementById('editOpPhone').value = op.phone || '';
+      var m = document.getElementById('editOpModal'); m.classList.remove('hidden'); m.classList.add('flex');
+    };
+
+    window.submitEditOperator = function(e) {
+      e.preventDefault();
+      var origNik = document.getElementById('editOpOrigNik').value;
+      var op = appState.operators.find(function(o) { return o.nik === origNik; });
+      if (!op) return;
+      op.nik = document.getElementById('editOpNik').value.trim();
+      op.name = document.getElementById('editOpName').value.trim();
+      op.default_zone = document.getElementById('editOpZone').value;
+      op.shift_group = document.getElementById('editOpShift').value;
+      op.role_title = document.getElementById('editOpRole').value.trim();
+      op.phone = document.getElementById('editOpPhone').value.trim();
+      if (!IS_PREVIEW && typeof google !== 'undefined' && google.script) google.script.run.updateOperatorMasterGas(origNik, op);
+      window.closeModalById('editOpModal');
+      updateHeaderShiftUi(); renderTvDashboard(); if (currentSectionKey) renderSectionPage(currentSectionKey);
+      window.showToast('Data diperbarui!', 'success');
+    };
+
+    window.openDeleteOperatorModal = function(nik) {
+      if (!isAdminRole()) return;
+      var op = appState.operators.find(function(o) { return o.nik === nik; });
+      if (!op) return;
+      document.getElementById('deleteOpTargetNik').value = nik;
+      document.getElementById('deleteOpTargetLabel').textContent = op.nik + ' — ' + op.name;
+      var m = document.getElementById('deleteOpModal'); m.classList.remove('hidden'); m.classList.add('flex');
+    };
+
+    window.confirmDeleteOperator = function() {
+      var nik = document.getElementById('deleteOpTargetNik').value;
+      appState.operators = appState.operators.filter(function(o) { return o.nik !== nik; });
+      if (!IS_PREVIEW && typeof google !== 'undefined' && google.script) google.script.run.deleteOperatorMasterGas(nik);
+      window.closeModalById('deleteOpModal');
+      updateHeaderShiftUi(); renderTvDashboard(); if (currentSectionKey) renderSectionPage(currentSectionKey);
+      window.showToast('Karyawan dihapus', 'info');
+    };
+
+    window.changeOperatorAttendance = function(nik, newStatus) {
+      if (!isLeaderOrAdmin()) return;
+      var op = appState.operators.find(function(o) { return o.nik === nik; });
+      if (op) op.status = newStatus;
+      if (!IS_PREVIEW && typeof google !== 'undefined' && google.script) google.script.run.updateOperatorAttendanceGas(nik, newStatus);
+      renderTvDashboard(); renderSectionPage('absensi');
+    };
+
+    window.saveShiftSchedule = function(e) {
+      e.preventDefault();
+      shiftSchedule.s1Start = document.getElementById('cfgS1Start').value;
+      shiftSchedule.s1End = document.getElementById('cfgS1End').value;
+      shiftSchedule.s2Start = document.getElementById('cfgS2Start').value;
+      shiftSchedule.s2End = document.getElementById('cfgS2End').value;
+      shiftSchedule.s3Start = document.getElementById('cfgS3Start').value;
+      shiftSchedule.s3End = document.getElementById('cfgS3End').value;
+      if (!IS_PREVIEW && typeof google !== 'undefined' && google.script) google.script.run.saveShiftScheduleGas(shiftSchedule);
+      window.setSelectedShift(detectActiveShiftByTime(new Date()));
+      window.showToast('Jadwal shift disimpan!', 'success');
+    };
+
+    // =========================================================================
+    // AUTH & MODAL
+    // =========================================================================
+    window.openAdminOrManage = function() {
+      if (currentUser) { window.openSectionPage('henkaten_4m'); return; }
+      var m = document.getElementById('loginModal'); m.classList.remove('hidden'); m.classList.add('flex');
+    };
+    window.logoutUser = function() {
+      currentUser = null; updateRoleUi();
+      if (currentSectionKey === 'setup_shift') window.backToTvBoard();
+      else if (currentSectionKey) renderSectionPage(currentSectionKey);
+      window.showToast('Logout berhasil', 'info');
+    };
+    window.closeModalById = function(id) {
+      var el = document.getElementById(id); if (el) { el.classList.add('hidden'); el.classList.remove('flex'); }
+    };
+    window.quickDemoLogin = function(role) {
+      currentUser = { name: role === 'Admin' ? 'H. Bambang Sutrisno (SPV)' : 'Agus Salim (Leader S1)', role: role };
+      updateRoleUi(); window.closeModalById('loginModal');
+      if (currentSectionKey) renderSectionPage(currentSectionKey);
+      window.showToast('Login: ' + currentUser.role, 'success');
+    };
+    window.handleLoginSubmit = function(e) {
+      e.preventDefault();
+      var u = document.getElementById('loginUser').value.trim();
+      var p = document.getElementById('loginPass').value.trim();
+      if (IS_PREVIEW) {
+        var isAdm = u.toLowerCase().indexOf('spv') !== -1 || u.toLowerCase().indexOf('admin') !== -1;
+        currentUser = { name: u.toUpperCase(), role: isAdm ? 'Admin' : 'Leader' };
+        updateRoleUi(); window.closeModalById('loginModal');
+        if (currentSectionKey) renderSectionPage(currentSectionKey);
+        window.showToast('Login berhasil (' + currentUser.role + ')', 'success');
+        return;
+      }
+      google.script.run.withSuccessHandler(function(res) {
+        if (res && res.status === 'success') {
+          currentUser = res.user; updateRoleUi(); window.closeModalById('loginModal');
+          if (currentSectionKey) renderSectionPage(currentSectionKey);
+          window.showToast('Selamat datang, ' + currentUser.name, 'success');
+        } else {
+          window.showToast((res && res.message) || 'Login gagal!', 'error');
+        }
+      }).verifyUserLogin(u, p);
+    };
+
+    window.showToast = function(msg, type) {
+      var box = document.getElementById('toastBox'); if (!box) return;
+      var colors = { success: 'bg-emerald-600 text-white', error: 'bg-rose-600 text-white', info: 'bg-[#0f294a] text-white' };
+      var el = document.createElement('div');
+      el.className = (colors[type] || colors.info) + ' px-4 py-2 rounded shadow-lg text-xs font-extrabold';
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(function() { el.remove(); }, 3000);
+    };
+
+    // =========================================================================
+    // ENGINE SLIDESHOW (MULTI-VIDEO & PPTX URL GITHUB)
+    // =========================================================================
+    window.openSlideshowModal = function() {
+      try {
+        var savedSlide = localStorage.getItem(SLIDE_CACHE_KEY);
+        if (savedSlide) {
+          var parsedSlide = JSON.parse(savedSlide);
+          if (parsedSlide && Array.isArray(parsedSlide.items) && parsedSlide.items.length > 0) {
+            slideshowConfig = parsedSlide;
+          }
+        }
+      } catch (e) {}
+      renderSlideshowPlaylistModal();
+      var m = document.getElementById('slideshowModal'); m.classList.remove('hidden'); m.classList.add('flex');
+    };
+
+    function renderSlideshowPlaylistModal() {
+      var box = document.getElementById('slideshowPlaylistContainer'); if (!box) return;
+      box.innerHTML = slideshowConfig.items.map(function(it, i) {
+        var isMedia = it.type === 'video' || it.type === 'ppt';
+        var title = isMedia ? (it.label || (it.type === 'video' ? 'Video URL' : 'PPTX / Slide URL')) : (SLIDE_LABELS[it.key] || it.key);
+        return '<div class="p-2 rounded border ' + (isMedia ? 'bg-indigo-50/70 border-indigo-300' : 'bg-slate-50 border-slate-300') + ' space-y-1.5">' +
+          '<div class="flex items-center justify-between gap-2">' +
+            '<label class="flex items-center gap-2 font-bold text-slate-800 cursor-pointer flex-1 min-w-0">' +
+              '<input type="checkbox" class="sl-chk w-4 h-4 shrink-0" data-idx="' + i + '"' + (it.enabled ? ' checked' : '') + '>' +
+              '<span class="truncate">' + (i + 1) + '. ' + title + '</span>' +
+            '</label>' +
+            '<div class="flex items-center gap-1 shrink-0">' +
+              '<input type="number" min="3" max="300" class="sl-delay w-14 rounded border border-slate-300 px-1.5 py-0.5 text-center font-bold bg-white" data-idx="' + i + '" value="' + (it.delaySec || 10) + '">' +
+              '<span class="text-[10px] font-bold text-slate-500">dtk</span>' +
+              '<button type="button" data-action="moveSlideUp" data-idx="' + i + '" class="px-1.5 py-0.5 rounded bg-slate-200 hover:bg-slate-300 font-black cursor-pointer">&#9650;</button>' +
+              '<button type="button" data-action="moveSlideDown" data-idx="' + i + '" class="px-1.5 py-0.5 rounded bg-slate-200 hover:bg-slate-300 font-black cursor-pointer">&#9660;</button>' +
+              (isMedia ? '<button type="button" data-action="removeSlide" data-idx="' + i + '" class="px-1.5 py-0.5 rounded bg-rose-100 hover:bg-rose-200 text-rose-700 font-black cursor-pointer">&#10005;</button>' : '') +
+            '</div>' +
+          '</div>' +
+          (isMedia ? '<input type="text" class="sl-url w-full rounded border border-slate-300 px-2 py-1 text-[11px] bg-white" data-idx="' + i + '" value="' + (it.url || '') + '" placeholder="https://github.com/... atau path lokal: media/video.mp4">' : '') +
+        '</div>';
+      }).join('');
+    }
+
+    function syncSlideshowInputsToState() {
+      document.querySelectorAll('.sl-chk').forEach(function(el) { slideshowConfig.items[Number(el.getAttribute('data-idx'))].enabled = el.checked; });
+      document.querySelectorAll('.sl-delay').forEach(function(el) { slideshowConfig.items[Number(el.getAttribute('data-idx'))].delaySec = Math.max(3, Number(el.value) || 10); });
+      document.querySelectorAll('.sl-url').forEach(function(el) { slideshowConfig.items[Number(el.getAttribute('data-idx'))].url = el.value.trim(); });
+    }
+
+    window.addMediaSlideItem = function(mediaType) {
+      syncSlideshowInputsToState();
+      slideshowConfig.items.push({
+        key: mediaType + '_' + Date.now(),
+        type: mediaType,
+        label: mediaType === 'video' ? 'Video Selingan (GitHub URL)' : 'Presentasi PPTX / Gambar (URL)',
+        url: '',
+        enabled: true,
+        delaySec: mediaType === 'video' ? 30 : 15
+      });
+      renderSlideshowPlaylistModal();
+    };
+
+    window.moveSlideItem = function(idx, dir) {
+      syncSlideshowInputsToState();
+      var target = idx + dir;
+      if (target < 0 || target >= slideshowConfig.items.length) return;
+      var tmp = slideshowConfig.items[idx];
+      slideshowConfig.items[idx] = slideshowConfig.items[target];
+      slideshowConfig.items[target] = tmp;
+      renderSlideshowPlaylistModal();
+    };
+
+    window.removeSlideItem = function(idx) {
+      syncSlideshowInputsToState();
+      slideshowConfig.items.splice(idx, 1);
+      renderSlideshowPlaylistModal();
+    };
+
+    window.saveSlideshowConfig = function() {
+      syncSlideshowInputsToState();
+      try { localStorage.setItem(SLIDE_CACHE_KEY, JSON.stringify(slideshowConfig)); } catch (e) {}
+      if (!IS_PREVIEW && typeof google !== 'undefined' && google.script && google.script.run) {
+        google.script.run
+          .withSuccessHandler(function() {
+            window.showToast('Pengaturan slideshow disimpan ke Google Sheets & lokal!', 'success');
+          })
+          .withFailureHandler(function() {
+            window.showToast('Tersimpan di lokal (gagal sync ke Sheets).', 'info');
+          })
+          .saveSlideshowConfigGas(slideshowConfig);
+      } else {
+        window.showToast('Pengaturan slideshow disimpan!', 'success');
+      }
+      window.closeModalById('slideshowModal');
+      if (slideshowActive) { slideshowIdx = 0; window.runCurrentSlide(); }
+    };
+
+    function stopMediaOverlays() {
+      var vOv = document.getElementById('videoSlideOverlay');
+      var vid = document.getElementById('localSlideVideoEl');
+      if (vid) vid.pause();
+      if (vOv) { vOv.classList.add('hidden'); vOv.classList.remove('flex'); }
+
+      var pOv = document.getElementById('pptSlideOverlay');
+      var pImg = document.getElementById('pptSlideImgEl');
+      var pFrm = document.getElementById('pptSlideFrameEl');
+      if (pImg) pImg.classList.add('hidden');
+      if (pFrm) { pFrm.classList.add('hidden'); pFrm.src = ''; }
+      if (pOv) { pOv.classList.add('hidden'); pOv.classList.remove('flex'); }
+    }
+
+    window.toggleSlideshow = function() {
+      var btn = document.getElementById('btnSlideshowToggle');
+      if (slideshowActive) {
+        slideshowActive = false;
+        if (slideshowTimer) { clearTimeout(slideshowTimer); slideshowTimer = null; }
+        stopMediaOverlays();
+        if (btn) {
+          btn.innerHTML = '&#9654;';
+          btn.className = 'inline-flex items-center justify-center w-8 h-8 bg-slate-200 hover:bg-slate-300 text-slate-900 font-black text-sm rounded border border-slate-400 cursor-pointer';
+        }
+        window.showToast('Slideshow OFF', 'info');
+      } else {
+        var q = slideshowConfig.items.filter(function(it) { return it.enabled; });
+        if (q.length === 0) { window.openSlideshowModal(); return; }
+        slideshowActive = true; slideshowIdx = 0;
+        if (btn) {
+          btn.innerHTML = '&#9208;';
+          btn.className = 'inline-flex items-center justify-center w-8 h-8 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm rounded border border-emerald-700 cursor-pointer';
+        }
+        window.runCurrentSlide();
+        window.showToast('Slideshow ON', 'success');
+      }
+    };
+
+    window.runCurrentSlide = function() {
+      if (!slideshowActive) return;
+      if (slideshowTimer) { clearTimeout(slideshowTimer); slideshowTimer = null; }
+      stopMediaOverlays();
+
+      var q = slideshowConfig.items.filter(function(it) { return it.enabled; });
+      if (q.length === 0) { window.toggleSlideshow(); return; }
+      var item = q[slideshowIdx % q.length];
+
+      if (item.type === 'video' && item.url) {
+        var vUrl = normalizeGitHubUrl(item.url);
+        var vOv = document.getElementById('videoSlideOverlay');
+        var vid = document.getElementById('localSlideVideoEl');
+        vOv.classList.remove('hidden'); vOv.classList.add('flex');
+        vid.src = vUrl; vid.currentTime = 0;
+        vid.muted = false;
+        vid.play().catch(function() {
+          vid.muted = true;
+          vid.play().catch(function() {});
+        });
+        return;
+      }
+
+      if (item.type === 'ppt' && item.url) {
+        var rawUrl = normalizeGitHubUrl(item.url);
+        var pOv = document.getElementById('pptSlideOverlay');
+        var pImg = document.getElementById('pptSlideImgEl');
+        var pFrm = document.getElementById('pptSlideFrameEl');
+        pOv.classList.remove('hidden'); pOv.classList.add('flex');
+        if (/\.(png|jpe?g|webp|gif)(\?.*)?$/i.test(rawUrl)) {
+          pImg.src = rawUrl; pImg.classList.remove('hidden');
+        } else {
+          var viewerUrl = /\.(pptx?|docx?|xlsx?)(\?.*)?$/i.test(rawUrl)
+            ? 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent(rawUrl)
+            : rawUrl;
+          pFrm.src = viewerUrl; pFrm.classList.remove('hidden');
+        }
+        slideshowTimer = setTimeout(window.advanceSlideshow, (item.delaySec || 15) * 1000);
+        return;
+      }
+
+      if (item.key === 'dashboard') window.backToTvBoard();
+      else window.openSectionPage(item.key);
+      slideshowTimer = setTimeout(window.advanceSlideshow, (item.delaySec || 10) * 1000);
+    };
+
+    window.advanceSlideshow = function() {
+      if (!slideshowActive) return;
+      var q = slideshowConfig.items.filter(function(it) { return it.enabled; });
+      slideshowIdx = (slideshowIdx + 1) % Math.max(1, q.length);
+      window.runCurrentSlide();
+    };
   </script>
 </body>
 </html>
