@@ -1,21 +1,22 @@
 {
-  "name": "Henkaten Board Logistic",
-  "short_name": "Henkaten Board",
-  "description": "Aplikasi Henkaten Board Logistic",
-  "start_url": "./index.html",
-  "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a",
-  "icons": [
-    {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
-  ]
+"name": "4M Henkaten Board Logistic",
+"short_name": "4M Henkaten",
+"description": "Digital 4M Henkaten Board — Logistic Section - PPIC Departement (PT. Kyoraku Blowmolding Indonesia)",
+"start_url": "./index.html",
+"display": "standalone",
+"orientation": "landscape",
+"background_color": "#0f294a",
+"theme_color": "#0f294a",
+"icons": [
+{
+"src": "icon-192.png",
+"sizes": "192x192",
+"type": "image/png"
+},
+{
+"src": "icon-512.png",
+"sizes": "512x512",
+"type": "image/png"
+}
+]
 }
