@@ -651,6 +651,63 @@
         body: JSON.stringify({ action: action, data: data || {} })
       }).then(function(r) { return r.json(); });
     }
+
+    var currentUser = null;
+    var autoShiftEnabled = true;
+    var selectedShift = 'Shift 1';
+    var currentSectionKey = null;
+    var shiftSchedule = {
+      s1Start: '07:00', s1End: '16:00',
+      s2Start: '16:00', s2End: '00:00',
+      s3Start: '00:00', s3End: '07:00'
+    };
+
+    var SECTION_ORDER = [
+      'henkaten_4m', 'manpower_shift', 'skill_matrix', 'struktur_org',
+      'fleet_tools', 'informasi', 'absensi', 'sop', 'ik_henkaten',
+      'ik_abnormality', 'safety_5s', 'training', 'setup_shift'
+    ];
+
+    var SLIDE_LABELS = {
+      dashboard: 'Dashboard Full (4 Kolom)',
+      henkaten_4m: 'Penanganan Henkaten 4M',
+      absensi: 'Absensi & Kehadiran',
+      manpower_shift: 'Manpower & Shift',
+      skill_matrix: 'Matrik Skill Operator',
+      struktur_org: 'Struktur Organisasi',
+      fleet_tools: 'Alat Kerja & Log Partner',
+      informasi: 'Informasi & Pengumuman',
+      safety_5s: 'Finding Safety & 5S',
+      training: 'Schedule Training',
+      sop: 'SOP-LOG-4M-001',
+      ik_henkaten: 'IK Henkaten',
+      ik_abnormality: 'IK Abnormality'
+    };
+
+    function isAdminRole() {
+      return currentUser && String(currentUser.role || '').toLowerCase() === 'admin';
+    }
+    function isLeaderOrAdmin() {
+      if (!currentUser) return false;
+      var r = String(currentUser.role || '').toLowerCase();
+      return r === 'admin' || r === 'leader';
+    }
+    window.openAdminOrManage = function() {
+      var m = document.getElementById('loginModal');
+      if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+    };
+
+    function updateRoleUi() {
+      var btnAuth = document.getElementById('btnHeaderAuth');
+      var btnOut = document.getElementById('btnHeaderLogout');
+      var pill = document.getElementById('secRoleStatusPill');
+      var btnShift = document.getElementById('btnSetupShiftNav');
+      if (currentUser) {
+        if (btnAuth) {
+          btnAuth.innerHTML = '&#128275;';
+          btnAuth.title = currentUser.name + ' (' + currentUser.role + ')';
+          btnAuth.className = 'inline-flex items-center justify-center w-8 h-8 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm rounded shadow cursor-pointer';
+        }
         if (btnOut) btnOut.classList.remove('hidden');
         if (pill) pill.textContent = currentUser.name + ' (' + currentUser.role + ')';
         if (btnShift) btnShift.classList.toggle('hidden', !isAdminRole());
@@ -1813,6 +1870,33 @@
       window.setSelectedShift(detectActiveShiftByTime(new Date()));
       window.showToast('Jadwal shift disimpan!', 'success');
     };
+    window.logoutUser = function() {
+      currentUser = null; updateRoleUi();
+      if (currentSectionKey === 'setup_shift') window.backToTvBoard();
+      else if (currentSectionKey) renderSectionPage(currentSectionKey);
+      window.showToast('Logout berhasil', 'info');
+    };
+    window.closeModalById = function(id) {
+      var el = document.getElementById(id); if (el) { el.classList.add('hidden'); el.classList.remove('flex'); }
+    };
+    window.quickDemoLogin = function(role) {
+      currentUser = { name: role === 'Admin' ? 'H. Bambang Sutrisno (SPV)' : 'Agus Salim (Leader S1)', role: role };
+      updateRoleUi(); window.closeModalById('loginModal');
+      if (currentSectionKey) renderSectionPage(currentSectionKey);
+      window.showToast('Login: ' + currentUser.role, 'success');
+    };
+    window.handleLoginSubmit = function(e) {
+      e.preventDefault();
+      var u = document.getElementById('loginUser').value.trim();
+      var p = document.getElementById('loginPass').value.trim();
+      if (IS_PREVIEW) {
+        var isAdm = u.toLowerCase().indexOf('spv') !== -1 || u.toLowerCase().indexOf('admin') !== -1;
+        currentUser = { name: u.toUpperCase(), role: isAdm ? 'Admin' : 'Leader' };
+        updateRoleUi(); window.closeModalById('loginModal');
+        if (currentSectionKey) renderSectionPage(currentSectionKey);
+        window.showToast('Login berhasil (' + currentUser.role + ')', 'success');
+        return;
+      }
       callGasApi('verifyUserLogin', { username: u, password: p }).then(function(res) {
         if (res && res.status === 'success') {
           currentUser = res.user; updateRoleUi(); window.closeModalById('loginModal');
@@ -1821,6 +1905,8 @@
         } else {
           window.showToast((res && res.message) || 'Login gagal!', 'error');
         }
+      }).catch(function() {
+        window.showToast('Gagal terhubung ke server login.', 'error');
       });
     };
     window.logoutUser = function() {
