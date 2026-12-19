@@ -621,59 +621,36 @@
     // SAKLAR PRODUKSI (Ubah ke false saat deploy ke Google Sheets produksi)
     // =========================================================================
     const IS_PREVIEW = false;
+    const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbwDz9-9pcuI1MQ6JHVn2-QvclJ6ijcaJx6qq03tr-S7-s1_IhV05DjNS-MVhPqj8bXR2g/exec';
     const APP_CACHE_KEY = 'henkaten_app_cache_v1';
     const SLIDE_CACHE_KEY = 'henkaten_slideshow_cfg_v4';
 
-    var currentUser = null;
-    var autoShiftEnabled = true;
-    var shiftSchedule = {
-      s1Start: '07:00', s1End: '16:00',
-      s2Start: '16:00', s2End: '00:00',
-      s3Start: '00:00', s3End: '07:00'
-    };
-    var selectedShift = 'Shift 1';
-    var currentSectionKey = null;
-
-    var SECTION_ORDER = [
-      'henkaten_4m', 'manpower_shift', 'skill_matrix', 'struktur_org',
-      'fleet_tools', 'informasi', 'absensi', 'sop', 'ik_henkaten',
-      'ik_abnormality', 'safety_5s', 'training', 'setup_shift'
-    ];
-
-    var SLIDE_LABELS = {
-      dashboard: 'Dashboard Full (4 Kolom)',
-      henkaten_4m: 'Penanganan Henkaten 4M',
-      absensi: 'Absensi & Kehadiran',
-      manpower_shift: 'Manpower & Shift',
-      skill_matrix: 'Matrik Skill Operator',
-      struktur_org: 'Struktur Organisasi',
-      fleet_tools: 'Alat Kerja & Log Partner',
-      informasi: 'Informasi & Pengumuman',
-      safety_5s: 'Finding Safety & 5S',
-      training: 'Schedule Training',
-      sop: 'SOP-LOG-4M-001',
-      ik_henkaten: 'IK Henkaten',
-      ik_abnormality: 'IK Abnormality'
-    };
-
-    // =========================================================================
-    // HELPER FUNCTIONS
-    // =========================================================================
-    function isAdminRole() { return currentUser && currentUser.role === 'Admin'; }
-    function isLeaderOrAdmin() { return currentUser && (currentUser.role === 'Admin' || currentUser.role === 'Leader'); }
-
-    function updateRoleUi() {
-      var btnAuth = document.getElementById('btnHeaderAuth');
-      var btnOut = document.getElementById('btnHeaderLogout');
-      var pill = document.getElementById('secRoleStatusPill');
-      var btnShift = document.getElementById('btnSetupShiftNav');
-
-      if (currentUser) {
-        if (btnAuth) {
-          btnAuth.innerHTML = '&#128275;';
-          btnAuth.title = currentUser.name + ' (' + currentUser.role + ')';
-          btnAuth.className = 'inline-flex items-center justify-center w-8 h-8 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm rounded shadow cursor-pointer';
-        }
+    // Helper Hybrid API: otomatis pakai google.script.run jika di GAS, atau fetch() jika di Vercel/GitHub
+    function callGasApi(action, data) {
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        return new Promise(function(resolve, reject) {
+          var runner = google.script.run.withSuccessHandler(resolve).withFailureHandler(reject);
+          if (action === 'getInitialData') runner.getInitialData();
+          else if (action === 'verifyUserLogin') runner.verifyUserLogin(data.username, data.password);
+          else if (action === 'saveSlideshowConfigGas') runner.saveSlideshowConfigGas(data.configObj || data);
+          else if (action === 'saveShiftScheduleGas') runner.saveShiftScheduleGas(data.schedule || data);
+          else if (action === 'addInformasiGas') runner.addInformasiGas(data);
+          else if (action === 'deleteInformasiGas') runner.deleteInformasiGas(data.id);
+          else if (action === 'addOperatorMaster') runner.addOperatorMaster(data);
+          else if (action === 'updateOperatorMasterGas') runner.updateOperatorMasterGas(data.origNik, data.op);
+          else if (action === 'deleteOperatorMasterGas') runner.deleteOperatorMasterGas(data.nik);
+          else if (action === 'updateOperatorPhotoGas') runner.updateOperatorPhotoGas(data.nik, data.dataUrl);
+          else if (action === 'updateOperatorAttendanceGas') runner.updateOperatorAttendanceGas(data.nik, data.newStatus);
+          else if (action === 'upsertOperatorSkill') runner.upsertOperatorSkill(data.nik, data.zoneId, data.skillLevel);
+          else if (action === 'closeHenkatenLog') runner.closeHenkatenLog(data.logId, data.approvedBy);
+        });
+      }
+      return fetch(GAS_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: action, data: data || {} })
+      }).then(function(r) { return r.json(); });
+    }
         if (btnOut) btnOut.classList.remove('hidden');
         if (pill) pill.textContent = currentUser.name + ' (' + currentUser.role + ')';
         if (btnShift) btnShift.classList.toggle('hidden', !isAdminRole());
@@ -971,7 +948,7 @@
       updateNetworkStatusUi();
       window.addEventListener('online', function() {
         updateNetworkStatusUi();
-        if (!IS_PREVIEW && typeof google !== 'undefined' && google.script && google.script.run) loadProductionDataFromSheets(false);
+        if (!IS_PREVIEW) loadProductionDataFromSheets(false);
       });
       window.addEventListener('offline', updateNetworkStatusUi);
       if ('serviceWorker' in navigator) {
@@ -981,7 +958,7 @@
       updateRoleUi();
       startClockLoop();
       window.setSelectedShift(selectedShift);
-      if (!IS_PREVIEW && typeof google !== 'undefined' && google.script && google.script.run) {
+      if (!IS_PREVIEW) {
         loadProductionDataFromSheets(false);
       }
     }
@@ -1033,7 +1010,7 @@
         window.showToast('Mode OFFLINE: Menampilkan data dari cache lokal.', 'info');
         return;
       }
-      if (IS_PREVIEW || typeof google === 'undefined' || !google.script || !google.script.run) {
+      if (IS_PREVIEW) {
         saveAppStateToCache();
         window.showToast('Cache lokal diperbarui (Mode Preview).', 'success');
         return;
@@ -1043,8 +1020,8 @@
     };
 
     function loadProductionDataFromSheets(showNotify) {
-      google.script.run
-        .withSuccessHandler(function(res) {
+      callGasApi('getInitialData', {})
+        .then(function(res) {
           if (res && res.status === 'success' && res.data) {
             var d = res.data;
             appState.zones = (d.zones && d.zones.length > 0) ? d.zones.filter(function(z) { return z.zone_id !== 'DELIVERY'; }) : JSON.parse(JSON.stringify(DEFAULT_ZONES_PROD));
@@ -1085,11 +1062,10 @@
             if (showNotify) window.showToast('Sinkronisasi berhasil!', 'success');
           }
         })
-        .withFailureHandler(function(err) {
+        .catch(function(err) {
           loadAppStateFromCache();
           window.showToast('Offline/Gagal sync, memakai cache lokal: ' + err.message, 'error');
-        })
-        .getInitialData();
+        });
     }
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initTvBoard);
@@ -1707,7 +1683,7 @@
         created_by: currentUser ? currentUser.name : 'Admin'
       };
       appState.informasi.unshift(newInf);
-      if (!IS_PREVIEW && typeof google !== 'undefined' && google.script) google.script.run.addInformasiGas(newInf);
+      if (!IS_PREVIEW) callGasApi('addInformasiGas', newInf);
       renderTvDashboard();
       renderSectionPage('informasi');
       window.showToast('Informasi dipublikasikan!', 'success');
@@ -1716,7 +1692,7 @@
     window.deleteInformasiItem = function(id) {
       if (!isLeaderOrAdmin()) return;
       appState.informasi = appState.informasi.filter(function(i) { return i.id !== id; });
-      if (!IS_PREVIEW && typeof google !== 'undefined' && google.script) google.script.run.deleteInformasiGas(id);
+      if (!IS_PREVIEW) callGasApi('deleteInformasiGas', { id: id });
       renderTvDashboard();
       renderSectionPage('informasi');
       window.showToast('Informasi dihapus', 'info');
@@ -1728,7 +1704,7 @@
       if (log) {
         log.status = 'Closed';
         log.approved_by = currentUser.name;
-        if (!IS_PREVIEW && typeof google !== 'undefined' && google.script) google.script.run.closeHenkatenLog(logId, currentUser.name);
+        if (!IS_PREVIEW) callGasApi('closeHenkatenLog', { logId: logId, approvedBy: currentUser.name });
       }
       renderTvDashboard();
       if (currentSectionKey) renderSectionPage(currentSectionKey);
@@ -1740,7 +1716,7 @@
       var sk = appState.skillMatrix.find(function(s) { return s.nik === nik && s.zone_id === zoneId; });
       if (!sk) { sk = { nik: nik, zone_id: zoneId, skill_level: 1 }; appState.skillMatrix.push(sk); }
       else { sk.skill_level = (Number(sk.skill_level) + 1) % 5; }
-      if (!IS_PREVIEW && typeof google !== 'undefined' && google.script) google.script.run.upsertOperatorSkill(nik, zoneId, sk.skill_level);
+      if (!IS_PREVIEW) callGasApi('upsertOperatorSkill', { nik: nik, zoneId: zoneId, skillLevel: sk.skill_level });
       renderTvDashboard(); renderSectionPage('skill_matrix');
     };
 
@@ -1762,7 +1738,7 @@
       if (!dataUrl) return;
       var op = appState.operators.find(function(o) { return o.nik === nik; });
       if (op) op.photo = dataUrl;
-      if (!IS_PREVIEW && typeof google !== 'undefined' && google.script) google.script.run.updateOperatorPhotoGas(nik, dataUrl);
+      if (!IS_PREVIEW) callGasApi('updateOperatorPhotoGas', { nik: nik, dataUrl: dataUrl });
       window.closeModalById('editPhotoModal');
       updateHeaderShiftUi(); renderTvDashboard(); if (currentSectionKey) renderSectionPage(currentSectionKey);
       window.showToast('Foto diperbarui!', 'success');
@@ -1793,7 +1769,7 @@
       op.shift_group = document.getElementById('editOpShift').value;
       op.role_title = document.getElementById('editOpRole').value.trim();
       op.phone = document.getElementById('editOpPhone').value.trim();
-      if (!IS_PREVIEW && typeof google !== 'undefined' && google.script) google.script.run.updateOperatorMasterGas(origNik, op);
+      if (!IS_PREVIEW) callGasApi('updateOperatorMasterGas', { origNik: origNik, op: op });
       window.closeModalById('editOpModal');
       updateHeaderShiftUi(); renderTvDashboard(); if (currentSectionKey) renderSectionPage(currentSectionKey);
       window.showToast('Data diperbarui!', 'success');
@@ -1811,7 +1787,7 @@
     window.confirmDeleteOperator = function() {
       var nik = document.getElementById('deleteOpTargetNik').value;
       appState.operators = appState.operators.filter(function(o) { return o.nik !== nik; });
-      if (!IS_PREVIEW && typeof google !== 'undefined' && google.script) google.script.run.deleteOperatorMasterGas(nik);
+      if (!IS_PREVIEW) callGasApi('deleteOperatorMasterGas', { nik: nik });
       window.closeModalById('deleteOpModal');
       updateHeaderShiftUi(); renderTvDashboard(); if (currentSectionKey) renderSectionPage(currentSectionKey);
       window.showToast('Karyawan dihapus', 'info');
@@ -1821,7 +1797,7 @@
       if (!isLeaderOrAdmin()) return;
       var op = appState.operators.find(function(o) { return o.nik === nik; });
       if (op) op.status = newStatus;
-      if (!IS_PREVIEW && typeof google !== 'undefined' && google.script) google.script.run.updateOperatorAttendanceGas(nik, newStatus);
+      if (!IS_PREVIEW) callGasApi('updateOperatorAttendanceGas', { nik: nik, newStatus: newStatus });
       renderTvDashboard(); renderSectionPage('absensi');
     };
 
@@ -1833,17 +1809,19 @@
       shiftSchedule.s2End = document.getElementById('cfgS2End').value;
       shiftSchedule.s3Start = document.getElementById('cfgS3Start').value;
       shiftSchedule.s3End = document.getElementById('cfgS3End').value;
-      if (!IS_PREVIEW && typeof google !== 'undefined' && google.script) google.script.run.saveShiftScheduleGas(shiftSchedule);
+      if (!IS_PREVIEW) callGasApi('saveShiftScheduleGas', { schedule: shiftSchedule });
       window.setSelectedShift(detectActiveShiftByTime(new Date()));
       window.showToast('Jadwal shift disimpan!', 'success');
     };
-
-    // =========================================================================
-    // AUTH & MODAL
-    // =========================================================================
-    window.openAdminOrManage = function() {
-      if (currentUser) { window.openSectionPage('henkaten_4m'); return; }
-      var m = document.getElementById('loginModal'); m.classList.remove('hidden'); m.classList.add('flex');
+      callGasApi('verifyUserLogin', { username: u, password: p }).then(function(res) {
+        if (res && res.status === 'success') {
+          currentUser = res.user; updateRoleUi(); window.closeModalById('loginModal');
+          if (currentSectionKey) renderSectionPage(currentSectionKey);
+          window.showToast('Selamat datang, ' + currentUser.name, 'success');
+        } else {
+          window.showToast((res && res.message) || 'Login gagal!', 'error');
+        }
+      });
     };
     window.logoutUser = function() {
       currentUser = null; updateRoleUi();
@@ -1972,15 +1950,14 @@
     window.saveSlideshowConfig = function() {
       syncSlideshowInputsToState();
       try { localStorage.setItem(SLIDE_CACHE_KEY, JSON.stringify(slideshowConfig)); } catch (e) {}
-      if (!IS_PREVIEW && typeof google !== 'undefined' && google.script && google.script.run) {
-        google.script.run
-          .withSuccessHandler(function() {
+      if (!IS_PREVIEW) {
+        callGasApi('saveSlideshowConfigGas', { configObj: slideshowConfig })
+          .then(function() {
             window.showToast('Pengaturan slideshow disimpan ke Google Sheets & lokal!', 'success');
           })
-          .withFailureHandler(function() {
+          .catch(function() {
             window.showToast('Tersimpan di lokal (gagal sync ke Sheets).', 'info');
-          })
-          .saveSlideshowConfigGas(slideshowConfig);
+          });
       } else {
         window.showToast('Pengaturan slideshow disimpan!', 'success');
       }
