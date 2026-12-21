@@ -480,7 +480,7 @@
 
   <!-- FOOTER BAR -->
   <footer class="bg-[#0f294a] text-slate-300 text-[10px] py-1 px-4 text-center font-semibold border-t border-slate-700 shrink-0">
-    &copy; 2026 — Logistic Section - PPIC Departement (<span id="footerShiftInfo">S1: 07:00-16:00</span>) | Created by_ Mas Arie ( WA : 0812-2119-0018 )
+    &copy; 2026 — Logistic Section - PPIC Departement (<span id="footerShiftInfo">S1: 07:00-16:00</span>)| Created by_ Mas Arie ( WA : 0812-2119-0018 )
   </footer>
 
   <!-- MODAL LOGIN -->
@@ -1543,7 +1543,7 @@
 
         container.innerHTML =
           '<div class="bg-white border-2 border-slate-300 rounded-lg p-3.5 shadow-sm space-y-2.5">' +
-            '<h3 class="text-xs font-black uppercase tracking-wider text-slate-600 border-b-2 border-[#0f294a] pb-1 text-center">LOGISTIC SECTION - PPIC DEPARTEMENT (PT. KBI)</h3>' +
+            '<h3 class="text-xs font-black uppercase tracking-wider text-slate-600 border-b-2 border-[#0f294a] pb-1 text-center">LOGISTIC SECTION - PPIC DEPARTEMENT</h3>' +
             '<div class="flex flex-col lg:flex-row lg:items-stretch gap-3">' +
               '<div class="lg:w-60 shrink-0 bg-slate-50 border border-slate-300 rounded-lg p-2.5 flex flex-col justify-center gap-2">' +
                 '<p class="text-[9px] font-black text-slate-500 uppercase text-center">MANAGEMENT / ATASAN</p>' +
@@ -1964,6 +1964,71 @@
               '</table>' +
             '</div>' +
           '</div>';
+      }
+
+      else if (key === 'sop' || key === 'ik_henkaten' || key === 'ik_abnormality') {
+        var docData = appState.docs[key] || { code: key.toUpperCase(), rev: 'Rev. 01', title: key.toUpperCase(), items: [] };
+        document.getElementById('secMainTitle').textContent = docData.code + ' — ' + docData.title;
+        var canEditDoc = isAdminRole();
+        var editDocHtml = canEditDoc
+          ? '<div class="bg-white border-2 border-blue-300 rounded-lg p-4 shadow-sm">' +
+              '<h3 class="text-xs font-black text-[#0f294a] uppercase mb-2 border-b border-slate-200 pb-1.5">&#9998; EDIT DOKUMEN (' + docData.code + ')</h3>' +
+              '<form id="formEditDoc" class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">' +
+                '<div><label class="block font-bold mb-1">Kode Dokumen</label><input type="text" id="docEditCode" value="' + (docData.code || '') + '" required class="w-full rounded border border-slate-300 px-2.5 py-2 font-bold"></div>' +
+                '<div><label class="block font-bold mb-1">Revisi / Badge</label><input type="text" id="docEditRev" value="' + (docData.rev || '') + '" required class="w-full rounded border border-slate-300 px-2.5 py-2 font-bold"></div>' +
+                '<div><label class="block font-bold mb-1">Judul Dokumen</label><input type="text" id="docEditTitle" value="' + (docData.title || '') + '" required class="w-full rounded border border-slate-300 px-2.5 py-2 font-bold"></div>' +
+                '<div class="md:col-span-3"><label class="block font-bold mb-1">Poin-Poin (1 baris = 1 poin)</label><textarea id="docEditItems" rows="5" required class="w-full rounded border border-slate-300 px-2.5 py-2">' + (docData.items || []).join('\n') + '</textarea></div>' +
+                '<div class="md:col-span-3 flex justify-end"><button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black px-5 py-2 rounded cursor-pointer">Simpan Dokumen</button></div>' +
+              '</form>' +
+            '</div>'
+          : '<div class="bg-slate-100 border border-slate-300 rounded-lg p-3 text-center text-xs font-bold text-slate-600">&#128274; Mode Publik: Login sebagai Admin untuk mengedit dokumen ini.</div>';
+
+        container.innerHTML =
+          '<div class="bg-white border-2 border-slate-300 rounded-lg p-5 shadow-sm space-y-3">' +
+            '<div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#0f294a] pb-2">' +
+              '<div>' +
+                '<span class="inline-block bg-[#0f294a] text-white font-black text-[10px] px-2.5 py-0.5 rounded uppercase">' + docData.code + '</span>' +
+                '<h3 class="text-base md:text-lg font-black text-[#0f294a] mt-1">' + docData.title + '</h3>' +
+              '</div>' +
+              '<span class="px-3 py-1 rounded bg-sky-100 text-sky-900 font-black text-xs border border-sky-300">' + docData.rev + '</span>' +
+            '</div>' +
+            '<ul class="list-disc pl-6 space-y-2 text-sm text-slate-800 font-medium leading-relaxed">' +
+              (docData.items || []).map(function(item) { return '<li>' + item + '</li>'; }).join('') +
+            '</ul>' +
+          '</div>' + editDocHtml;
+
+        if (canEditDoc) {
+          document.getElementById('formEditDoc').addEventListener('submit', function(e) {
+            window.saveDocEditor(e, key);
+          });
+        }
+      }
+
+      else if (key === 'setup_shift') {
+        document.getElementById('secMainTitle').textContent = 'PENGATURAN JADWAL SHIFT OTOMATIS';
+        container.innerHTML =
+          '<div class="bg-white border-2 border-slate-300 rounded-lg p-5 shadow-sm max-w-2xl mx-auto">' +
+            '<h3 class="text-sm font-black text-[#0f294a] uppercase mb-3 border-b border-slate-200 pb-2">&#9200; Atur Jam Kerja Shift (Auto-Shift)</h3>' +
+            '<form id="formSetupShift" class="space-y-3 text-xs">' +
+              '<div class="grid grid-cols-3 gap-3 items-center p-2.5 rounded bg-blue-50 border border-blue-200">' +
+                '<span class="font-black text-blue-900">SHIFT 1</span>' +
+                '<div><label class="block text-[10px] font-bold text-slate-500">Mulai</label><input type="time" id="cfgS1Start" value="' + shiftSchedule.s1Start + '" required class="w-full rounded border border-slate-300 px-2 py-1.5 font-bold bg-white"></div>' +
+                '<div><label class="block text-[10px] font-bold text-slate-500">Selesai</label><input type="time" id="cfgS1End" value="' + shiftSchedule.s1End + '" required class="w-full rounded border border-slate-300 px-2 py-1.5 font-bold bg-white"></div>' +
+              '</div>' +
+              '<div class="grid grid-cols-3 gap-3 items-center p-2.5 rounded bg-indigo-50 border border-indigo-200">' +
+                '<span class="font-black text-indigo-900">SHIFT 2</span>' +
+                '<div><label class="block text-[10px] font-bold text-slate-500">Mulai</label><input type="time" id="cfgS2Start" value="' + shiftSchedule.s2Start + '" required class="w-full rounded border border-slate-300 px-2 py-1.5 font-bold bg-white"></div>' +
+                '<div><label class="block text-[10px] font-bold text-slate-500">Selesai</label><input type="time" id="cfgS2End" value="' + shiftSchedule.s2End + '" required class="w-full rounded border border-slate-300 px-2 py-1.5 font-bold bg-white"></div>' +
+              '</div>' +
+              '<div class="grid grid-cols-3 gap-3 items-center p-2.5 rounded bg-slate-100 border border-slate-300">' +
+                '<span class="font-black text-slate-800">SHIFT 3</span>' +
+                '<div><label class="block text-[10px] font-bold text-slate-500">Mulai</label><input type="time" id="cfgS3Start" value="' + shiftSchedule.s3Start + '" required class="w-full rounded border border-slate-300 px-2 py-1.5 font-bold bg-white"></div>' +
+                '<div><label class="block text-[10px] font-bold text-slate-500">Selesai</label><input type="time" id="cfgS3End" value="' + shiftSchedule.s3End + '" required class="w-full rounded border border-slate-300 px-2 py-1.5 font-bold bg-white"></div>' +
+              '</div>' +
+              '<div class="flex justify-end pt-2"><button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black px-5 py-2 rounded cursor-pointer">Simpan Jadwal Shift</button></div>' +
+            '</form>' +
+          '</div>';
+        document.getElementById('formSetupShift').addEventListener('submit', window.saveShiftSchedule);
       }
     }
 
