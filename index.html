@@ -1717,17 +1717,56 @@
 
       else if (key === 'sop' || key === 'ik_henkaten' || key === 'ik_abnormality') {
         var doc = appState.docs[key];
+        var canEditDoc = isAdminRole();
         document.getElementById('secMainTitle').textContent = doc.code;
-        container.innerHTML = '<div class="bg-white border-2 border-slate-300 rounded-lg p-5 space-y-3"><div class="flex justify-between border-b-2 border-[#0f294a] pb-2"><h3 class="text-base font-black">' + doc.title + '</h3><span class="px-2.5 py-0.5 rounded bg-[#0f294a] text-white text-xs font-black">' + doc.rev + '</span></div>' +
+        var editDocHtml = canEditDoc
+          ? '<div class="bg-white border-2 border-blue-300 rounded-lg p-5 shadow-sm">' +
+              '<h3 class="text-xs font-black text-[#0f294a] uppercase mb-3 border-b border-slate-200 pb-1.5">&#9998; EDIT DOKUMEN (KHUSUS ADMIN / SPV)</h3>' +
+              '<form id="formEditDoc" class="space-y-3 text-xs">' +
+                '<div class="grid grid-cols-1 md:grid-cols-3 gap-3">' +
+                  '<div><label class="block font-bold mb-1">Kode Dokumen</label><input type="text" id="docEditCode" value="' + doc.code + '" required class="w-full rounded border border-slate-300 px-2.5 py-2 font-bold"></div>' +
+                  '<div><label class="block font-bold mb-1">Revisi / Badge</label><input type="text" id="docEditRev" value="' + doc.rev + '" required class="w-full rounded border border-slate-300 px-2.5 py-2 font-bold"></div>' +
+                  '<div><label class="block font-bold mb-1">Judul Utama</label><input type="text" id="docEditTitle" value="' + doc.title + '" required class="w-full rounded border border-slate-300 px-2.5 py-2 font-bold"></div>' +
+                '</div>' +
+                '<div><label class="block font-bold mb-1">Daftar Poin (1 baris = 1 poin)</label><textarea id="docEditItems" rows="5" required class="w-full rounded border border-slate-300 px-2.5 py-2">' + doc.items.join('\n') + '</textarea></div>' +
+                '<div class="flex justify-end"><button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black px-5 py-2 rounded cursor-pointer">Simpan Perubahan Dokumen</button></div>' +
+              '</form>' +
+            '</div>'
+          : '<div class="bg-slate-100 border border-slate-300 rounded-lg p-3 text-center text-xs font-bold text-slate-600">&#128274; Login sebagai <b>Admin / SPV</b> untuk mengedit dokumen ini.</div>';
+
+        container.innerHTML =
+          '<div class="bg-white border-2 border-slate-300 rounded-lg p-5 space-y-3"><div class="flex justify-between border-b-2 border-[#0f294a] pb-2"><h3 class="text-base font-black">' + doc.title + '</h3><span class="px-2.5 py-0.5 rounded bg-[#0f294a] text-white text-xs font-black">' + doc.rev + '</span></div>' +
           '<div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">' + doc.items.map(function(it, i) {
             return '<div class="p-3 rounded border bg-slate-50 flex gap-2.5 items-start text-xs"><span class="w-6 h-6 rounded-full bg-[#0f294a] text-white font-black flex items-center justify-center shrink-0">' + (i + 1) + '</span><p class="font-bold text-slate-800">' + it + '</p></div>';
-          }).join('') + '</div></div>';
+          }).join('') + '</div></div>' + editDocHtml;
+
+        if (canEditDoc) {
+          document.getElementById('formEditDoc').addEventListener('submit', function(e) {
+            window.saveDocEditor(e, key);
+          });
+        }
       }
     }
 
     // =========================================================================
     // CRUD & ACTION HANDLERS
     // =========================================================================
+    window.saveDocEditor = function(e, docKey) {
+      e.preventDefault();
+      if (!isAdminRole()) return;
+      var updated = {
+        code: document.getElementById('docEditCode').value.trim(),
+        rev: document.getElementById('docEditRev').value.trim(),
+        title: document.getElementById('docEditTitle').value.trim(),
+        items: document.getElementById('docEditItems').value.split('\n').map(function(s) { return s.trim(); }).filter(function(s) { return s !== ''; })
+      };
+      appState.docs[docKey] = updated;
+      saveAppStateToCache();
+      renderTvDashboard();
+      renderSectionPage(docKey);
+      window.showToast('Dokumen ' + updated.code + ' berhasil diperbarui!', 'success');
+    };
+
     window.addInformasiItem = function(e) {
       e.preventDefault();
       if (!isLeaderOrAdmin()) return;
