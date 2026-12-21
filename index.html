@@ -1675,10 +1675,22 @@
 
       else if (key === 'manpower_shift') {
         document.getElementById('secMainTitle').textContent = 'MANPOWER & PENEMPATAN SHIFT';
+        var detTotStd = 0, detTotS1 = 0, detTotS2 = 0, detTotS3 = 0;
+        var detRowsHtml = appState.zones.map(function(z) {
+          var std = Number(z.standard_mp_per_shift || 0);
+          var s1 = Number(z.s1 || 0), s2 = Number(z.s2 || 0), s3 = Number(z.s3 || 0);
+          detTotStd += std; detTotS1 += s1; detTotS2 += s2; detTotS3 += s3;
+          return '<tr><td class="border border-slate-300 px-3 py-2 font-bold">' + z.zone_name + '</td><td class="border border-slate-300 px-3 py-2 text-center font-black">' + std + '</td><td class="border border-slate-300 px-3 py-2 text-center">' + s1 + '</td><td class="border border-slate-300 px-3 py-2 text-center">' + s2 + '</td><td class="border border-slate-300 px-3 py-2 text-center">' + s3 + '</td></tr>';
+        }).join('');
+        detRowsHtml += '<tr class="bg-[#0f294a] text-white font-black">' +
+          '<td class="border border-slate-400 px-3 py-2">TOTAL MP INTERNAL</td>' +
+          '<td class="border border-slate-400 px-3 py-2 text-center">' + detTotStd + '</td>' +
+          '<td class="border border-slate-400 px-3 py-2 text-center">' + detTotS1 + '</td>' +
+          '<td class="border border-slate-400 px-3 py-2 text-center">' + detTotS2 + '</td>' +
+          '<td class="border border-slate-400 px-3 py-2 text-center">' + detTotS3 + '</td>' +
+        '</tr>';
         container.innerHTML = '<div class="bg-white border-2 border-slate-300 rounded-lg overflow-hidden shadow-sm"><div class="overflow-x-auto"><table class="w-full text-xs border-collapse"><thead><tr class="bg-[#0f294a] text-white font-black"><th class="border border-slate-400 px-3 py-2 text-left">Pos Logistic</th><th class="border border-slate-400 px-3 py-2 text-center">STD</th><th class="border border-slate-400 px-3 py-2 text-center">Shift 1</th><th class="border border-slate-400 px-3 py-2 text-center">Shift 2</th><th class="border border-slate-400 px-3 py-2 text-center">Shift 3</th></tr></thead><tbody>' +
-          appState.zones.map(function(z) {
-            return '<tr><td class="border border-slate-300 px-3 py-2 font-bold">' + z.zone_name + '</td><td class="border border-slate-300 px-3 py-2 text-center font-black">' + z.standard_mp_per_shift + '</td><td class="border border-slate-300 px-3 py-2 text-center">' + z.s1 + '</td><td class="border border-slate-300 px-3 py-2 text-center">' + z.s2 + '</td><td class="border border-slate-300 px-3 py-2 text-center">' + z.s3 + '</td></tr>';
-          }).join('') + '</tbody></table></div></div>';
+          detRowsHtml + '</tbody></table></div></div>';
       }
 
       else if (key === 'fleet_tools') {
