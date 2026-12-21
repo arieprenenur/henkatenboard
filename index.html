@@ -453,7 +453,7 @@
       </div>
 
       <div class="flex items-center gap-1.5">
-        <span id="secRoleStatusPill" class="px-2.5 py-1 rounded border border-slate-300 bg-slate-100 text-slate-700 text-[10px] font-extrabold">Publik</span>
+        <span id="secRoleStatusPill" class="px-2.5 py-1 rounded border border-slate-300 bg-slate-100 text-slate-700 text-[10px] font-extrabold">Publik </span>
         <button type="button" id="btnSetupShiftNav" data-section="setup_shift" class="hidden px-2.5 py-1.5 rounded border border-slate-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-[11px] font-extrabold cursor-pointer">
           &#9200; Setup Shift
         </button>
@@ -467,7 +467,7 @@
 
   <!-- FOOTER BAR -->
   <footer class="bg-[#0f294a] text-slate-300 text-[10px] py-1 px-4 text-center font-semibold border-t border-slate-700 shrink-0">
-    &copy; 2026 — Logistic Section - PPIC Departement (<span id="footerShiftInfo">S1: 07:00-16:00</span>) | Created by_ Mas Arie (WA:0812-2119-0018)
+    &copy; 2026 — Logistic Section - PPIC Departement (<span id="footerShiftInfo">S1: 07:00-16:00</span>)  | Created by_ Mas Arie ( WA : 0812-2119-0018 )
   </footer>
 
   <!-- MODAL LOGIN -->
@@ -718,7 +718,7 @@
           btnAuth.className = 'inline-flex items-center justify-center w-8 h-8 bg-[#0f294a] hover:bg-blue-900 text-white font-black text-sm rounded shadow cursor-pointer';
         }
         if (btnOut) btnOut.classList.add('hidden');
-        if (pill) pill.textContent = 'Publik)';
+        if (pill) pill.textContent = 'Publik';
         if (btnShift) btnShift.classList.add('hidden');
       }
     }
@@ -964,6 +964,8 @@
               if (act === 'toggleTraining') { window.toggleTrainingStatus(el.getAttribute('data-id')); return; }
               if (act === 'deleteTraining') { window.deleteTrainingItem(el.getAttribute('data-id')); return; }
               if (act === 'deleteInfo') { window.deleteInformasiItem(el.getAttribute('data-id')); return; }
+              if (act === 'cycleToolStatus') { window.cycleToolStatus(el.getAttribute('data-code')); return; }
+              if (act === 'deleteTool') { window.deleteToolItem(el.getAttribute('data-code')); return; }
             }
             var sec = el.getAttribute('data-section');
             if (sec) {
@@ -1520,7 +1522,7 @@
 
         container.innerHTML =
           '<div class="bg-white border-2 border-slate-300 rounded-lg p-3.5 shadow-sm space-y-2.5">' +
-            '<h3 class="text-xs font-black uppercase tracking-wider text-slate-600 border-b-2 border-[#0f294a] pb-1 text-center">LOGISTIC SECTION - PPIC DEPARTEMENT (PT. KBI)</h3>' +
+            '<h3 class="text-xs font-black uppercase tracking-wider text-slate-600 border-b-2 border-[#0f294a] pb-1 text-center">LOGISTIC SECTION - PPIC DEPARTEMENT (PT. KBI) — LAYOUT HORIZONTAL RESPONSIF</h3>' +
             '<div class="flex flex-col lg:flex-row lg:items-stretch gap-3">' +
               '<div class="lg:w-60 shrink-0 bg-slate-50 border border-slate-300 rounded-lg p-2.5 flex flex-col justify-center gap-2">' +
                 '<p class="text-[9px] font-black text-slate-500 uppercase text-center">MANAGEMENT / ATASAN</p>' +
@@ -1637,6 +1639,7 @@
 
       else if (key === 'henkaten_4m') {
         document.getElementById('secMainTitle').textContent = 'PENANGANAN HENKATEN (' + selectedShift.toUpperCase() + ')';
+        var canEdit4m = isLeaderOrAdmin();
         var activeLogs = appState.henkatenLogs.filter(function(l) { return l.status === 'Active' && l.shift === selectedShift; });
         var cats = [
           { key: 'Man', label: 'MAN', normal: 'Normal (Sesuai Formasi Standar)', action: 'Kontrol standar WI' },
@@ -1644,6 +1647,21 @@
           { key: 'Machine', label: 'MESIN / ALAT', normal: 'Normal (Scanner, Trolley & Forklift OK)', action: 'Pre-use check P2H' },
           { key: 'Method', label: 'METODE / RUTE', normal: 'Normal (Sesuai urutan prepare)', action: 'Sesuai SOP' }
         ];
+        var add4mHtml = canEdit4m
+          ? '<div class="bg-white border-2 border-blue-300 rounded-lg p-4 shadow-sm">' +
+              '<h3 class="text-xs font-black text-[#0f294a] uppercase mb-2 border-b border-slate-200 pb-1.5">+ INPUT 4M CHANGE RECORD BARU (' + selectedShift.toUpperCase() + ')</h3>' +
+              '<form id="formAdd4mLog" class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">' +
+                '<div><label class="block font-bold mb-1">Kategori 4M</label><select id="hkCat" class="w-full rounded border border-slate-300 px-2.5 py-2 font-bold"><option value="Man">Man</option><option value="Material">Material</option><option value="Machine">Machine / Alat</option><option value="Method">Method / Rute</option></select></div>' +
+                '<div><label class="block font-bold mb-1">Pos / Area</label><select id="hkZone" class="w-full rounded border border-slate-300 px-2.5 py-2 font-bold">' + appState.zones.map(function(z) { return '<option value="' + z.zone_id + '">' + z.zone_name + '</option>'; }).join('') + '</select></div>' +
+                '<div><label class="block font-bold mb-1">Tanggal</label><input type="date" id="hkDate" value="' + new Date().toISOString().split('T')[0] + '" required class="w-full rounded border border-slate-300 px-2.5 py-2"></div>' +
+                '<div><label class="block font-bold mb-1">Kondisi Awal / Personel Awal</label><input type="text" id="hkOrig" required placeholder="Misal: Rizky M (Sakit)" class="w-full rounded border border-slate-300 px-2.5 py-2"></div>' +
+                '<div><label class="block font-bold mb-1">Pengganti / Perubahan</label><input type="text" id="hkRepl" required placeholder="Misal: Hendra W (Lv.3)" class="w-full rounded border border-slate-300 px-2.5 py-2"></div>' +
+                '<div><label class="block font-bold mb-1">Keterangan / Penanganan</label><input type="text" id="hkDesc" required placeholder="Misal: Double-check 3 box awal" class="w-full rounded border border-slate-300 px-2.5 py-2"></div>' +
+                '<div class="md:col-span-3 flex justify-end"><button type="submit" class="bg-[#0f294a] hover:bg-blue-900 text-white font-black px-5 py-2 rounded cursor-pointer">Simpan 4M Record</button></div>' +
+              '</form>' +
+            '</div>'
+          : '<div class="bg-slate-100 border border-slate-300 rounded-lg p-3 text-center text-xs font-bold text-slate-600">&#128274; Login sebagai Leader/Admin untuk menambah 4M Change Record.</div>';
+
         container.innerHTML = '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' + cats.map(function(c) {
           var log = activeLogs.find(function(l) { return l.category_4m === c.key; });
           return '<div class="bg-white border-2 ' + (log ? 'border-amber-500' : 'border-slate-300') + ' rounded-lg overflow-hidden shadow-sm">' +
@@ -1651,25 +1669,10 @@
             '<div class="p-3 text-xs space-y-2"><p class="font-bold text-slate-900">' + (log ? log.original_name + ' &rarr; ' + log.replacement_name : c.normal) + '</p><p class="text-slate-600">' + (log ? log.description : c.action) + '</p>' +
               ((log && isAdminRole()) ? '<button type="button" data-action="verifyLog" data-id="' + log.log_id + '" class="bg-emerald-600 text-white font-black px-3 py-1.5 rounded text-[11px] cursor-pointer">Approve &amp; Close</button>' : '') +
             '</div></div>';
-        }).join('') + '</div>';
-      }
+        }).join('') + '</div>' + add4mHtml;
 
-      else if (key === 'absensi') {
-        document.getElementById('secMainTitle').textContent = 'ABSENSI & KEHADIRAN (' + selectedShift.toUpperCase() + ')';
-        var shiftOps = appState.operators.filter(function(o) { return o.shift_group === selectedShift || o.shift_group === 'All Shift'; });
-        container.innerHTML = '<div class="bg-white border-2 border-slate-300 rounded-lg overflow-hidden shadow-sm"><div class="overflow-x-auto"><table class="w-full text-xs border-collapse"><thead><tr class="bg-[#0f294a] text-white font-black"><th class="border border-slate-400 px-3 py-2 text-left">Personel</th><th class="border border-slate-400 px-3 py-2 text-left">Jabatan</th><th class="border border-slate-400 px-3 py-2 text-center">Shift</th><th class="border border-slate-400 px-3 py-2 text-center">Status</th></tr></thead><tbody>' +
-          shiftOps.map(function(op) {
-            var isH = String(op.status || '').toLowerCase() === 'hadir';
-            return '<tr class="hover:bg-slate-50"><td class="border border-slate-300 px-3 py-1.5"><div class="flex items-center gap-2.5"><img src="' + (op.photo || makeLocalAvatar(op.name, '#0f294a')) + '" class="w-9 h-9 rounded-md object-cover border border-slate-300 shrink-0"><div><p class="font-extrabold text-slate-900">' + op.name + '</p><p class="text-[10px] text-slate-500 font-mono">' + op.nik + '</p></div></div></td><td class="border border-slate-300 px-3 py-1.5">' + op.role_title + '</td><td class="border border-slate-300 px-3 py-1.5 text-center">' + op.shift_group + '</td><td class="border border-slate-300 px-3 py-1.5 text-center">' +
-              (isLeaderOrAdmin()
-                ? '<select data-nik="' + op.nik + '" class="att-select rounded border px-2 py-1 font-bold ' + (isH ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-800') + '"><option value="Hadir"' + (isH ? ' selected' : '') + '>Hadir</option><option value="Sakit"' + (op.status === 'Sakit' ? ' selected' : '') + '>Sakit</option><option value="Izin"' + (op.status === 'Izin' ? ' selected' : '') + '>Izin</option><option value="Cuti"' + (op.status === 'Cuti' ? ' selected' : '') + '>Cuti</option></select>'
-                : '<span class="px-2 py-0.5 rounded font-bold ' + (isH ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800') + '">' + op.status + '</span>') +
-            '</td></tr>';
-          }).join('') + '</tbody></table></div></div>';
-        if (isLeaderOrAdmin()) {
-          container.querySelectorAll('.att-select').forEach(function(sel) {
-            sel.addEventListener('change', function() { window.changeOperatorAttendance(this.getAttribute('data-nik'), this.value); });
-          });
+        if (canEdit4m) {
+          document.getElementById('formAdd4mLog').addEventListener('submit', window.addHenkatenLogItem);
         }
       }
 
@@ -1682,7 +1685,7 @@
           var s2 = appState.operators.filter(function(o) { return o.default_zone === z.zone_id && o.shift_group === 'Shift 2'; }).length || Number(z.s2 || 0);
           var s3 = appState.operators.filter(function(o) { return o.default_zone === z.zone_id && o.shift_group === 'Shift 3'; }).length || Number(z.s3 || 0);
           detTotStd += std; detTotS1 += s1; detTotS2 += s2; detTotS3 += s3;
-          return '<tr><td class="border border-slate-300 px-3 py-2 font-bold">' + z.zone_name + '</td><td class="border border-slate-300 px-3 py-2 text-center font-black">' + std + '</td><td class="border border-slate-300 px-3 py-2 text-center">' + s1 + '</td><td class="border border-slate-300 px-3 py-2 text-center">' + s2 + '</td><td class="border border-slate-300 px-3 py-2 text-center">' + s3 + '</td></tr>';
+          return '<tr class="hover:bg-slate-50"><td class="border border-slate-300 px-3 py-2 font-bold">' + z.zone_name + '</td><td class="border border-slate-300 px-3 py-2 text-center font-black bg-slate-50">' + std + '</td><td class="border border-slate-300 px-3 py-2 text-center ' + (selectedShift === 'Shift 1' ? 'bg-blue-50 font-black text-blue-900' : '') + '">' + s1 + '</td><td class="border border-slate-300 px-3 py-2 text-center ' + (selectedShift === 'Shift 2' ? 'bg-blue-50 font-black text-blue-900' : '') + '">' + s2 + '</td><td class="border border-slate-300 px-3 py-2 text-center ' + (selectedShift === 'Shift 3' ? 'bg-blue-50 font-black text-blue-900' : '') + '">' + s3 + '</td></tr>';
         }).join('');
         detRowsHtml += '<tr class="bg-[#0f294a] text-white font-black">' +
           '<td class="border border-slate-400 px-3 py-2">TOTAL MP INTERNAL</td>' +
@@ -1697,67 +1700,86 @@
 
       else if (key === 'fleet_tools') {
         document.getElementById('secMainTitle').textContent = 'DETAIL ALAT KERJA & DELIVERY LOG PARTNER';
+        var canEditTool = isLeaderOrAdmin();
+        var addToolHtml = canEditTool
+          ? '<div class="bg-white border-2 border-blue-300 rounded-lg p-4 shadow-sm">' +
+              '<h3 class="text-xs font-black text-[#0f294a] uppercase mb-2 border-b border-slate-200 pb-1.5">+ TAMBAH ALAT KERJA BARU</h3>' +
+              '<form id="formAddTool" class="grid grid-cols-1 md:grid-cols-5 gap-2.5 text-xs">' +
+                '<input type="text" id="tlCode" required placeholder="Kode (SCN-02)" class="rounded border border-slate-300 px-2.5 py-2">' +
+                '<input type="text" id="tlName" required placeholder="Nama Alat" class="rounded border border-slate-300 px-2.5 py-2">' +
+                '<select id="tlSpec" class="rounded border border-slate-300 px-2.5 py-2 font-bold"><option value="MOBILE-SCANNER">Mobile Scanner</option><option value="TROLLEY-SHOPPING">Trolley MMKI</option><option value="FORKLIFT-SHARED">Forklift Shared</option><option value="LAINNYA">Lainnya</option></select>' +
+                '<input type="text" id="tlZone" required placeholder="Area (PREP-MMKI)" class="rounded border border-slate-300 px-2.5 py-2">' +
+                '<button type="submit" class="bg-[#0f294a] hover:bg-blue-900 text-white font-black px-3 py-2 rounded cursor-pointer">+ Tambah</button>' +
+              '</form>' +
+            '</div>'
+          : '';
         container.innerHTML = '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">' + appState.machines.map(function(m) {
-          return '<div class="bg-white border border-slate-300 rounded-lg p-3 flex items-center gap-3 shadow-sm"><img src="' + (m.photo || makeLocalMachineIcon('ALAT', '#0f294a')) + '" class="w-12 h-12 rounded object-cover border shrink-0"><div class="min-w-0 flex-1"><p class="text-[10px] font-black text-slate-500">' + m.machine_code + ' • ' + m.status + '</p><p class="text-xs font-extrabold text-slate-900 truncate">' + m.machine_name + '</p><p class="text-[10px] text-slate-500">Area: ' + m.zone_id + '</p></div></div>';
-        }).join('') + '</div>';
+          var stCls = m.status === 'Running' ? 'bg-emerald-100 text-emerald-800' : m.status === 'Standby' ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800';
+          return '<div class="bg-white border border-slate-300 rounded-lg p-3 flex items-center gap-3 shadow-sm"><img src="' + (m.photo || makeLocalMachineIcon('ALAT', '#0f294a')) + '" class="w-12 h-12 rounded object-cover border shrink-0"><div class="min-w-0 flex-1"><p class="text-[10px] font-black text-slate-500">' + m.machine_code + ' • <span class="px-1.5 py-0.5 rounded ' + stCls + '">' + m.status + '</span></p><p class="text-xs font-extrabold text-slate-900 truncate">' + m.machine_name + '</p><p class="text-[10px] text-slate-500">Area: ' + m.zone_id + '</p>' +
+            (canEditTool ? '<div class="flex gap-1 mt-1.5"><button type="button" data-action="cycleToolStatus" data-code="' + m.machine_code + '" class="px-2 py-0.5 rounded bg-blue-100 hover:bg-blue-200 text-blue-900 text-[9px] font-black cursor-pointer">Ubah Status</button><button type="button" data-action="deleteTool" data-code="' + m.machine_code + '" class="px-2 py-0.5 rounded bg-rose-100 hover:bg-rose-200 text-rose-800 text-[9px] font-black cursor-pointer">Hapus</button></div>' : '') +
+          '</div></div>';
+        }).join('') + '</div>' + addToolHtml;
+        if (canEditTool) {
+          document.getElementById('formAddTool').addEventListener('submit', window.addToolItem);
+        }
       }
 
       else if (key === 'safety_5s') {
         document.getElementById('secMainTitle').textContent = 'FINDING SAFETY & 5S';
+        var canEdit5s = isLeaderOrAdmin();
         var s5 = appState.safety5s;
+        var edit5sHtml = canEdit5s
+          ? '<div class="bg-white border-2 border-blue-300 rounded-lg p-4 shadow-sm">' +
+              '<h3 class="text-xs font-black text-[#0f294a] uppercase mb-2 border-b border-slate-200 pb-1.5">&#9998; EDIT FINDING SAFETY &amp; 5S</h3>' +
+              '<form id="formEditSafety5s" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">' +
+                '<div><label class="block font-bold mb-1">Area</label><input type="text" id="s5Area" value="' + (s5.area || '') + '" required class="w-full rounded border border-slate-300 px-2.5 py-2"></div>' +
+                '<div><label class="block font-bold mb-1">PIC</label><input type="text" id="s5Pic" value="' + (s5.pic || '') + '" required class="w-full rounded border border-slate-300 px-2.5 py-2"></div>' +
+                '<div><label class="block font-bold mb-1">Keterangan BEFORE</label><textarea id="s5BeforeTxt" rows="2" required class="w-full rounded border border-slate-300 px-2.5 py-2">' + (s5.beforeText || '') + '</textarea><input type="file" id="s5BeforeFile" accept="image/*" class="mt-1 text-[10px]"><input type="hidden" id="s5BeforeData" value="' + (s5.beforePhoto || '') + '"></div>' +
+                '<div><label class="block font-bold mb-1">Keterangan AFTER</label><textarea id="s5AfterTxt" rows="2" required class="w-full rounded border border-slate-300 px-2.5 py-2">' + (s5.afterText || '') + '</textarea><input type="file" id="s5AfterFile" accept="image/*" class="mt-1 text-[10px]"><input type="hidden" id="s5AfterData" value="' + (s5.afterPhoto || '') + '"></div>' +
+                '<div class="md:col-span-2 flex justify-end"><button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black px-5 py-2 rounded cursor-pointer">Simpan Finding 5S</button></div>' +
+              '</form>' +
+            '</div>'
+          : '<div class="bg-slate-100 border border-slate-300 rounded-lg p-3 text-center text-xs font-bold text-slate-600">&#128274; Login sebagai Leader/Admin untuk mengedit Finding Safety &amp; 5S.</div>';
+
         container.innerHTML = '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' +
-          '<div class="bg-white border-2 border-rose-400 rounded-lg p-4 flex items-center gap-3"><img src="' + s5.beforePhoto + '" class="w-24 h-24 rounded object-cover border shrink-0"><div><span class="px-2 py-0.5 rounded bg-rose-600 text-white text-[10px] font-black">BEFORE</span><p class="text-sm font-bold mt-1">' + s5.beforeText + '</p></div></div>' +
-          '<div class="bg-white border-2 border-emerald-500 rounded-lg p-4 flex items-center gap-3"><img src="' + s5.afterPhoto + '" class="w-24 h-24 rounded object-cover border shrink-0"><div><span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-black">AFTER</span><p class="text-sm font-bold mt-1">' + s5.afterText + '</p></div></div>' +
-        '</div>';
+          '<div class="bg-white border-2 border-rose-400 rounded-lg p-4 flex items-center gap-3"><img id="s5BeforePrev" src="' + s5.beforePhoto + '" class="w-24 h-24 rounded object-cover border shrink-0"><div><span class="px-2 py-0.5 rounded bg-rose-600 text-white text-[10px] font-black">BEFORE</span><p class="text-sm font-bold mt-1">' + s5.beforeText + '</p></div></div>' +
+          '<div class="bg-white border-2 border-emerald-500 rounded-lg p-4 flex items-center gap-3"><img id="s5AfterPrev" src="' + s5.afterPhoto + '" class="w-24 h-24 rounded object-cover border shrink-0"><div><span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-black">AFTER</span><p class="text-sm font-bold mt-1">' + s5.afterText + '</p></div></div>' +
+        '</div>' + edit5sHtml;
+
+        if (canEdit5s) {
+          document.getElementById('s5BeforeFile').addEventListener('change', function() {
+            window.handleOperatorFileUpload(this, 's5BeforePrev', 's5BeforeData');
+          });
+          document.getElementById('s5AfterFile').addEventListener('change', function() {
+            window.handleOperatorFileUpload(this, 's5AfterPrev', 's5AfterData');
+          });
+          document.getElementById('formEditSafety5s').addEventListener('submit', window.saveSafety5sEditor);
+        }
       }
 
       else if (key === 'training') {
         document.getElementById('secMainTitle').textContent = 'SCHEDULE TRAINING CROSS-SKILL';
-        container.innerHTML = '<div class="bg-white border-2 border-slate-300 rounded-lg p-4 space-y-2">' +
-          (appState.trainings.length > 0 ? appState.trainings.map(function(tr) {
-            return '<div class="p-3 rounded border border-slate-200 bg-slate-50 flex items-center justify-between gap-2 text-xs"><div><p class="font-black text-[#0f294a]">' + tr.title + '</p><p class="text-slate-600">' + tr.target + ' • ' + tr.schedule + ' • Trainer: ' + tr.trainer + '</p></div><span class="px-2.5 py-1 rounded bg-emerald-100 text-emerald-800 font-black">' + tr.status + '</span></div>';
-          }).join('') : '<p class="text-center text-slate-400 text-xs py-4">Belum ada jadwal training.</p>') + '</div>';
-      }
-
-      else if (key === 'setup_shift') {
-        document.getElementById('secMainTitle').textContent = 'SETUP JAM SHIFT (ADMIN)';
-        container.innerHTML = '<div class="bg-white border-2 border-slate-300 rounded-lg p-5 max-w-xl mx-auto"><form id="formShiftCfg" class="space-y-3 text-xs"><div class="grid grid-cols-3 gap-3">' +
-          '<div><label class="font-bold">S1 Mulai</label><input type="time" id="cfgS1Start" value="' + shiftSchedule.s1Start + '" class="w-full border rounded px-2 py-1"><label class="font-bold block mt-2">S1 Selesai</label><input type="time" id="cfgS1End" value="' + shiftSchedule.s1End + '" class="w-full border rounded px-2 py-1"></div>' +
-          '<div><label class="font-bold">S2 Mulai</label><input type="time" id="cfgS2Start" value="' + shiftSchedule.s2Start + '" class="w-full border rounded px-2 py-1"><label class="font-bold block mt-2">S2 Selesai</label><input type="time" id="cfgS2End" value="' + shiftSchedule.s2End + '" class="w-full border rounded px-2 py-1"></div>' +
-          '<div><label class="font-bold">S3 Mulai</label><input type="time" id="cfgS3Start" value="' + shiftSchedule.s3Start + '" class="w-full border rounded px-2 py-1"><label class="font-bold block mt-2">S3 Selesai</label><input type="time" id="cfgS3End" value="' + shiftSchedule.s3End + '" class="w-full border rounded px-2 py-1"></div>' +
-        '</div><button type="submit" class="w-full bg-[#0f294a] text-white font-black py-2 rounded cursor-pointer">Simpan Jadwal Shift</button></form></div>';
-        document.getElementById('formShiftCfg').addEventListener('submit', window.saveShiftSchedule);
-      }
-
-      else if (key === 'sop' || key === 'ik_henkaten' || key === 'ik_abnormality') {
-        var doc = appState.docs[key];
-        var canEditDoc = isAdminRole();
-        document.getElementById('secMainTitle').textContent = doc.code;
-        var editDocHtml = canEditDoc
-          ? '<div class="bg-white border-2 border-blue-300 rounded-lg p-5 shadow-sm">' +
-              '<h3 class="text-xs font-black text-[#0f294a] uppercase mb-3 border-b border-slate-200 pb-1.5">&#9998; EDIT DOKUMEN (KHUSUS ADMIN / SPV)</h3>' +
-              '<form id="formEditDoc" class="space-y-3 text-xs">' +
-                '<div class="grid grid-cols-1 md:grid-cols-3 gap-3">' +
-                  '<div><label class="block font-bold mb-1">Kode Dokumen</label><input type="text" id="docEditCode" value="' + doc.code + '" required class="w-full rounded border border-slate-300 px-2.5 py-2 font-bold"></div>' +
-                  '<div><label class="block font-bold mb-1">Revisi / Badge</label><input type="text" id="docEditRev" value="' + doc.rev + '" required class="w-full rounded border border-slate-300 px-2.5 py-2 font-bold"></div>' +
-                  '<div><label class="block font-bold mb-1">Judul Utama</label><input type="text" id="docEditTitle" value="' + doc.title + '" required class="w-full rounded border border-slate-300 px-2.5 py-2 font-bold"></div>' +
-                '</div>' +
-                '<div><label class="block font-bold mb-1">Daftar Poin (1 baris = 1 poin)</label><textarea id="docEditItems" rows="5" required class="w-full rounded border border-slate-300 px-2.5 py-2">' + doc.items.join('\n') + '</textarea></div>' +
-                '<div class="flex justify-end"><button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black px-5 py-2 rounded cursor-pointer">Simpan Perubahan Dokumen</button></div>' +
+        var canEditTr = isLeaderOrAdmin();
+        var addTrHtml = canEditTr
+          ? '<div class="bg-white border-2 border-blue-300 rounded-lg p-4 shadow-sm">' +
+              '<h3 class="text-xs font-black text-[#0f294a] uppercase mb-2 border-b border-slate-200 pb-1.5">+ TAMBAH JADWAL TRAINING</h3>' +
+              '<form id="formAddTraining" class="grid grid-cols-1 md:grid-cols-4 gap-2.5 text-xs">' +
+                '<input type="text" id="trTitle" required placeholder="Judul Training" class="rounded border border-slate-300 px-2.5 py-2">' +
+                '<input type="text" id="trTarget" required placeholder="Target Peserta" class="rounded border border-slate-300 px-2.5 py-2">' +
+                '<input type="text" id="trDate" required placeholder="Jadwal (10 Des 2026)" class="rounded border border-slate-300 px-2.5 py-2">' +
+                '<input type="text" id="trTrainer" required placeholder="Trainer" class="rounded border border-slate-300 px-2.5 py-2">' +
+                '<div class="md:col-span-4 flex justify-end"><button type="submit" class="bg-[#0f294a] hover:bg-blue-900 text-white font-black px-5 py-2 rounded cursor-pointer">+ Tambah Jadwal</button></div>' +
               '</form>' +
             '</div>'
-          : '<div class="bg-slate-100 border border-slate-300 rounded-lg p-3 text-center text-xs font-bold text-slate-600">&#128274; Login sebagai <b>Admin / SPV</b> untuk mengedit dokumen ini.</div>';
-
-        container.innerHTML =
-          '<div class="bg-white border-2 border-slate-300 rounded-lg p-5 space-y-3"><div class="flex justify-between border-b-2 border-[#0f294a] pb-2"><h3 class="text-base font-black">' + doc.title + '</h3><span class="px-2.5 py-0.5 rounded bg-[#0f294a] text-white text-xs font-black">' + doc.rev + '</span></div>' +
-          '<div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">' + doc.items.map(function(it, i) {
-            return '<div class="p-3 rounded border bg-slate-50 flex gap-2.5 items-start text-xs"><span class="w-6 h-6 rounded-full bg-[#0f294a] text-white font-black flex items-center justify-center shrink-0">' + (i + 1) + '</span><p class="font-bold text-slate-800">' + it + '</p></div>';
-          }).join('') + '</div></div>' + editDocHtml;
-
-        if (canEditDoc) {
-          document.getElementById('formEditDoc').addEventListener('submit', function(e) {
-            window.saveDocEditor(e, key);
-          });
+          : '';
+        container.innerHTML = '<div class="bg-white border-2 border-slate-300 rounded-lg p-4 space-y-2">' +
+          (appState.trainings.length > 0 ? appState.trainings.map(function(tr) {
+            return '<div class="p-3 rounded border border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2 text-xs"><div><p class="font-black text-[#0f294a]">' + tr.title + '</p><p class="text-slate-600">' + tr.target + ' • ' + tr.schedule + ' • Trainer: ' + tr.trainer + '</p></div><div class="flex items-center gap-1.5"><span class="px-2.5 py-1 rounded bg-emerald-100 text-emerald-800 font-black">' + tr.status + '</span>' +
+              (canEditTr ? '<button type="button" data-action="toggleTraining" data-id="' + tr.id + '" class="px-2 py-1 rounded bg-blue-100 hover:bg-blue-200 text-blue-900 font-black text-[10px] cursor-pointer">Ubah Status</button><button type="button" data-action="deleteTraining" data-id="' + tr.id + '" class="px-2 py-1 rounded bg-rose-100 hover:bg-rose-200 text-rose-800 font-black text-[10px] cursor-pointer">Hapus</button>' : '') +
+            '</div></div>';
+          }).join('') : '<p class="text-center text-slate-400 text-xs py-4">Belum ada jadwal training.</p>') + '</div>' + addTrHtml;
+        if (canEditTr) {
+          document.getElementById('formAddTraining').addEventListener('submit', window.addTrainingItem);
         }
       }
     }
@@ -1806,6 +1828,120 @@
       renderTvDashboard();
       renderSectionPage('informasi');
       window.showToast('Informasi dihapus', 'info');
+    };
+
+    window.saveSafety5sEditor = function(e) {
+      e.preventDefault();
+      if (!isLeaderOrAdmin()) return;
+      appState.safety5s.area = document.getElementById('s5Area').value.trim();
+      appState.safety5s.pic = document.getElementById('s5Pic').value.trim();
+      appState.safety5s.beforeText = document.getElementById('s5BeforeTxt').value.trim();
+      appState.safety5s.afterText = document.getElementById('s5AfterTxt').value.trim();
+      appState.safety5s.beforePhoto = document.getElementById('s5BeforeData').value;
+      appState.safety5s.afterPhoto = document.getElementById('s5AfterData').value;
+      appState.safety5s.updatedDate = new Date().toISOString().split('T')[0];
+      saveAppStateToCache();
+      renderTvDashboard();
+      renderSectionPage('safety_5s');
+      window.showToast('Finding Safety & 5S disimpan!', 'success');
+    };
+
+    window.addTrainingItem = function(e) {
+      e.preventDefault();
+      if (!isLeaderOrAdmin()) return;
+      appState.trainings.unshift({
+        id: 'TR-' + Date.now(),
+        title: document.getElementById('trTitle').value.trim(),
+        target: document.getElementById('trTarget').value.trim(),
+        schedule: document.getElementById('trDate').value.trim(),
+        trainer: document.getElementById('trTrainer').value.trim(),
+        status: 'On-Schedule'
+      });
+      saveAppStateToCache();
+      renderTvDashboard();
+      renderSectionPage('training');
+      window.showToast('Jadwal training ditambahkan!', 'success');
+    };
+
+    window.toggleTrainingStatus = function(id) {
+      if (!isLeaderOrAdmin()) return;
+      var tr = appState.trainings.find(function(t) { return t.id === id; });
+      if (tr) tr.status = tr.status === 'On-Schedule' ? 'Done 100%' : 'On-Schedule';
+      saveAppStateToCache();
+      renderTvDashboard();
+      renderSectionPage('training');
+    };
+
+    window.deleteTrainingItem = function(id) {
+      if (!isLeaderOrAdmin()) return;
+      appState.trainings = appState.trainings.filter(function(t) { return t.id !== id; });
+      saveAppStateToCache();
+      renderTvDashboard();
+      renderSectionPage('training');
+      window.showToast('Jadwal training dihapus', 'info');
+    };
+
+    window.addHenkatenLogItem = function(e) {
+      e.preventDefault();
+      if (!isLeaderOrAdmin()) return;
+      appState.henkatenLogs.unshift({
+        log_id: 'HK-' + Date.now(),
+        date: document.getElementById('hkDate').value,
+        shift: selectedShift,
+        zone_id: document.getElementById('hkZone').value,
+        category_4m: document.getElementById('hkCat').value,
+        slot_affected: '',
+        original_nik: '',
+        original_name: document.getElementById('hkOrig').value.trim(),
+        replacement_nik: '',
+        replacement_name: document.getElementById('hkRepl').value.trim(),
+        description: document.getElementById('hkDesc').value.trim(),
+        status: 'Active',
+        created_by: currentUser ? currentUser.name : 'Leader',
+        approved_by: ''
+      });
+      saveAppStateToCache();
+      renderTvDashboard();
+      renderSectionPage('henkaten_4m');
+      window.showToast('4M Change Record ditambahkan!', 'success');
+    };
+
+    window.addToolItem = function(e) {
+      e.preventDefault();
+      if (!isLeaderOrAdmin()) return;
+      var code = document.getElementById('tlCode').value.trim();
+      var spec = document.getElementById('tlSpec').value;
+      appState.machines.push({
+        machine_code: code,
+        machine_name: document.getElementById('tlName').value.trim(),
+        spec_type: spec,
+        zone_id: document.getElementById('tlZone').value.trim(),
+        status: 'Running',
+        photo: makeLocalMachineIcon(spec.slice(0, 4), '#0f294a')
+      });
+      saveAppStateToCache();
+      renderTvDashboard();
+      renderSectionPage('fleet_tools');
+      window.showToast('Alat kerja ditambahkan!', 'success');
+    };
+
+    window.cycleToolStatus = function(code) {
+      if (!isLeaderOrAdmin()) return;
+      var m = appState.machines.find(function(x) { return x.machine_code === code; });
+      if (!m) return;
+      m.status = m.status === 'Running' ? 'Standby' : m.status === 'Standby' ? 'Repair' : 'Running';
+      saveAppStateToCache();
+      renderTvDashboard();
+      renderSectionPage('fleet_tools');
+    };
+
+    window.deleteToolItem = function(code) {
+      if (!isLeaderOrAdmin()) return;
+      appState.machines = appState.machines.filter(function(x) { return x.machine_code !== code; });
+      saveAppStateToCache();
+      renderTvDashboard();
+      renderSectionPage('fleet_tools');
+      window.showToast('Alat kerja dihapus', 'info');
     };
 
     window.verifyAndCloseLog = function(logId) {
