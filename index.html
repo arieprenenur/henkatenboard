@@ -467,7 +467,7 @@
 
   <!-- FOOTER BAR -->
   <footer class="bg-[#0f294a] text-slate-300 text-[10px] py-1 px-4 text-center font-semibold border-t border-slate-700 shrink-0">
-    &copy; 2026 — Logistic Section - PPIC Departement (<span id="footerShiftInfo">S1: 07:00-16:00</span>) | Created by_Mas Arie (WA:0812-2119-0018)
+    &copy; 2026 — Logistic Section - PPIC Departement (<span id="footerShiftInfo">S1: 07:00-16:00</span>) | Created by_ Mas Arie (WA:0812-2119-0018)
   </footer>
 
   <!-- MODAL LOGIN -->
@@ -1678,7 +1678,9 @@
         var detTotStd = 0, detTotS1 = 0, detTotS2 = 0, detTotS3 = 0;
         var detRowsHtml = appState.zones.map(function(z) {
           var std = Number(z.standard_mp_per_shift || 0);
-          var s1 = Number(z.s1 || 0), s2 = Number(z.s2 || 0), s3 = Number(z.s3 || 0);
+          var s1 = appState.operators.filter(function(o) { return o.default_zone === z.zone_id && (o.shift_group === 'Shift 1' || o.shift_group === 'All Shift'); }).length || Number(z.s1 || 0);
+          var s2 = appState.operators.filter(function(o) { return o.default_zone === z.zone_id && o.shift_group === 'Shift 2'; }).length || Number(z.s2 || 0);
+          var s3 = appState.operators.filter(function(o) { return o.default_zone === z.zone_id && o.shift_group === 'Shift 3'; }).length || Number(z.s3 || 0);
           detTotStd += std; detTotS1 += s1; detTotS2 += s2; detTotS3 += s3;
           return '<tr><td class="border border-slate-300 px-3 py-2 font-bold">' + z.zone_name + '</td><td class="border border-slate-300 px-3 py-2 text-center font-black">' + std + '</td><td class="border border-slate-300 px-3 py-2 text-center">' + s1 + '</td><td class="border border-slate-300 px-3 py-2 text-center">' + s2 + '</td><td class="border border-slate-300 px-3 py-2 text-center">' + s3 + '</td></tr>';
         }).join('');
