@@ -467,7 +467,7 @@
 
   <!-- FOOTER BAR -->
   <footer class="bg-[#0f294a] text-slate-300 text-[10px] py-1 px-4 text-center font-semibold border-t border-slate-700 shrink-0">
-    &copy; 2026 — Logistic Section - PPIC Departement  (<span id="footerShiftInfo">S1: 07:00-16:00</span>) | Created by_ Mas Arie ( WA : 0812-2119-0018 )
+    &copy; 2026 — Logistic Section - PPIC Departement (<span id="footerShiftInfo">S1: 07:00-16:00</span>) | Created by_ Mas Arie ( WA : 0812-2119-0018 )
   </footer>
 
   <!-- MODAL LOGIN -->
@@ -1526,7 +1526,7 @@
 
         container.innerHTML =
           '<div class="bg-white border-2 border-slate-300 rounded-lg p-3.5 shadow-sm space-y-2.5">' +
-            '<h3 class="text-xs font-black uppercase tracking-wider text-slate-600 border-b-2 border-[#0f294a] pb-1 text-center">LOGISTIC SECTION - PPIC DEPARTEMENT (PT. KBI)</h3>' +
+            '<h3 class="text-xs font-black uppercase tracking-wider text-slate-600 border-b-2 border-[#0f294a] pb-1 text-center">LOGISTIC SECTION - PPIC DEPARTEMENT (PT. KBI) — LAYOUT HORIZONTAL RESPONSIF</h3>' +
             '<div class="flex flex-col lg:flex-row lg:items-stretch gap-3">' +
               '<div class="lg:w-60 shrink-0 bg-slate-50 border border-slate-300 rounded-lg p-2.5 flex flex-col justify-center gap-2">' +
                 '<p class="text-[9px] font-black text-slate-500 uppercase text-center">MANAGEMENT / ATASAN</p>' +
@@ -1882,6 +1882,71 @@
         if (canEditTr) {
           document.getElementById('formAddTraining').addEventListener('submit', window.addTrainingItem);
         }
+      }
+
+      else if (key === 'absensi') {
+        document.getElementById('secMainTitle').textContent = 'ABSENSI & KEHADIRAN (' + selectedShift.toUpperCase() + ')';
+        var canEditAbs = isLeaderOrAdmin();
+        var shiftOpsAbs = appState.operators.filter(function(o) {
+          return o.shift_group === selectedShift || o.shift_group === 'All Shift';
+        });
+        var isHadirAbs = function(st) { return String(st || '').trim().toLowerCase() === 'hadir'; };
+        var hadirTotal = shiftOpsAbs.filter(function(o) { return isHadirAbs(o.status); }).length;
+        var tidakHadirTotal = shiftOpsAbs.length - hadirTotal;
+        var absPct = shiftOpsAbs.length > 0 ? ((hadirTotal / shiftOpsAbs.length) * 100).toFixed(1) : '100.0';
+
+        container.innerHTML =
+          '<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">' +
+            '<div class="bg-white border-2 border-slate-300 rounded-lg p-3 text-center shadow-sm">' +
+              '<span class="block text-[10px] font-black text-slate-500 uppercase">Total Personel ' + selectedShift + '</span>' +
+              '<span class="text-2xl font-black text-[#0f294a]">' + shiftOpsAbs.length + ' MP</span>' +
+            '</div>' +
+            '<div class="bg-emerald-50 border-2 border-emerald-400 rounded-lg p-3 text-center shadow-sm">' +
+              '<span class="block text-[10px] font-black text-emerald-700 uppercase">Hadir</span>' +
+              '<span class="text-2xl font-black text-emerald-700">' + hadirTotal + ' MP (' + absPct + '%)</span>' +
+            '</div>' +
+            '<div class="bg-rose-50 border-2 border-rose-300 rounded-lg p-3 text-center shadow-sm">' +
+              '<span class="block text-[10px] font-black text-rose-700 uppercase">Tidak Hadir (Sakit / Izin / Cuti)</span>' +
+              '<span class="text-2xl font-black text-rose-700">' + tidakHadirTotal + ' MP</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="bg-white border-2 border-slate-300 rounded-lg overflow-hidden shadow-sm">' +
+            '<div class="overflow-x-auto">' +
+              '<table class="w-full text-xs border-collapse">' +
+                '<thead><tr class="bg-[#0f294a] text-white font-black">' +
+                  '<th class="border border-slate-400 px-3 py-2 text-left">NIK</th>' +
+                  '<th class="border border-slate-400 px-3 py-2 text-left">Nama Personel</th>' +
+                  '<th class="border border-slate-400 px-3 py-2 text-left">Jabatan / Pos</th>' +
+                  '<th class="border border-slate-400 px-3 py-2 text-center">Shift</th>' +
+                  '<th class="border border-slate-400 px-3 py-2 text-center">Status Kehadiran</th>' +
+                '</tr></thead>' +
+                '<tbody>' +
+                  (shiftOpsAbs.length > 0
+                    ? shiftOpsAbs.map(function(op) {
+                        var st = op.status || 'Hadir';
+                        var stBadge = isHadirAbs(st)
+                          ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+                          : 'bg-rose-100 text-rose-800 border-rose-300';
+                        var statusCell = canEditAbs
+                          ? '<select onchange="window.changeOperatorAttendance(\'' + op.nik + '\', this.value)" class="rounded border px-2 py-1 font-black text-[11px] cursor-pointer ' + stBadge + '">' +
+                              ['Hadir', 'Sakit', 'Izin', 'Cuti', 'Alfa'].map(function(opt) {
+                                return '<option value="' + opt + '"' + (String(st).toLowerCase() === opt.toLowerCase() ? ' selected' : '') + '>' + opt + '</option>';
+                              }).join('') +
+                            '</select>'
+                          : '<span class="inline-block px-2.5 py-1 rounded border font-black text-[10px] ' + stBadge + '">' + st + '</span>';
+                        return '<tr class="hover:bg-slate-50">' +
+                          '<td class="border border-slate-300 px-3 py-1.5 font-mono font-bold text-slate-600">' + op.nik + '</td>' +
+                          '<td class="border border-slate-300 px-3 py-1.5"><div class="flex items-center gap-2"><img src="' + op.photo + '" class="w-8 h-8 rounded object-cover border border-slate-300 shrink-0"><span class="font-extrabold text-slate-900">' + op.name + '</span></div></td>' +
+                          '<td class="border border-slate-300 px-3 py-1.5 text-slate-700"><b>' + op.role_title + '</b> • ' + op.default_zone + '</td>' +
+                          '<td class="border border-slate-300 px-3 py-1.5 text-center font-bold">' + op.shift_group + '</td>' +
+                          '<td class="border border-slate-300 px-3 py-1.5 text-center">' + statusCell + '</td>' +
+                        '</tr>';
+                      }).join('')
+                    : '<tr><td colspan="5" class="border border-slate-300 px-3 py-6 text-center text-slate-400 font-bold">Belum ada data personel pada ' + selectedShift + '.</td></tr>') +
+                '</tbody>' +
+              '</table>' +
+            '</div>' +
+          '</div>';
       }
     }
 
