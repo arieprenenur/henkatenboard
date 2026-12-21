@@ -453,7 +453,7 @@
       </div>
 
       <div class="flex items-center gap-1.5">
-        <span id="secRoleStatusPill" class="px-2.5 py-1 rounded border border-slate-300 bg-slate-100 text-slate-700 text-[10px] font-extrabold">Publik </span>
+        <span id="secRoleStatusPill" class="px-2.5 py-1 rounded border border-slate-300 bg-slate-100 text-slate-700 text-[10px] font-extrabold">Publik</span>
         <button type="button" id="btnSetupShiftNav" data-section="setup_shift" class="hidden px-2.5 py-1.5 rounded border border-slate-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-[11px] font-extrabold cursor-pointer">
           &#9200; Setup Shift
         </button>
@@ -467,7 +467,7 @@
 
   <!-- FOOTER BAR -->
   <footer class="bg-[#0f294a] text-slate-300 text-[10px] py-1 px-4 text-center font-semibold border-t border-slate-700 shrink-0">
-    &copy; 2026 — Logistic Section - PPIC Departement (<span id="footerShiftInfo">S1: 07:00-16:00</span>)  | Created by_ Mas Arie ( WA : 0812-2119-0018 )
+    &copy; 2026 — Logistic Section - PPIC Departement  (<span id="footerShiftInfo">S1: 07:00-16:00</span>) | Created by_ Mas Arie ( WA : 0812-2119-0018 )
   </footer>
 
   <!-- MODAL LOGIN -->
@@ -1281,10 +1281,12 @@
       ];
       document.getElementById('tv4mSummaryBody').innerHTML = cats.map(function(c) {
         var log = activeLogs.find(function(l) { return l.category_4m === c.key; });
+        var isLong = log && String(log.handling_type || log.description || '').toLowerCase().indexOf('long shift') !== -1;
+        var longBadge = isLong ? ' <span class="inline-block bg-amber-400 text-slate-950 font-black text-[8px] px-1 py-0.5 rounded ml-0.5">LONG 12J</span>' : '';
         return '<tr>' +
           '<td class="border border-slate-300 px-1 py-1 text-center font-black text-white ' + (log ? 'bg-rose-600' : 'bg-emerald-600') + '">' + c.label + '</td>' +
           '<td class="border border-slate-300 px-1.5 py-1 ' + (log ? 'bg-amber-50 font-bold text-slate-900' : 'text-slate-700') + '">' +
-            (log ? log.original_name + ' &rarr; <span class="text-blue-700">' + log.replacement_name + '</span>' : c.normalText) +
+            (log ? log.original_name + ' &rarr; <span class="text-blue-700">' + log.replacement_name + '</span>' + longBadge : c.normalText) +
           '</td>' +
           '<td class="border border-slate-300 px-1.5 py-1 text-slate-600">' + (log ? log.description : c.normalAction) + '</td>' +
         '</tr>';
@@ -1343,11 +1345,13 @@
 
       document.getElementById('tvRecordSheetBody').innerHTML = appState.henkatenLogs.length > 0
         ? appState.henkatenLogs.slice(0, 4).map(function(l) {
+            var isLong = String(l.handling_type || l.description || '').toLowerCase().indexOf('long shift') !== -1;
+            var longBadge = isLong ? ' <span class="inline-block bg-amber-400 text-slate-950 font-black text-[8px] px-1 rounded ml-0.5">LONG 12J</span>' : '';
             return '<tr>' +
               '<td class="border border-slate-300 px-1 py-0.5 whitespace-nowrap font-bold">' + String(l.date).slice(5) + '</td>' +
               '<td class="border border-slate-300 px-1 py-0.5 font-extrabold">' + String(l.zone_id).replace('PREP-', '') + '</td>' +
               '<td class="border border-slate-300 px-1 py-0.5 font-bold">' + l.category_4m + '</td>' +
-              '<td class="border border-slate-300 px-1 py-0.5 truncate max-w-[100px]" title="' + l.replacement_name + '">' + l.replacement_name + '</td>' +
+              '<td class="border border-slate-300 px-1 py-0.5 truncate max-w-[100px]" title="' + l.replacement_name + '">' + l.replacement_name + longBadge + '</td>' +
               '<td class="border border-slate-300 px-1 py-0.5 text-center font-black ' + (l.status === 'Active' ? 'text-amber-600' : 'text-emerald-600') + '">' + (l.status === 'Active' ? 'OPEN' : 'OK') + '</td>' +
             '</tr>';
           }).join('')
@@ -1522,7 +1526,7 @@
 
         container.innerHTML =
           '<div class="bg-white border-2 border-slate-300 rounded-lg p-3.5 shadow-sm space-y-2.5">' +
-            '<h3 class="text-xs font-black uppercase tracking-wider text-slate-600 border-b-2 border-[#0f294a] pb-1 text-center">LOGISTIC SECTION - PPIC DEPARTEMENT (PT. KBI) — LAYOUT HORIZONTAL RESPONSIF</h3>' +
+            '<h3 class="text-xs font-black uppercase tracking-wider text-slate-600 border-b-2 border-[#0f294a] pb-1 text-center">LOGISTIC SECTION - PPIC DEPARTEMENT (PT. KBI)</h3>' +
             '<div class="flex flex-col lg:flex-row lg:items-stretch gap-3">' +
               '<div class="lg:w-60 shrink-0 bg-slate-50 border border-slate-300 rounded-lg p-2.5 flex flex-col justify-center gap-2">' +
                 '<p class="text-[9px] font-black text-slate-500 uppercase text-center">MANAGEMENT / ATASAN</p>' +
@@ -1654,9 +1658,11 @@
                 '<div><label class="block font-bold mb-1">Kategori 4M</label><select id="hkCat" class="w-full rounded border border-slate-300 px-2.5 py-2 font-bold"><option value="Man">Man</option><option value="Material">Material</option><option value="Machine">Machine / Alat</option><option value="Method">Method / Rute</option></select></div>' +
                 '<div><label class="block font-bold mb-1">Pos / Area</label><select id="hkZone" class="w-full rounded border border-slate-300 px-2.5 py-2 font-bold">' + appState.zones.map(function(z) { return '<option value="' + z.zone_id + '">' + z.zone_name + '</option>'; }).join('') + '</select></div>' +
                 '<div><label class="block font-bold mb-1">Tanggal</label><input type="date" id="hkDate" value="' + new Date().toISOString().split('T')[0] + '" required class="w-full rounded border border-slate-300 px-2.5 py-2"></div>' +
-                '<div><label class="block font-bold mb-1">Kondisi Awal / Personel Awal</label><input type="text" id="hkOrig" required placeholder="Misal: Rizky M (Sakit)" class="w-full rounded border border-slate-300 px-2.5 py-2"></div>' +
-                '<div><label class="block font-bold mb-1">Pengganti / Perubahan</label><input type="text" id="hkRepl" required placeholder="Misal: Hendra W (Lv.3)" class="w-full rounded border border-slate-300 px-2.5 py-2"></div>' +
-                '<div><label class="block font-bold mb-1">Keterangan / Penanganan</label><input type="text" id="hkDesc" required placeholder="Misal: Double-check 3 box awal" class="w-full rounded border border-slate-300 px-2.5 py-2"></div>' +
+                '<div id="hkReplTypeWrap" class="md:col-span-3 hidden"><label class="block font-bold mb-1 text-blue-900">Tipe Penggantian Manpower</label><select id="hkReplType" class="w-full md:w-1/2 rounded border border-blue-400 px-2.5 py-2 font-bold bg-blue-50/50"><option value="backup">1 Pengganti / Backup (Min. Skill Lv.3)</option><option value="ot12">Overtime Long Shift 12 Jam (2 Member Pos Sama)</option></select></div>' +
+                '<div id="hkOrigWrap"><label class="block font-bold mb-1">Kondisi Awal / Personel Awal</label><input type="text" id="hkOrig" required placeholder="Misal: Rizky M (Sakit)" class="w-full rounded border border-slate-300 px-2.5 py-2"></div>' +
+                '<div id="hkReplWrap"><label class="block font-bold mb-1">Pengganti / Perubahan</label><input type="text" id="hkRepl" required placeholder="Misal: Hendra W (Lv.3)" class="w-full rounded border border-slate-300 px-2.5 py-2"></div>' +
+                '<div><label class="block font-bold mb-1">Tipe Penanganan</label><select id="hkHandlingType" class="w-full rounded border border-amber-400 px-2.5 py-2 font-bold bg-amber-50/60"><option value="Backup Full 1 Shift">Backup Full 1 Shift</option><option value="Overtime Long Shift (12 Jam)">Overtime Long Shift (12 Jam)</option><option value="Penanganan Standar">Penanganan Standar</option></select></div>' +
+                '<div class="md:col-span-3"><label class="block font-bold mb-1">Keterangan / Penanganan</label><input type="text" id="hkDesc" required placeholder="Misal: Double-check 3 box awal" class="w-full rounded border border-slate-300 px-2.5 py-2"></div>' +
                 '<div class="md:col-span-3 flex justify-end"><button type="submit" class="bg-[#0f294a] hover:bg-blue-900 text-white font-black px-5 py-2 rounded cursor-pointer">Simpan 4M Record</button></div>' +
               '</form>' +
             '</div>'
@@ -1664,14 +1670,109 @@
 
         container.innerHTML = '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' + cats.map(function(c) {
           var log = activeLogs.find(function(l) { return l.category_4m === c.key; });
+          var isLong = log && String(log.handling_type || log.description || '').toLowerCase().indexOf('long shift') !== -1;
+          var longBadge = isLong ? ' <span class="inline-block bg-amber-400 text-slate-950 font-black text-[9px] px-1.5 py-0.5 rounded ml-1">LONG 12J</span>' : '';
           return '<div class="bg-white border-2 ' + (log ? 'border-amber-500' : 'border-slate-300') + ' rounded-lg overflow-hidden shadow-sm">' +
             '<div class="bg-[#0f294a] text-white px-4 py-2 flex items-center justify-between font-black text-xs"><span>' + c.label + '</span><span class="px-2 py-0.5 rounded text-[10px] ' + (log ? 'bg-amber-400 text-slate-950' : 'bg-emerald-500 text-slate-950') + '">' + (log ? 'AKTIF' : 'NORMAL') + '</span></div>' +
-            '<div class="p-3 text-xs space-y-2"><p class="font-bold text-slate-900">' + (log ? log.original_name + ' &rarr; ' + log.replacement_name : c.normal) + '</p><p class="text-slate-600">' + (log ? log.description : c.action) + '</p>' +
+            '<div class="p-3 text-xs space-y-2"><p class="font-bold text-slate-900">' + (log ? log.original_name + ' &rarr; ' + log.replacement_name + longBadge : c.normal) + '</p><p class="text-slate-600">' + (log ? log.description : c.action) + '</p>' +
               ((log && isAdminRole()) ? '<button type="button" data-action="verifyLog" data-id="' + log.log_id + '" class="bg-emerald-600 text-white font-black px-3 py-1.5 rounded text-[11px] cursor-pointer">Approve &amp; Close</button>' : '') +
             '</div></div>';
         }).join('') + '</div>' + add4mHtml;
 
         if (canEdit4m) {
+          var catSel = document.getElementById('hkCat');
+          var zoneSel = document.getElementById('hkZone');
+          var update4mInputs = function() {
+            var cat = catSel.value;
+            var zId = zoneSel.value;
+            var origWrap = document.getElementById('hkOrigWrap');
+            var replWrap = document.getElementById('hkReplWrap');
+            var replTypeWrap = document.getElementById('hkReplTypeWrap');
+            var replTypeSel = document.getElementById('hkReplType');
+            if (!origWrap || !replWrap) return;
+
+            if (cat === 'Man') {
+              if (replTypeWrap) replTypeWrap.classList.remove('hidden');
+              var zObj = appState.zones.find(function(z) { return z.zone_id === zId; });
+              var minSkill = Math.max(3, Number((zObj && zObj.min_skill) || 3));
+
+              // Daftar Personel Awal (prioritas area & shift aktif)
+              var zoneOps = appState.operators.filter(function(o) {
+                return o.default_zone === zId && (o.shift_group === selectedShift || o.shift_group === 'All Shift');
+              });
+              if (zoneOps.length === 0) {
+                zoneOps = appState.operators.filter(function(o) { return o.default_zone === zId; });
+              }
+              if (zoneOps.length === 0) {
+                zoneOps = appState.operators;
+              }
+
+              origWrap.innerHTML =
+                '<label class="block font-bold mb-1">Personel Awal (Area ' + zId + ')</label>' +
+                '<select id="hkOrig" required class="w-full rounded border border-slate-300 px-2.5 py-2 font-bold bg-white">' +
+                  zoneOps.map(function(o) {
+                    return '<option value="' + o.nik + '" data-name="' + o.name + '">' + o.name + ' (' + o.shift_group.replace('Shift ', 'S') + ')</option>';
+                  }).join('') +
+                '</select>';
+
+              var renderReplSelect = function() {
+                var origNik = document.getElementById('hkOrig') ? document.getElementById('hkOrig').value : '';
+                var mode = replTypeSel ? replTypeSel.value : 'backup';
+
+                if (mode === 'ot12') {
+                  var sameZoneOthers = appState.operators.filter(function(o) {
+                    return o.nik !== origNik && o.default_zone === zId;
+                  });
+                  replWrap.innerHTML =
+                    '<label class="block font-bold mb-1 text-amber-800">Pilih Member Overtime 12 Jam (B &amp; C)</label>' +
+                    '<div class="space-y-1 p-2 rounded border border-amber-400 bg-amber-50/60 max-h-28 overflow-y-auto">' +
+                      (sameZoneOthers.length > 0
+                        ? sameZoneOthers.map(function(o) {
+                            return '<label class="flex items-center gap-2 text-[11px] font-bold text-slate-800 cursor-pointer">' +
+                              '<input type="checkbox" name="hkOtMembers" value="' + o.nik + '" data-name="' + o.name + ' (' + o.shift_group.replace('Shift ', 'S') + ')" checked class="w-3.5 h-3.5 accent-amber-600">' +
+                              '<span>' + o.name + ' (' + o.shift_group.replace('Shift ', 'S') + ') — OT 12 Jam</span>' +
+                            '</label>';
+                          }).join('')
+                        : '<span class="text-[11px] text-rose-700 font-bold">Tidak ada member lain di pos ' + zId + '</span>') +
+                    '</div>';
+                } else {
+                  var eligible = appState.operators.filter(function(o) {
+                    if (o.nik === origNik) return false;
+                    var sk = appState.skillMatrix.find(function(s) {
+                      return s.nik === o.nik && s.zone_id === zId;
+                    });
+                    return sk && Number(sk.skill_level) >= minSkill;
+                  });
+
+                  replWrap.innerHTML =
+                    '<label class="block font-bold mb-1 text-emerald-800">Pengganti (Min. Skill Lv.' + minSkill + ')</label>' +
+                    '<select id="hkRepl" required class="w-full rounded border border-emerald-400 px-2.5 py-2 font-bold bg-emerald-50/50">' +
+                      (eligible.length > 0
+                        ? eligible.map(function(o) {
+                            var sk = appState.skillMatrix.find(function(s) { return s.nik === o.nik && s.zone_id === zId; });
+                            var lv = sk ? sk.skill_level : minSkill;
+                            var label = o.name + ' (Lv.' + lv + ' — ' + o.shift_group.replace('Shift ', 'S') + ')';
+                            return '<option value="' + o.nik + '" data-name="' + label + '">' + label + '</option>';
+                          }).join('')
+                        : '<option value="">(Belum ada member lain min. Lv.' + minSkill + ' di pos ini)</option>') +
+                    '</select>';
+                }
+              };
+
+              renderReplSelect();
+              var origEl = document.getElementById('hkOrig');
+              if (origEl) origEl.addEventListener('change', renderReplSelect);
+              if (replTypeSel) replTypeSel.onchange = renderReplSelect;
+            } else {
+              if (replTypeWrap) replTypeWrap.classList.add('hidden');
+              origWrap.innerHTML = '<label class="block font-bold mb-1">Kondisi Awal</label><input type="text" id="hkOrig" required placeholder="Misal: Lot / Alat / Metode awal" class="w-full rounded border border-slate-300 px-2.5 py-2">';
+              replWrap.innerHTML = '<label class="block font-bold mb-1">Perubahan / Pengganti</label><input type="text" id="hkRepl" required placeholder="Misal: Lot / Alat / Metode pengganti" class="w-full rounded border border-slate-300 px-2.5 py-2">';
+            }
+          };
+
+          catSel.addEventListener('change', update4mInputs);
+          zoneSel.addEventListener('change', update4mInputs);
+          update4mInputs();
           document.getElementById('formAdd4mLog').addEventListener('submit', window.addHenkatenLogItem);
         }
       }
@@ -1884,6 +1985,43 @@
     window.addHenkatenLogItem = function(e) {
       e.preventDefault();
       if (!isLeaderOrAdmin()) return;
+      var origEl = document.getElementById('hkOrig');
+      var replEl = document.getElementById('hkRepl');
+      var replTypeSel = document.getElementById('hkReplType');
+      var isSelectOrig = origEl && origEl.tagName === 'SELECT';
+      var isSelectRepl = replEl && replEl.tagName === 'SELECT';
+      var origNik = isSelectOrig ? origEl.value : '';
+      var origName = isSelectOrig
+        ? (origEl.options[origEl.selectedIndex] ? (origEl.options[origEl.selectedIndex].getAttribute('data-name') || origEl.options[origEl.selectedIndex].text) : '')
+        : origEl.value.trim();
+
+      var replNik = '';
+      var replName = '';
+      var catVal = document.getElementById('hkCat').value;
+
+      if (catVal === 'Man' && replTypeSel && replTypeSel.value === 'ot12') {
+        var checked = document.querySelectorAll('input[name="hkOtMembers"]:checked');
+        var niks = [], names = [];
+        checked.forEach(function(cb) {
+          niks.push(cb.value);
+          names.push(cb.getAttribute('data-name') || cb.value);
+        });
+        replNik = niks.join(',');
+        replName = names.length > 0 ? names.join(' & ') + ' [OT 12 Jam]' : '';
+      } else {
+        replNik = isSelectRepl ? replEl.value : '';
+        replName = isSelectRepl
+          ? (replEl.options[replEl.selectedIndex] ? (replEl.options[replEl.selectedIndex].getAttribute('data-name') || replEl.options[replEl.selectedIndex].text) : '')
+          : (replEl ? replEl.value.trim() : '');
+      }
+      var handlingTypeEl = document.getElementById('hkHandlingType');
+      var handlingType = handlingTypeEl ? handlingTypeEl.value : 'Backup Full 1 Shift';
+
+      if (!origName || !replName) {
+        window.showToast('Pilih personel awal & pengganti yang valid (min. Lv.3)!', 'error');
+        return;
+      }
+
       appState.henkatenLogs.unshift({
         log_id: 'HK-' + Date.now(),
         date: document.getElementById('hkDate').value,
@@ -1891,11 +2029,12 @@
         zone_id: document.getElementById('hkZone').value,
         category_4m: document.getElementById('hkCat').value,
         slot_affected: '',
-        original_nik: '',
-        original_name: document.getElementById('hkOrig').value.trim(),
-        replacement_nik: '',
-        replacement_name: document.getElementById('hkRepl').value.trim(),
-        description: document.getElementById('hkDesc').value.trim(),
+        original_nik: origNik,
+        original_name: origName,
+        replacement_nik: replNik,
+        replacement_name: replName,
+        handling_type: handlingType,
+        description: '[' + handlingType + '] ' + document.getElementById('hkDesc').value.trim(),
         status: 'Active',
         created_by: currentUser ? currentUser.name : 'Leader',
         approved_by: ''
