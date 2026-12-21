@@ -1909,43 +1909,6 @@
         window.showToast('Gagal terhubung ke server login.', 'error');
       });
     };
-    window.logoutUser = function() {
-      currentUser = null; updateRoleUi();
-      if (currentSectionKey === 'setup_shift') window.backToTvBoard();
-      else if (currentSectionKey) renderSectionPage(currentSectionKey);
-      window.showToast('Logout berhasil', 'info');
-    };
-    window.closeModalById = function(id) {
-      var el = document.getElementById(id); if (el) { el.classList.add('hidden'); el.classList.remove('flex'); }
-    };
-    window.quickDemoLogin = function(role) {
-      currentUser = { name: role === 'Admin' ? 'H. Bambang Sutrisno (SPV)' : 'Agus Salim (Leader S1)', role: role };
-      updateRoleUi(); window.closeModalById('loginModal');
-      if (currentSectionKey) renderSectionPage(currentSectionKey);
-      window.showToast('Login: ' + currentUser.role, 'success');
-    };
-    window.handleLoginSubmit = function(e) {
-      e.preventDefault();
-      var u = document.getElementById('loginUser').value.trim();
-      var p = document.getElementById('loginPass').value.trim();
-      if (IS_PREVIEW) {
-        var isAdm = u.toLowerCase().indexOf('spv') !== -1 || u.toLowerCase().indexOf('admin') !== -1;
-        currentUser = { name: u.toUpperCase(), role: isAdm ? 'Admin' : 'Leader' };
-        updateRoleUi(); window.closeModalById('loginModal');
-        if (currentSectionKey) renderSectionPage(currentSectionKey);
-        window.showToast('Login berhasil (' + currentUser.role + ')', 'success');
-        return;
-      }
-      google.script.run.withSuccessHandler(function(res) {
-        if (res && res.status === 'success') {
-          currentUser = res.user; updateRoleUi(); window.closeModalById('loginModal');
-          if (currentSectionKey) renderSectionPage(currentSectionKey);
-          window.showToast('Selamat datang, ' + currentUser.name, 'success');
-        } else {
-          window.showToast((res && res.message) || 'Login gagal!', 'error');
-        }
-      }).verifyUserLogin(u, p);
-    };
 
     window.showToast = function(msg, type) {
       var box = document.getElementById('toastBox'); if (!box) return;
