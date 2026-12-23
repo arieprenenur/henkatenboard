@@ -807,13 +807,13 @@
     })();
 
     var DEFAULT_ZONES_PROD = [
-      { zone_id: 'COMMAND', zone_name: 'Supervisor & Leader Group', standard_mp_per_shift: 2, s1: 2, s2: 0, s3: 0, active_shifts: 'Shift 1,Shift 2,Shift 3', min_skill: 4, required_spec: 'MOBILE-SCANNER' },
-      { zone_id: 'LEADER-SHIFT', zone_name: 'Team Leader Shift', standard_mp_per_shift: 1, s1: 1, s2: 1, s3: 1, active_shifts: 'Shift 1,Shift 2,Shift 3', min_skill: 4, required_spec: 'MOBILE-SCANNER' },
+      { zone_id: 'COMMAND', zone_name: 'Supervisor & Leader Group', standard_mp_per_shift: 2, s1: 2, s2: 0, s3: 0, active_shifts: 'Shift 1,Shift 2,Shift 3', min_skill: 4, required_spec: 'SCANNER' },
+      { zone_id: 'LEADER-SHIFT', zone_name: 'Team Leader Shift', standard_mp_per_shift: 1, s1: 1, s2: 1, s3: 1, active_shifts: 'Shift 1,Shift 2,Shift 3', min_skill: 4, required_spec: 'SCANNER' },
       { zone_id: 'ADMIN-LOG', zone_name: 'Administrasi Logistic', standard_mp_per_shift: 2, s1: 2, s2: 0, s3: 0, active_shifts: 'Shift 1', min_skill: 3, required_spec: 'PC-EKANBAN' },
-      { zone_id: 'PREP-TMMIN', zone_name: 'Prepare TMMIN & Reguler', standard_mp_per_shift: 1, s1: 1, s2: 0, s3: 1, active_shifts: 'Shift 1,Shift 3', min_skill: 3, required_spec: 'MOBILE-SCANNER' },
-      { zone_id: 'PREP-MMKI', zone_name: 'Prepare MMKI', standard_mp_per_shift: 1, s1: 1, s2: 1, s3: 1, active_shifts: 'Shift 1,Shift 2,Shift 3', min_skill: 3, required_spec: 'MOBILE-SCANNER,TROLLEY-SHOPPING' },
-      { zone_id: 'PREP-ADM', zone_name: 'Prepare ADM', standard_mp_per_shift: 1, s1: 1, s2: 1, s3: 0, active_shifts: 'Shift 1,Shift 2', min_skill: 3, required_spec: 'MOBILE-SCANNER' },
-      { zone_id: 'EMPTY-BOX', zone_name: 'Empty Box & Returnable', standard_mp_per_shift: 2, s1: 2, s2: 0, s3: 2, active_shifts: 'Shift 1,Shift 3', min_skill: 2, required_spec: 'FORKLIFT-SHARED' },
+      { zone_id: 'PREP-TMMIN', zone_name: 'Prepare TMMIN & Reguler', standard_mp_per_shift: 1, s1: 1, s2: 0, s3: 1, active_shifts: 'Shift 1,Shift 3', min_skill: 3, required_spec: 'SCANNER' },
+      { zone_id: 'PREP-MMKI', zone_name: 'Prepare MMKI', standard_mp_per_shift: 1, s1: 1, s2: 1, s3: 1, active_shifts: 'Shift 1,Shift 2,Shift 3', min_skill: 3, required_spec: 'SCANNER,TROLLEY-SHOPPING' },
+      { zone_id: 'PREP-ADM', zone_name: 'Prepare ADM', standard_mp_per_shift: 1, s1: 1, s2: 1, s3: 0, active_shifts: 'Shift 1,Shift 2', min_skill: 3, required_spec: 'SCANNER' },
+      { zone_id: 'EMPTY-BOX', zone_name: 'Empty Box & Returnable', standard_mp_per_shift: 2, s1: 2, s2: 0, s3: 2, active_shifts: 'Shift 1,Shift 3', min_skill: 2, required_spec: 'FORKLIFT' },
       { zone_id: 'WORKSHOP', zone_name: 'Workshop & Maintenance', standard_mp_per_shift: 1, s1: 1, s2: 0, s3: 0, active_shifts: 'Shift 1', min_skill: 3, required_spec: 'TOOLS-WELD' }
     ];
 
@@ -909,15 +909,15 @@
         { nik: 'LOG-019', zone_id: 'WORKSHOP', skill_level: 4 }
       ] : [],
       machines: IS_PREVIEW ? [
-        { machine_code: 'SCN-TMM-01', machine_name: 'Mobile Scanner Prepare TMMIN', spec_type: 'MOBILE-SCANNER', zone_id: 'PREP-TMMIN', status: 'Running', photo: makeLocalMachineIcon('SCAN', '#0f294a') },
-        { machine_code: 'SCN-MMK-01', machine_name: 'Mobile Scanner Prepare MMKI', spec_type: 'MOBILE-SCANNER', zone_id: 'PREP-MMKI', status: 'Running', photo: makeLocalMachineIcon('SCAN', '#0f294a') },
-        { machine_code: 'SCN-ADM-01', machine_name: 'Mobile Scanner Prepare ADM', spec_type: 'MOBILE-SCANNER', zone_id: 'PREP-ADM', status: 'Running', photo: makeLocalMachineIcon('SCAN', '#0f294a') },
-        { machine_code: 'SCN-LDR-01', machine_name: 'Mobile Scanner Team Leader', spec_type: 'MOBILE-SCANNER', zone_id: 'LEADER-SHIFT', status: 'Running', photo: makeLocalMachineIcon('SCAN', '#0f294a') },
-        { machine_code: 'SCN-BKP-01', machine_name: 'Mobile Scanner Cadangan (Backup)', spec_type: 'MOBILE-SCANNER', zone_id: 'STANDBY', status: 'Standby', photo: makeLocalMachineIcon('SCAN', '#1e3a8a') },
+        { machine_code: 'SCN-TMM-01', machine_name: 'Mobile Scanner Prepare TMMIN', spec_type: 'SCANNER', zone_id: 'PREP-TMMIN', status: 'Running', photo: makeLocalMachineIcon('SCAN', '#0f294a') },
+        { machine_code: 'SCN-MMK-01', machine_name: 'Mobile Scanner Prepare MMKI', spec_type: 'SCANNER', zone_id: 'PREP-MMKI', status: 'Running', photo: makeLocalMachineIcon('SCAN', '#0f294a') },
+        { machine_code: 'SCN-ADM-01', machine_name: 'Mobile Scanner Prepare ADM', spec_type: 'SCANNER', zone_id: 'PREP-ADM', status: 'Running', photo: makeLocalMachineIcon('SCAN', '#0f294a') },
+        { machine_code: 'SCN-LDR-01', machine_name: 'Mobile Scanner Team Leader', spec_type: 'SCANNER', zone_id: 'LEADER-SHIFT', status: 'Running', photo: makeLocalMachineIcon('SCAN', '#0f294a') },
+        { machine_code: 'SCN-BKP-01', machine_name: 'Mobile Scanner Cadangan (Backup)', spec_type: 'SCANNER', zone_id: 'STANDBY', status: 'Standby', photo: makeLocalMachineIcon('SCAN', '#1e3a8a') },
         { machine_code: 'TRL-MMK-01', machine_name: 'Trolley Shopping Picking MMKI', spec_type: 'TROLLEY-SHOPPING', zone_id: 'PREP-MMKI', status: 'Running', photo: makeLocalMachineIcon('TRLY', '#065f46') },
         { machine_code: 'TRL-MMK-BKP', machine_name: 'Trolley Shopping Cadangan MMKI', spec_type: 'TROLLEY-SHOPPING', zone_id: 'STANDBY', status: 'Standby', photo: makeLocalMachineIcon('TRLY', '#1e3a8a') },
-        { machine_code: 'FLT-SHR-01', machine_name: 'Forklift Counterbalance #01 (Shared)', spec_type: 'FORKLIFT-SHARED', zone_id: 'SHARED-POOL', status: 'Running', photo: makeLocalMachineIcon('FLT-1', '#1d4ed8') },
-        { machine_code: 'FLT-SHR-02', machine_name: 'Forklift Counterbalance #02 (Shared)', spec_type: 'FORKLIFT-SHARED', zone_id: 'SHARED-POOL', status: 'Running', photo: makeLocalMachineIcon('FLT-2', '#1d4ed8') }
+        { machine_code: 'FLT-SHR-01', machine_name: 'Forklift Counterbalance #01 (Shared)', spec_type: 'FORKLIFT', zone_id: 'SHARED-POOL', status: 'Running', photo: makeLocalMachineIcon('FLT-1', '#1d4ed8') },
+        { machine_code: 'FLT-SHR-02', machine_name: 'Forklift Counterbalance #02 (Shared)', spec_type: 'FORKLIFT', zone_id: 'SHARED-POOL', status: 'Running', photo: makeLocalMachineIcon('FLT-2', '#1d4ed8') }
       ] : [],
       henkatenLogs: IS_PREVIEW ? [
         {
@@ -1371,9 +1371,9 @@
           }).join('')
         : '<tr><td colspan="5" class="border border-slate-300 px-2 py-2 text-center text-slate-400">Belum ada record perubahan 4M</td></tr>';
 
-      var scanners = appState.machines.filter(function(m) { return m.spec_type === 'MOBILE-SCANNER' && m.zone_id !== 'STANDBY'; });
+      var scanners = appState.machines.filter(function(m) { return m.spec_type === 'SCANNER' && m.zone_id !== 'STANDBY'; });
       var trolleys = appState.machines.filter(function(m) { return m.spec_type === 'TROLLEY-SHOPPING' && m.zone_id !== 'STANDBY'; });
-      var forklifts = appState.machines.filter(function(m) { return m.spec_type === 'FORKLIFT-SHARED'; });
+      var forklifts = appState.machines.filter(function(m) { return m.spec_type === 'FORKLIFT'; });
       document.getElementById('kpiScannerCount').textContent = scanners.filter(function(s) { return s.status === 'Running'; }).length + '/' + scanners.length;
       document.getElementById('kpiTrolleyCount').textContent = trolleys.filter(function(t) { return t.status === 'Running'; }).length + '/' + trolleys.length;
       document.getElementById('kpiForkliftCount').textContent = forklifts.filter(function(f) { return f.status === 'Running'; }).length + '/' + forklifts.length;
@@ -1826,7 +1826,7 @@
               '<form id="formAddTool" class="grid grid-cols-1 md:grid-cols-5 gap-2.5 text-xs">' +
                 '<input type="text" id="tlCode" required placeholder="Kode (SCN-02)" class="rounded border border-slate-300 px-2.5 py-2">' +
                 '<input type="text" id="tlName" required placeholder="Nama Alat" class="rounded border border-slate-300 px-2.5 py-2">' +
-                '<select id="tlSpec" class="rounded border border-slate-300 px-2.5 py-2 font-bold"><option value="MOBILE-SCANNER">Mobile Scanner</option><option value="TROLLEY-SHOPPING">Trolley MMKI</option><option value="FORKLIFT-SHARED">Forklift Shared</option><option value="LAINNYA">Lainnya</option></select>' +
+                '<select id="tlSpec" class="rounded border border-slate-300 px-2.5 py-2 font-bold"><option value="SCANNER">Mobile Scanner</option><option value="TROLLEY-SHOPPING">Trolley MMKI</option><option value="FORKLIFT">Forklift Shared</option><option value="LAINNYA">Lainnya</option></select>' +
                 '<input type="text" id="tlZone" required placeholder="Area (PREP-MMKI)" class="rounded border border-slate-300 px-2.5 py-2">' +
                 '<button type="submit" class="bg-[#0f294a] hover:bg-blue-900 text-white font-black px-3 py-2 rounded cursor-pointer">+ Tambah</button>' +
               '</form>' +
